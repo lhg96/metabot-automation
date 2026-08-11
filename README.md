@@ -75,6 +75,8 @@
 | `samples/LCMS_T_coffeoides.csv` | LC-MS 피처 테이블 예시 (15개 피처: m/z, RT, 강도, 주석) |
 | `samples/mock_metabolomics_data.csv` | Volcano Plot용 가상 통계 데이터 (30행, log₂FC/p-value) |
 | `samples/leishmania_ic50_molecules.csv` | ENPKG 실조회 결과 (ChEMBL IC50 < 500nM 리슈마니아 표적 화합물 InChIKey) |
+| `samples/final_report.md` | **파이프라인 최종 산출물** — 한국어 학술 보고서 자동 생성 예시 (T. coffeoides, 2026-08-11 실행) |
+| `samples/pipeline_result_*.csv` | 파이프라인 SPARQL 조회 결과 CSV (SIRIUS 구조 주석 700+건) |
 
 ```bash
 # 1) 가상 데이터 생성
