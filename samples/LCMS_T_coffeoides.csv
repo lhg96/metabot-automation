@@ -1,0 +1,16 @@
+feature_id,ionization_mode,retention_time,mz,parent_mass,intensity,annotation
+TCF-0001,positive,3.42,285.1812,284.1739,1852034,aspidosperma-type alkaloid
+TCF-0002,positive,4.05,313.2125,312.2052,942110,aspidosperma-type alkaloid
+TCF-0003,positive,5.18,341.2438,340.2365,621430,aspidosperma-type alkaloid
+TCF-0004,positive,6.77,369.2741,368.2668,458902,aspidosperma-type alkaloid
+TCF-0005,positive,8.31,397.3054,396.2981,312880,aspidosperma-type alkaloid
+TCF-0006,positive,9.92,425.3367,424.3294,187455,aspidosperma-type alkaloid
+TCF-0007,positive,11.45,453.3680,452.3607,96442,terpenoid
+TCF-0008,positive,13.02,481.3993,480.3920,53210,terpenoid
+TCF-0009,positive,14.66,509.4306,508.4233,29987,terpenoid
+TCF-0010,positive,16.21,537.4619,536.4546,15033,terpenoid
+TCF-0011,positive,17.84,565.4932,564.4859,8211,terpenoid
+TCF-0012,positive,19.33,593.5245,592.5172,4120,terpenoid
+TCF-0013,positive,21.05,621.5558,620.5485,2098,terpenoid
+TCF-0014,positive,22.71,649.5871,648.5798,1011,terpenoid
+TCF-0015,positive,24.36,677.6184,676.6111,522,terpenoid
