@@ -4,6 +4,7 @@
 >
 > **프로젝트 저장소**: https://github.com/lhg96/metabot-automation (private)
 > **데모**: https://metabot.aionpat.top
+> **소개 자료**: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md) · [`assets/poster.png`](assets/poster.png) (소개 포스터)
 >
 > 오픈소스 [MetaboT](https://github.com/HolobiomicsLab/MetaboT)(HolobiomicsLab, Apache-2.0)의
 > LangGraph 멀티에이전트 아키텍처를 기반으로, 연구소·임상·식품 실무자가 바로 쓸 수 있도록
