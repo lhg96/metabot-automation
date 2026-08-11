@@ -3,7 +3,7 @@
 > **"분석 의뢰서를 올리면, AI 에이전트가 조회·검증·논문 교차검증을 거쳐 최종 보고서를 자동 생성합니다."**
 >
 > **프로젝트 저장소**: https://github.com/lhg96/metabot-automation (private)
-> **데모**: https://metabot.aionpat.top
+> **데모**: https://metabot.aionpat.top — **제안용 데모 모드** (샘플 5종 선택 → 파이프라인 재현, 실제 API 미호출)
 > **소개 자료**: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md) · [`assets/poster.png`](assets/poster.png) (소개 포스터)
 >
 > 오픈소스 [MetaboT](https://github.com/HolobiomicsLab/MetaboT)(HolobiomicsLab, Apache-2.0)의
