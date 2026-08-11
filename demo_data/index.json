@@ -1,30 +1,40 @@
 {
-  "note": "제안용 데모 모드 — 샘플 카드 렌더용 목록. 개별 데이터는 demo_data/<id>.json (병렬 에이전트 생성).",
-  "samples": [
-    {
-      "id": "t_coffeoides",
-      "title": "T. coffeoides 종자 추출물 알칼로이드 동정",
-      "short": "aspidosperma-type 알칼로이드 85종 후보 동정 · 지식그래프 3,432건 매칭 · 논문 10건 인용"
-    },
-    {
-      "id": "leishmania_ic50",
-      "title": "리슈마니아 표적 화합물 스크리닝 (IC50 < 500nM)",
-      "short": "ChEMBL 생물활성 3,214건 조회 · IC50 < 500nM 화합물 270종 · InChIKey 목록 추출"
-    },
-    {
-      "id": "serum_metabolomics",
-      "title": "혈청 대사체 바이오마커 탐색 (당뇨 전단계)",
-      "short": "유의 대사체 13종 · BCAA·TCA 경로 변동 확인 · 후보 바이오마커 5종 제안"
-    },
-    {
-      "id": "gut_microbiome",
-      "title": "염증성 장질환 환자군 SCFA·담즙산 비교",
-      "short": "유의 대사산물 12종 · SCFA 하강·2차 담즙산 상승 · 문헌 교차검증"
-    },
-    {
-      "id": "food_origin",
-      "title": "포도 품종 원산지 판정 (폴리페놀 지표)",
-      "short": "지표 30종 중 11종 유의 변동 · 판별 모델 정확도 94.2%"
-    }
-  ]
+ "note": "제안용 데모 모드 — 샘플 카드 렌더용 목록. 개별 데이터는 demo_data/<id>.json (병렬 에이전트 생성).",
+ "samples": [
+  {
+   "id": "t_coffeoides",
+   "title": "T. coffeoides 종자 추출물 알칼로이드 동정",
+   "short": "aspidosperma-type 알칼로이드 85종 후보 동정 · 지식그래프 3,432건 매칭 · 논문 10건 인용",
+   "title_en": "T. coffeoides Seed Extract Alkaloid Identification",
+   "short_en": "85 aspidosperma-type alkaloid candidates identified · 3,432 knowledge-graph matches · 10 papers cited"
+  },
+  {
+   "id": "leishmania_ic50",
+   "title": "리슈마니아 표적 화합물 스크리닝 (IC50 < 500nM)",
+   "short": "ChEMBL 생물활성 3,214건 조회 · IC50 < 500nM 화합물 270종 · InChIKey 목록 추출",
+   "title_en": "Leishmania Target Compound Screening (IC50 < 500nM)",
+   "short_en": "3,214 ChEMBL bioactivity records queried · 270 compounds with IC50 < 500nM · InChIKey list extracted"
+  },
+  {
+   "id": "serum_metabolomics",
+   "title": "혈청 대사체 바이오마커 탐색 (당뇨 전단계)",
+   "short": "유의 대사체 13종 · BCAA·TCA 경로 변동 확인 · 후보 바이오마커 5종 제안",
+   "title_en": "Serum Metabolomics Biomarker Discovery (Pre-Diabetes)",
+   "short_en": "13 significant metabolites · BCAA/TCA pathway shifts confirmed · 5 candidate biomarkers proposed"
+  },
+  {
+   "id": "gut_microbiome",
+   "title": "염증성 장질환 환자군 SCFA·담즙산 비교",
+   "short": "유의 대사산물 12종 · SCFA 하강·2차 담즙산 상승 · 문헌 교차검증",
+   "title_en": "SCFA & Bile Acid Comparison in IBD Patient Groups",
+   "short_en": "12 significant metabolites · SCFAs down, secondary bile acids up · literature cross-validation"
+  },
+  {
+   "id": "food_origin",
+   "title": "포도 품종 원산지 판정 (폴리페놀 지표)",
+   "short": "지표 30종 중 11종 유의 변동 · 판별 모델 정확도 94.2%",
+   "title_en": "Grape Variety Origin Determination (Polyphenol Markers)",
+   "short_en": "11 of 30 markers significantly altered · discriminant model accuracy 94.2%"
+  }
+ ]
 }

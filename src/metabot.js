@@ -72,6 +72,24 @@
     return (n / 1048576).toFixed(1) + ' MB';
   }
 
+  /* i18n 헬퍼 — src/i18n.js (window.MetabotI18n) 사용, 없으면 원문 폴백 */
+  function T(key) {
+    return (global.MetabotI18n && typeof global.MetabotI18n.t === 'function')
+      ? global.MetabotI18n.t(key) : key;
+  }
+  function isEn() {
+    return !!(global.MetabotI18n && global.MetabotI18n.lang === 'en');
+  }
+  /* 샘플 메타데이터 영문화: EN 모드에서 <field>_en 사용, 없으면 원문 폴백 */
+  function i18nPick(obj, field) {
+    if (!obj) return '';
+    if (isEn()) {
+      var en = obj[field + '_en'];
+      if (en) return en;
+    }
+    return obj[field];
+  }
+
   function readFileText(file) {
     return new Promise(function (resolve, reject) {
       var fr = new FileReader();
@@ -125,13 +143,13 @@
     if (els.requestFile) {
       els.requestFile.addEventListener('change', function () {
         var f = els.requestFile.files && els.requestFile.files[0];
-        if (els.reqName) els.reqName.textContent = f ? f.name + ' (' + fmtBytes(f.size) + ')' : '선택된 파일 없음';
+        if (els.reqName) els.reqName.textContent = f ? f.name + ' (' + fmtBytes(f.size) + ')' : T('file_none');
       });
     }
     if (els.dataFile) {
       els.dataFile.addEventListener('change', function () {
         var f = els.dataFile.files && els.dataFile.files[0];
-        if (els.dataName) els.dataName.textContent = f ? f.name + ' (' + fmtBytes(f.size) + ')' : '선택된 파일 없음';
+        if (els.dataName) els.dataName.textContent = f ? f.name + ' (' + fmtBytes(f.size) + ')' : T('file_none');
         // 파일 선택 즉시 Volcano Plot 렌더 (파이프라인 완료 대기 불필요)
         if (f && els.viz) renderVolcano(f);
       });
@@ -287,11 +305,11 @@
   function renderDoc(report) {
     if (!h) return;
     h.els.doc.innerHTML =
-      '<div class="doc-body">' + (report ? mdToHtml(report) : '<p>*(보고서가 비어 있습니다.)*</p>') + '</div>' +
+      '<div class="doc-body">' + (report ? mdToHtml(report) : '<p>' + T('doc_empty') + '</p>') + '</div>' +
       '<div class="result__toolbar">' +
-        '<button class="btn-download" type="button" data-slot="report-download">⬇ 보고서 다운로드 (.md)</button>' +
+        '<button class="btn-download" type="button" data-slot="report-download">' + T('doc_download') + '</button>' +
       '</div>' +
-      '<p class="code-meta">' + (report ? report.length + '자 · MetaboT-Automation 리포트' : '') + '</p>';
+      '<p class="code-meta">' + (report ? report.length + T('doc_meta_suffix') : '') + '</p>';
     var dl = $('[data-slot="report-download"]', h.els.doc);
     if (dl) dl.addEventListener('click', function () { downloadReport(report || ''); });
   }
@@ -300,11 +318,11 @@
   function renderRequest(requestMd, name) {
     if (!els.request) return;
     els.request.innerHTML =
-      '<div class="doc-body">' + (requestMd ? mdToHtml(requestMd) : '<p>*(의뢰서가 없습니다.)*</p>') + '</div>' +
+      '<div class="doc-body">' + (requestMd ? mdToHtml(requestMd) : '<p>' + T('request_empty') + '</p>') + '</div>' +
       '<div class="result__toolbar">' +
-        '<button class="btn-download" type="button" data-slot="request-download">⬇ 의뢰서 다운로드 (.md)</button>' +
+        '<button class="btn-download" type="button" data-slot="request-download">' + T('request_download') + '</button>' +
       '</div>' +
-      '<p class="code-meta">' + (requestMd ? requestMd.length + '자 · 분석 의뢰서' : '') + '</p>';
+      '<p class="code-meta">' + (requestMd ? requestMd.length + T('req_meta_suffix') : '') + '</p>';
     var dl = $('[data-slot="request-download"]', els.request);
     if (dl) dl.addEventListener('click', function () {
       downloadReport(requestMd || '', name || 'metabot_request.md');
@@ -315,7 +333,7 @@
   function renderDataTab(data) {
     if (!els.data) return;
     if (!data || !data.columns || !data.columns.length) {
-      els.data.innerHTML = '<div class="result__placeholder">원본 데이터 테이블이 없습니다. (샘플 data 확인)</div>';
+      els.data.innerHTML = '<div class="result__placeholder">' + T('data_tab_empty') + '</div>';
       return;
     }
     var cols = data.columns;
@@ -329,7 +347,7 @@
     }).join('') + '</tbody>';
     els.data.innerHTML =
       '<div class="data-table-wrap data-table-wrap--scroll">' +
-        '<div class="data-table__head"><span>원본 데이터 — LC-MS 피처 테이블</span>' +
+        '<div class="data-table__head"><span>' + T('data_tab_head') + '</span>' +
         '<span class="code-meta">' + rows.length + ' rows × ' + cols.length + ' cols</span></div>' +
         '<table class="data-table">' + head + body + '</table>' +
       '</div>';
@@ -351,7 +369,7 @@
       '<div class="data-table__head"><span>' + esc(csv.name || 'query_result') + '</span>' +
       '<span class="code-meta">' + (csv.n_rows !== undefined ? csv.n_rows : rows.length) + ' rows</span></div>' +
       '<table class="data-table">' + head + body + '</table>' +
-      (more > 0 ? '<p class="code-meta">… 외 ' + more + '행 생략</p>' : '') +
+      (more > 0 ? '<p class="code-meta">' + T('rows_omitted') + more + T('rows_unit') + '</p>' : '') +
       '</div>';
   }
 
@@ -359,7 +377,7 @@
     if (!h) return;
     h.els.code.innerHTML = (csvs && csvs.length)
       ? csvs.map(csvTable).join('')
-      : '<div class="result__placeholder">동정 결과 테이블이 없습니다. (backend csvs가 비어 있음)</div>';
+      : '<div class="result__placeholder">' + T('code_empty_backend') + '</div>';
   }
 
   /* 시각화 탭: Volcano Plot — 업로드 CSV를 브라우저에서 직접 파싱 */
@@ -461,7 +479,7 @@
   function volcanoLayout() {
     var pLine = -Math.log10(0.05); // ≈ 1.301 — p=0.05 수평 점선
     return {
-      title: { text: 'Volcano Plot — 대사체 차등 발현', font: { size: 14 } },
+      title: { text: T('volcano_title'), font: { size: 14 } },
       xaxis: {
         title: 'log2(Fold Change)', zeroline: true,
         zerolinecolor: '#D2D7DD', gridcolor: '#EEF0F3'
@@ -486,19 +504,18 @@
   function renderVolcano(file) {
     // h(UI helpers) 없이도 직접 렌더 가능 — 파일 선택 즉시 호출 경로를 위해 가드 제거
     if (!file) {
-      els.viz.innerHTML = '<div class="result__placeholder">Volcano Plot 데이터(질량분석/통계 CSV)가 없습니다.<br>' +
-        'CSV를 업로드하고 다시 실행해 주세요. (컬럼: Metabolite_Name · log2_Fold_Change · p_value)</div>';
+      els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_no_data') + '</div>';
       return;
     }
     readFileText(file).then(function (text) {
       var parsed = parseCSV(text);
       if (!parsed.rows.length) {
-        els.viz.innerHTML = '<div class="result__placeholder">CSV 파싱 실패: ' + esc(parsed.error || '빈 파일') + '</div>';
+        els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_parse_fail') + esc(parsed.error || '빈 파일') + '</div>';
         return;
       }
       var items = extractVolcano(parsed);
       if (!items.length) {
-        els.viz.innerHTML = '<div class="result__placeholder">필요한 컬럼(Metabolite_Name, log2_Fold_Change, p_value)을 CSV에서 찾을 수 없습니다.</div>';
+        els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_no_cols') + '</div>';
         return;
       }
       els.viz.innerHTML = '<div class="plotly-graph" id="volcano-plot"></div>';
@@ -507,10 +524,10 @@
           displayModeBar: false, responsive: true
         });
       } else {
-        els.viz.innerHTML = '<div class="result__placeholder">Plotly.js를 로드하지 못했습니다. (src/vendor/plotly.min.js 확인)</div>';
+        els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_no_plotly') + '</div>';
       }
     }).catch(function () {
-      els.viz.innerHTML = '<div class="result__placeholder">CSV를 읽지 못했습니다.</div>';
+      els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_read_fail') + '</div>';
     });
   }
 
@@ -520,11 +537,11 @@
     var dur = ((performance.now() - ctx.startedAt) / 1000).toFixed(1);
     var grid = [
       ['Job ID', data.job_id || '-'],
-      ['상태', data.status === 'done' ? '완료 (done)' : String(data.status || '-')],
-      ['완료 단계', steps.length + ' / ' + TOTAL_STEPS],
-      ['소요 시간', dur + 's'],
-      ['의뢰서 파일', ctx.reqName || '(없음)'],
-      ['분석 CSV', ctx.dataName || '(없음)']
+      [T('sum_status'), data.status === 'done' ? T('sum_status_done_real') : String(data.status || '-')],
+      [T('sum_done_steps'), steps.length + ' / ' + TOTAL_STEPS],
+      [T('sum_duration'), dur + 's'],
+      [T('sum_request_file'), ctx.reqName || T('sum_none')],
+      [T('sum_data_csv'), ctx.dataName || T('sum_none')]
     ].map(function (kv) {
       return '<div class="meta-summary__item"><b>' + esc(kv[0]) + '</b><span>' + esc(kv[1]) + '</span></div>';
     }).join('');
@@ -533,8 +550,8 @@
       return '<li class="' + (on ? 'is-done' : '') + '">' + (on ? '✓ ' : '· ') + esc(s.label) + '</li>';
     }).join('');
     return '<div class="meta-summary">' +
-      '<h4>실행 요약</h4><div class="meta-summary__grid">' + grid + '</div>' +
-      '<h4>파이프라인 단계</h4><ul class="meta-summary__steps">' + stepList + '</ul>' +
+      '<h4>' + T('summary_head') + '</h4><div class="meta-summary__grid">' + grid + '</div>' +
+      '<h4>' + T('summary_steps_head') + '</h4><ul class="meta-summary__steps">' + stepList + '</ul>' +
       '</div>';
   }
 
@@ -603,7 +620,7 @@
   /* 샘플 목록(index.json) 로드 → 카드 렌더 */
   async function loadSampleIndex() {
     if (!els.sampleList) return;
-    els.sampleList.innerHTML = '<div class="demo-samples__empty">샘플 목록을 불러오는 중…</div>';
+    els.sampleList.innerHTML = '<div class="demo-samples__empty">' + T('samples_loading') + '</div>';
     try {
       var res = await fetch(demoBasePath() + 'index.json', { cache: 'no-store' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -612,8 +629,8 @@
       if (!samples.length) throw new Error('samples 비어 있음');
       renderSampleCards(els.sampleList, samples);
     } catch (err) {
-      els.sampleList.innerHTML = '<div class="demo-samples__empty">샘플 목록을 불러오지 못했습니다. ' +
-        '(demo_data/index.json 확인 — ' + esc(err && err.message || err) + ')</div>';
+      els.sampleList.innerHTML = '<div class="demo-samples__empty">' + T('samples_load_failed') +
+        esc(err && err.message || err) + ')</div>';
     }
   }
 
@@ -628,10 +645,10 @@
       row.innerHTML =
         '<span class="sample-row__num">' + (i + 1) + '</span>' +
         '<span class="sample-row__body">' +
-        '<span class="sample-row__title">' + esc(s.title || s.id) + '</span>' +
-        '<span class="sample-row__short">' + esc(s.short || '') + '</span>' +
+        '<span class="sample-row__title">' + esc(i18nPick(s, 'title') || s.id) + '</span>' +
+        '<span class="sample-row__short">' + esc(i18nPick(s, 'short') || '') + '</span>' +
         '</span>' +
-        '<span class="sample-row__state">클릭하여 선택</span>';
+        '<span class="sample-row__state">' + T('sample_row_state') + '</span>';
       row.addEventListener('click', function () { selectSample(s.id, row); });
       listEl.appendChild(row);
     });
@@ -648,14 +665,14 @@
     var feats = (sample.table && sample.table.rows) ? sample.table.rows.length : 0;
     els.sampleDetail.hidden = false;
     els.sampleDetail.innerHTML =
-      '<div class="sample-detail__title">' + esc(sample.title || '') + '</div>' +
-      '<div class="sample-detail__short">' + esc(sample.short || '') + '</div>' +
+      '<div class="sample-detail__title">' + esc(i18nPick(sample, 'title') || '') + '</div>' +
+      '<div class="sample-detail__short">' + esc(i18nPick(sample, 'short') || '') + '</div>' +
       '<div class="sample-detail__meta">' +
-      '<span>분석 피처 <b>' + feats + '건</b></span>' +
-      '<span>유의 대사체 <b>↑' + up + ' ↓' + down + '</b></span>' +
-      '<span>의뢰서·데이터 미리보기 제공</span>' +
+      '<span>' + T('detail_features') + ' <b>' + feats + T('count_unit') + '</b></span>' +
+      '<span>' + T('detail_sig_meta') + ' <b>↑' + up + ' ↓' + down + '</b></span>' +
+      '<span>' + T('detail_preview') + '</span>' +
       '</div>' +
-      '<div class="sample-detail__prompt">📌 ' + esc(sample.prompt || '') + '</div>';
+      '<div class="sample-detail__prompt">📌 ' + esc(i18nPick(sample, 'prompt') || '') + '</div>';
   }
 
   /* 개별 샘플 팩 로드 → 선택 상태 반영 + 즉시 미리보기(Volcano/보고서) */
@@ -665,7 +682,7 @@
       $$('.sample-row', els.panel).forEach(function (c) { c.classList.remove('is-active'); });
       card.classList.add('is-active');
       var stateEl = card.querySelector('.sample-row__state');
-      if (stateEl) stateEl.textContent = '로드 중…';
+      if (stateEl) stateEl.textContent = T('loading');
     }
     try {
       var res = await fetch(demoBasePath() + encodeURIComponent(id) + '.json', { cache: 'no-store' });
@@ -676,11 +693,11 @@
       currentSample = sample;
       if (card) {
         var st = card.querySelector('.sample-row__state');
-        if (st) st.textContent = '✓ 선택됨';
+        if (st) st.textContent = T('selected');
       }
       renderSampleDetail(sample);                       // 상세 내용 패널
       var pin = $('#prompt-input');
-      if (pin && sample.prompt) pin.value = sample.prompt;   // 프롬프트 입력창 채움
+      if (pin && sample.prompt) pin.value = i18nPick(sample, 'prompt');   // 프롬프트 입력창 채움
       renderSamplePreview(sample);                            // 즉시 미리보기
     } catch (err) {
       if (seq !== sampleSeq) return;
@@ -690,7 +707,7 @@
         card.classList.remove('is-active');
         card.setAttribute('data-load-failed', 'true');
         var st2 = card.querySelector('.sample-row__state');
-        if (st2) st2.textContent = '로드 실패';
+        if (st2) st2.textContent = T('load_failed');
       }
       if (h) h.log('MetaboT', 'failed', '샘플 로드 실패 — <code>' + esc(id) + '</code> (' +
         esc(err && err.message || err) + ')');
@@ -704,7 +721,7 @@
     renderRequest(sample.request || '', (sample.id || 'metabot') + '_의뢰서.md');
     renderDataTab(sample.data || null);
     renderViz(sample);
-    h.els.review.innerHTML = '<div class="result__placeholder">▶️ 분석 시작을 누르면 파이프라인 요약이 여기에 표시됩니다.</div>';
+    h.els.review.innerHTML = '<div class="result__placeholder">' + T('review_empty_run') + '</div>';
   }
 
   /* 데모 샘플 volcano.points → Plotly traces
@@ -740,7 +757,7 @@
   function renderVolcanoPoints(points) {
     if (!els.viz) return;
     if (!points || !points.length) {
-      els.viz.innerHTML = '<div class="result__placeholder">Volcano Plot 데이터가 없습니다. (샘플 volcano.points 확인)</div>';
+      els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_points_empty') + '</div>';
       return;
     }
     els.viz.innerHTML = '<div class="plotly-graph" id="volcano-plot"></div>';
@@ -749,7 +766,7 @@
         displayModeBar: false, responsive: true
       });
     } else {
-      els.viz.innerHTML = '<div class="result__placeholder">Plotly.js를 로드하지 못했습니다. (src/vendor/plotly.min.js 확인)</div>';
+      els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_no_plotly') + '</div>';
     }
   }
 
@@ -760,7 +777,7 @@
 
   /* PCA score plot — pc1/pc2 배열의 앞 절반=groups[0], 뒤 절반=groups[1] */
   function pcaTraces(pca) {
-    var groups = (pca && pca.groups) || ['대조군', '처리군'];
+    var groups = (pca && pca.groups) || [T('grp_control'), T('grp_treated')];
     var pc1 = (pca && pca.pc1) || [];
     var pc2 = (pca && pca.pc2) || [];
     var colors = ['#3B6EF5', '#E5484D'];
@@ -784,7 +801,7 @@
   function pcaLayout(pca) {
     pca = pca || {};
     return {
-      title: { text: 'PCA Score Plot — 그룹 간 대사체 분포', font: { size: 14 } },
+      title: { text: T('pca_title'), font: { size: 14 } },
       xaxis: { title: 'PC1 (' + (pca.var1 || 0) + '%)', zeroline: true,
                zerolinecolor: '#D2D7DD', gridcolor: '#EEF0F3' },
       yaxis: { title: 'PC2 (' + (pca.var2 || 0) + '%)', gridcolor: '#EEF0F3' },
@@ -811,7 +828,7 @@
 
   function heatmapLayout() {
     return {
-      title: { text: 'Heatmap — 대사체 발현 패턴 (z-score)', font: { size: 14 } },
+      title: { text: T('heatmap_title'), font: { size: 14 } },
       margin: { l: 150, r: 16, t: 44, b: 56 },
       xaxis: { tickangle: -30, gridcolor: 'rgba(0,0,0,0)' },
       yaxis: { autorange: 'reversed', gridcolor: 'rgba(0,0,0,0)' },
@@ -822,7 +839,7 @@
 
   /* Box Plot — 대사체별 control/treated 두 그룹 박스 (boxmode: group) */
   function boxTraces(bp) {
-    var groups = (bp && bp.groups) || ['대조군', '처리군'];
+    var groups = (bp && bp.groups) || [T('grp_control'), T('grp_treated')];
     var mets = (bp && bp.metabolites) || [];
     var colors = ['#3B6EF5', '#E5484D'];
     var keys = ['control', 'treated'];
@@ -844,8 +861,8 @@
 
   function boxLayout() {
     return {
-      title: { text: 'Box Plot — 그룹별 대사체 상대 농도', font: { size: 14 } },
-      yaxis: { title: '상대 정량 (임의 단위)', gridcolor: '#EEF0F3' },
+      title: { text: T('box_title'), font: { size: 14 } },
+      yaxis: { title: T('box_yaxis'), gridcolor: '#EEF0F3' },
       margin: { l: 52, r: 16, t: 44, b: 92 },
       legend: { orientation: 'h', y: 1.08, x: 0, font: { size: 11 } },
       boxmode: 'group',
@@ -894,7 +911,7 @@
 
   function edaCorrLayout(c) {
     return {
-      title: { text: '상관관계 히트맵 (Pearson, n=' + (c.names.length) + ')', font: { size: 14 } },
+      title: { text: T('chart_corr') + ' (Pearson, n=' + (c.names.length) + ')', font: { size: 14 } },
       margin: { l: 140, r: 16, t: 44, b: 100 },
       xaxis: { tickangle: -45, gridcolor: 'rgba(0,0,0,0)' },
       yaxis: { autorange: 'reversed', gridcolor: 'rgba(0,0,0,0)' },
@@ -909,7 +926,7 @@
       x: values,
       nbinsx: 14,
       marker: { color: color || '#3B6EF5', line: { color: '#ffffff', width: 0.6 } },
-      hovertemplate: '구간 %{x}<br>빈도 %{y}<extra></extra>'
+      hovertemplate: T('hist_hover') + '<extra></extra>'
     }];
   }
 
@@ -917,7 +934,7 @@
     var layout = {
       title: { text: title, font: { size: 14 } },
       xaxis: { title: xlabel, gridcolor: '#EEF0F3' },
-      yaxis: { title: '빈도', gridcolor: '#EEF0F3' },
+      yaxis: { title: T('hist_freq'), gridcolor: '#EEF0F3' },
       margin: { l: 52, r: 16, t: 44, b: 48 },
       bargap: 0.06,
       paper_bgcolor: 'rgba(0,0,0,0)',
@@ -960,9 +977,9 @@
     var q1 = xs[Math.floor(xs.length * 0.25)], q3 = xs[Math.floor(xs.length * 0.75)];
     var outliers = xs.filter(function (v) { return Math.abs(v) >= 2; }).length;
     function f2(v) { return Number(v).toFixed(2); }
-    return '<div class="viz-stats__head"><span>🔍 EDA 탐색적 분석</span>' +
-      '<span class="code-meta">log₂FC 평균 ' + f2(mean) + ' · 중앙값 ' + f2(med) + ' · IQR ' + f2(q3 - q1) +
-      ' · |log₂FC|≥2 이상치 ' + outliers + '건</span></div>';
+    return '<div class="viz-stats__head"><span>' + T('eda_head') + '</span>' +
+      '<span class="code-meta">log₂FC ' + T('stat_mean') + ' ' + f2(mean) + ' · ' + T('stat_median') + ' ' + f2(med) +
+      ' · IQR ' + f2(q3 - q1) + ' · |log₂FC|≥2 ' + T('stat_outliers') + ' ' + outliers + T('count_unit') + '</span></div>';
   }
 
   /* 통계 수치 요약 테이블 — volcano.points 기반 (log2FC/p-value/유의성, 상위 20) */
@@ -979,17 +996,19 @@
       return pv >= 0.001 ? pv.toFixed(4) : pv.toExponential(2);
     }
     var body = rows.map(function (r) {
-      var label = r.sig === 'up' ? '<b class="stat-up">↑ 상승</b>'
-        : r.sig === 'down' ? '<b class="stat-down">↓ 하강</b>'
+      var label = r.sig === 'up' ? '<b class="stat-up">' + T('stat_up') + '</b>'
+        : r.sig === 'down' ? '<b class="stat-down">' + T('stat_down') + '</b>'
         : '<span class="stat-ns">–</span>';
       return '<tr><td>' + esc(r.name || '') + '</td><td>' + (r.x >= 0 ? '+' : '') + Number(r.x).toFixed(2) +
         '</td><td>' + fmtP(r.y) + '</td><td>' + label + '</td></tr>';
     }).join('');
     return '<div class="viz-stats">' +
-      '<div class="viz-stats__head"><span>📋 통계 수치 요약</span>' +
-      '<span class="code-meta">총 ' + points.length + '개 · 유의 ↑' + up + ' ↓' + down + ' · 비유의 ' + ns + '</span></div>' +
+      '<div class="viz-stats__head"><span>' + T('stats_head') + '</span>' +
+      '<span class="code-meta">' + T('stats_total') + ' ' + points.length + T('cnt_item') + ' · ' + T('stats_sig') +
+      ' ↑' + up + ' ↓' + down + ' · ' + T('stats_ns') + ' ' + ns + '</span></div>' +
       '<div class="data-table-wrap viz-stats__table"><table class="data-table">' +
-      '<thead><tr><th>대사체</th><th>log₂ Fold Change</th><th>p-value</th><th>유의성</th></tr></thead>' +
+      '<thead><tr><th>' + T('th_metabolite') + '</th><th>' + T('th_log2fc') + '</th><th>' + T('th_pvalue') +
+      '</th><th>' + T('th_sig') + '</th></tr></thead>' +
       '<tbody>' + body + '</tbody></table></div>' +
       '</div>';
   }
@@ -1026,11 +1045,11 @@
       } },
       { id: 'eda-histfc', fn: function () {
         var xs = ((sample && sample.volcano && sample.volcano.points) || []).map(function (p) { return p.x; });
-        return xs.length ? { data: histTraces(xs, '#3B6EF5'), layout: histLayout('log₂FC 분포 히스토그램', 'log₂ Fold Change', 0) } : null;
+        return xs.length ? { data: histTraces(xs, '#3B6EF5'), layout: histLayout(T('hist_title_fc'), 'log₂ Fold Change', 0) } : null;
       } },
       { id: 'eda-histp', fn: function () {
         var ys = ((sample && sample.volcano && sample.volcano.points) || []).map(function (p) { return p.y; });
-        return ys.length ? { data: histTraces(ys, '#8B5CF6'), layout: histLayout('-log₁₀(p) 분포 히스토그램', '-log₁₀(p-value)', 1.301) } : null;
+        return ys.length ? { data: histTraces(ys, '#8B5CF6'), layout: histLayout(T('hist_title_p'), '-log₁₀(p-value)', 1.301) } : null;
       } },
       { id: 'eda-intensity', fn: function () {
         var vals = edaIntensityValues(sample);
@@ -1039,10 +1058,10 @@
         var data, layout;
         if (maxV > 10000) {
           data = histTraces(vals.map(function (v) { return Math.log10(v + 1); }), '#10B981');
-          layout = histLayout('Intensity 분포 (log₁₀)', 'log₁₀(Intensity)');
+          layout = histLayout(T('hist_title_int_log'), 'log₁₀(Intensity)');
         } else {
           data = histTraces(vals, '#10B981');
-          layout = histLayout('Intensity 분포', 'Intensity');
+          layout = histLayout(T('hist_title_int'), 'Intensity');
         }
         return { data: data, layout: layout };
       } }
@@ -1051,7 +1070,7 @@
       var el = document.getElementById(it.id);
       if (!el) return;
       var chart = it.fn();
-      if (!chart) { el.innerHTML = '<div class="result__placeholder">데이터 없음</div>'; return; }
+      if (!chart) { el.innerHTML = '<div class="result__placeholder">' + T('no_data') + '</div>'; return; }
       global.Plotly.newPlot(el, chart.data, chart.layout, { displayModeBar: false, responsive: true });
     });
   }
@@ -1060,23 +1079,23 @@
   function renderViz(sample) {
     if (!els.viz) return;
     if (!global.Plotly) {
-      els.viz.innerHTML = '<div class="result__placeholder">Plotly.js를 로드하지 못했습니다. (src/vendor/plotly.min.js 확인)</div>';
+      els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_no_plotly') + '</div>';
       return;
     }
     els.viz.innerHTML =
       vizStatsHtml(sample) +
       '<div class="viz-grid">' +
-      vizCard('viz-volcano', 'Volcano Plot') +
-      vizCard('viz-pca', 'PCA Score Plot') +
-      vizCard('viz-heatmap', 'Heatmap (z-score)') +
-      vizCard('viz-box', 'Box Plot') +
+      vizCard('viz-volcano', T('chart_volcano')) +
+      vizCard('viz-pca', T('chart_pca')) +
+      vizCard('viz-heatmap', T('chart_heatmap')) +
+      vizCard('viz-box', T('chart_box')) +
       '</div>' +
       edaStatsHtml(sample) +
       '<div class="viz-grid">' +
-      vizCard('eda-corr', '상관관계 히트맵 (Pearson)') +
-      vizCard('eda-histfc', 'log₂FC 분포') +
-      vizCard('eda-histp', '-log₁₀(p) 분포') +
-      vizCard('eda-intensity', 'Intensity 분포') +
+      vizCard('eda-corr', T('chart_corr')) +
+      vizCard('eda-histfc', T('chart_histfc')) +
+      vizCard('eda-histp', T('chart_histp')) +
+      vizCard('eda-intensity', T('chart_intensity')) +
       '</div>';
     drawAllCharts(sample);
   }
@@ -1091,7 +1110,7 @@
   function demoTable(table) {
     var cols = (table && table.columns) || [];
     var rows = (table && table.rows) || [];
-    if (!cols.length) return '<div class="result__placeholder">동정 결과 테이블이 없습니다. (샘플 table 확인)</div>';
+    if (!cols.length) return '<div class="result__placeholder">' + T('code_empty') + '</div>';
     var head = '<thead><tr>' + cols.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead>';
     var body = '<tbody>' + rows.slice(0, 50).map(function (r) {
       return '<tr>' + cols.map(function (_, ci) {
@@ -1101,10 +1120,10 @@
     }).join('') + '</tbody>';
     var more = rows.length - 50;
     return '<div class="data-table-wrap">' +
-      '<div class="data-table__head"><span>동정 결과</span>' +
+      '<div class="data-table__head"><span>' + T('code_head') + '</span>' +
       '<span class="code-meta">' + rows.length + ' rows</span></div>' +
       '<table class="data-table">' + head + body + '</table>' +
-      (more > 0 ? '<p class="code-meta">… 외 ' + more + '행 생략</p>' : '') +
+      (more > 0 ? '<p class="code-meta">' + T('rows_omitted') + more + T('rows_unit') + '</p>' : '') +
       '</div>';
   }
 
@@ -1113,12 +1132,12 @@
     var dur = ((performance.now() - startedAt) / 1000).toFixed(1);
     var steps = sample.steps || [];
     var grid = [
-      ['샘플', sample.title || sample.id || '-'],
-      ['상태', '완료 (데모 시뮬레이션)'],
-      ['완료 단계', steps.length + ' / ' + DEMO_TOTAL],
-      ['소요 시간', dur + 's'],
-      ['의뢰서 파일', '(데모 샘플)'],
-      ['분석 CSV', '(데모 샘플)']
+      [T('sum_sample'), i18nPick(sample, 'title') || sample.id || '-'],
+      [T('sum_status'), T('sum_status_done')],
+      [T('sum_done_steps'), steps.length + ' / ' + DEMO_TOTAL],
+      [T('sum_duration'), dur + 's'],
+      [T('sum_request_file'), T('sum_demo_sample')],
+      [T('sum_data_csv'), T('sum_demo_sample')]
     ].map(function (kv) {
       return '<div class="meta-summary__item"><b>' + esc(kv[0]) + '</b><span>' + esc(kv[1]) + '</span></div>';
     }).join('');
@@ -1126,9 +1145,9 @@
       return '<li class="is-done">✓ ' + esc((i + 1) + '. ' + (s.name || s.slot)) + '</li>';
     }).join('');
     return '<div class="meta-summary">' +
-      '<h4>실행 요약</h4><div class="meta-summary__grid">' + grid + '</div>' +
-      '<h4>파이프라인 단계</h4><ul class="meta-summary__steps">' + stepList + '</ul>' +
-      '<h4>결과 요약</h4><p class="code-meta">' + esc(sample.summary || '(요약 없음)') + '</p>' +
+      '<h4>' + T('summary_head') + '</h4><div class="meta-summary__grid">' + grid + '</div>' +
+      '<h4>' + T('summary_steps_head') + '</h4><ul class="meta-summary__steps">' + stepList + '</ul>' +
+      '<h4>' + T('summary_result_head') + '</h4><p class="code-meta">' + esc(sample.summary || T('sum_no_summary')) + '</p>' +
       '</div>';
   }
 
@@ -1136,10 +1155,10 @@
   async function runDemo(sample, memory, startedAt) {
     var steps = sample.steps || [];
     if (h) {
-      if (els.viz) els.viz.innerHTML = '<div class="result__placeholder">분석이 완료되면 Volcano Plot이 여기에 표시됩니다.</div>';
+      if (els.viz) els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_pending') + '</div>';
       h.setSummary(0, DEMO_TOTAL, 0);
       h.log('MetaboT', 'running', 'MetaboT-Automation 데모 시작 — 샘플: <b>' +
-        esc(sample.title || sample.id) + '</b>');
+        esc(i18nPick(sample, 'title') || sample.id) + '</b>');
     }
 
     var prevCount = 0;
@@ -1265,7 +1284,7 @@
     }
 
     if (h) {
-      if (els.viz) els.viz.innerHTML = '<div class="result__placeholder">분석이 완료되면 Volcano Plot이 여기에 표시됩니다.</div>';
+      if (els.viz) els.viz.innerHTML = '<div class="result__placeholder">' + T('viz_pending') + '</div>';
       h.setSummary(0, TOTAL_STEPS, 0);
       h.log('MetaboT', 'running', 'MetaboT-Automation 시작 — 업로드: ' +
         esc([reqFile && reqFile.name, dataFile && dataFile.name].filter(Boolean).join(', ') || '없음'));
