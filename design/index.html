@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧬 대사체 분석 자동화 시스템 (MetaboT-Automation)</title>
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <!-- ============================================================= -->
+  <!-- MetaboT-Automation — 대사체 분석 자동화. Light-mode UI structure -->
+  <!-- This file is STRUCTURE ONLY. Designer delivers HTML/CSS.      -->
+  <!-- JS orchestration / agent logic is filled in by Developer.     -->
+  <!-- Mount points (ids) are stable contracts for Developer:        -->
+  <!--   #input-bar  #preset-chips  #run-btn                         -->
+  <!--   #pipeline-col                                            -->
+  <!--   #log-timeline                                            -->
+  <!--   #result-panel  #tab-doc  #tab-code  #tab-review          -->
+  <!--   #score-badge                                            -->
+  <!-- ============================================================= -->
+
+  <div class="app">
+    <!-- ===================================================== -->
+    <!-- TOP INPUT BAR (mount: #input-bar)                     -->
+    <!-- Developer injects: input value, run handler, chips.   -->
+    <!-- ===================================================== -->
+    <header class="topbar" id="input-bar">
+      <!-- Brand mark — pure SVG, no external image assets -->
+      <div class="brand">
+        <svg class="brand__logo" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3B6EF5" />
+              <stop offset="55%" stop-color="#7C5CFC" />
+              <stop offset="100%" stop-color="#12A150" />
+            </linearGradient>
+          </defs>
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#brandGrad)" />
+          <path d="M10 21 L16 9 L22 21" fill="none" stroke="#fff" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="16" cy="24" r="1.8" fill="#fff" />
+        </svg>
+        <div class="brand__text">
+          <span class="brand__name">MetaboT-Automation</span>
+          <span class="brand__sub">바이오 대사체 분석 자동화 — 의뢰서 → 최종 보고서</span>
+        </div>
+      </div>
+
+      <!-- Header menus: 사용법(모달) / 샘플 다운로드 / 시스템 소개 -->
+      <nav class="head-menu" aria-label="헤더 메뉴">
+        <button class="menu__trigger menu__btn" type="button" data-open="modal-usage">📖 사용법</button>
+        <details class="menu">
+          <summary class="menu__trigger">🧪 샘플 다운로드</summary>
+          <div class="menu__list">
+            <a class="menu__item" href="samples/의뢰서_T_coffeoides.md" download>📄 의뢰서 예시</a>
+            <a class="menu__item" href="samples/LCMS_T_coffeoides.csv" download>📊 LC-MS 데이터 예시</a>
+            <a class="menu__item" href="samples/mock_metabolomics_data.csv" download>📈 Volcano용 통계 데이터</a>
+          </div>
+        </details>
+        <details class="menu">
+          <summary class="menu__trigger">📌 시스템 소개</summary>
+          <div class="menu__list">
+            <button class="menu__item" type="button" data-open="modal-poster">🖼️ 소개 포스터</button>
+            <button class="menu__item" type="button" data-open="modal-briefing">📘 브리핑 보고서</button>
+          </div>
+        </details>
+      </nav>
+    </header>
+
+    <!-- Input row: prompt + preset + run (2단 — 헤더 아래) -->
+    <div class="input-bar" id="input-bar">
+      <div class="input-wrap">
+        <span class="input-wrap__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+        </span>
+        <input
+          type="text"
+          id="prompt-input"
+          class="input-wrap__field"
+          placeholder="분석 의뢰서와 LC-MS 데이터를 업로드하고 분석 목적을 입력하세요"
+          data-role="prompt"
+          aria-label="작업 입력"
+        />
+      </div>
+      <div class="chips" id="preset-chips" role="group" aria-label="프리셋">
+        <button class="chip is-active" type="button" data-preset="업로드한 질량분석 CSV의 대사체 차등 발현을 분석하고 지식그래프 기반 동정 보고서를 작성해줘" data-intent="metabot">
+          <span class="chip__dot chip__dot--bio"></span>🧬 대사체 분석
+        </button>
+      </div>
+      <button class="run-btn" id="run-btn" type="button" data-role="run">
+        ▶️ 분석 시작
+      </button>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- SHELL: 왼쪽 네비게이션 + 뷰 분리 (라운드2)             -->
+    <!-- hash 뷰 전환: #/run(분석 실행) #/result(분석 결과)     -->
+    <!--                #/admin(관리자 — 라운드3에서 구현)      -->
+    <!-- 뷰 전환 JS: src/view.js (맨 마지막 스크립트로 로드)    -->
+    <!-- ===================================================== -->
+    <div class="shell">
+
+      <!-- ---------- 왼쪽 사이드바 네비게이션 ---------- -->
+      <nav class="side-nav" aria-label="주요 메뉴">
+        <button class="side-nav__item is-active" type="button" data-view="run" aria-current="page">🧪 분석 실행</button>
+        <button class="side-nav__item" type="button" data-view="result" aria-current="false">📊 분석 결과</button>
+        <button class="side-nav__item" type="button" data-view="admin" aria-current="false">⚙️ 관리자</button>
+      </nav>
+
+      <!-- ===================================================== -->
+      <!-- VIEW 1: 분석 실행 (업로드 패널 + 파이프라인/로그)      -->
+      <!-- ===================================================== -->
+      <main class="view" id="view-run" data-view-panel="run">
+        <div class="run-layout">
+
+          <!-- 좌: 업로드 패널 (380px 고정 · 세로 스크롤) -->
+          <aside class="run-aside" aria-label="업로드 패널">
+    <div class="upload-panel" id="upload-panel">
+      <div class="upload-panel__title">🧬 MetaboT-Automation — 대사체 분석 자동화</div>
+      <!-- 제안용 데모 모드: 파일 업로드 대신 데모 샘플 5종 선택.
+           샘플 카드 목록은 metabot.js가 demo_data/index.json에서 로드해 렌더한다. -->
+      <div class="demo-samples">
+        <div class="demo-samples__head">
+          <span>🧪 데모 샘플 선택</span>
+          <em>샘플을 클릭하면 상세 내용과 결과 미리보기가 채워집니다</em>
+        </div>
+        <div class="demo-samples__grid" data-slot="sample-list">
+          <div class="demo-samples__empty">샘플 목록을 불러오는 중…</div>
+        </div>
+        <div class="sample-detail" data-slot="sample-detail" hidden></div>
+      </div>
+      <!-- 의뢰서/데이터 업로드 필드 (데모 모드: 파일명 표시, 분석은 샘플 기준) -->
+      <div class="upload-panel__grid upload-panel__grid--3">
+        <label class="upload-field">
+          <span class="upload-field__label">의뢰서 <em>PDF · TXT · MD</em></span>
+          <input type="file" id="request-file" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" />
+          <span class="upload-field__file" data-slot="request-file-name">선택된 파일 없음</span>
+        </label>
+        <label class="upload-field">
+          <span class="upload-field__label">질량분석/통계 CSV <em>Metabolite_Name · log2_Fold_Change · p_value</em></span>
+          <input type="file" id="data-file" accept=".csv,text/csv" />
+          <span class="upload-field__file" data-slot="data-file-name">선택된 파일 없음</span>
+        </label>
+        <label class="upload-field">
+          <span class="upload-field__label">추가 지시사항 <em>선택</em></span>
+          <textarea id="instruction-input" rows="2" placeholder="분석 목적, 비교군, 관심 대사경로 등을 입력하세요 (선택)"></textarea>
+        </label>
+      </div>
+    </div>
+          </aside>
+
+          <!-- 우: 파이프라인 가로 스트립 + 실행 로그 (전체 폭) -->
+          <div class="run-main">
+
+            <!-- ---------- PIPELINE: 가로 5열 스트립 (mount: #pipeline-col) ---------- -->
+            <!-- 5 fixed agent nodes. Developer toggles data-state.                  -->
+            <!-- data-state values: idle | running | done | failed                   -->
+            <aside class="pipeline pipeline--strip" id="pipeline-col" aria-label="파이프라인">
+              <div class="pipeline__head">
+                <h2 class="panel-title" style="margin:0">파이프라인 노드</h2>
+                <!-- Run summary (observability). DEVELOPER: fill counts / duration. -->
+                <div class="pipeline__summary" data-slot="run-summary">
+          <span class="summary__item">진행 <b data-slot="summary-done">0</b>/<b data-slot="summary-total">5</b></span>
+          <span class="summary__item">소요 <b data-slot="summary-duration">0.0s</b></span>
+        </div>
+              </div>
+
+              <!-- DEVELOPER: nodes are static scaffold. Set data-state + fill .node__meta. -->
+              <ol class="nodes">
+          <li class="node" data-agent="orchestrator" data-state="idle" data-order="0">
+            <span class="node__status" aria-hidden="true"></span>
+            <div class="node__body">
+              <span class="node__name">FileParser</span>
+              <span class="node__role">의뢰서·데이터 파싱 → 정형 JSON</span>
+              <span class="node__meta" data-slot="meta"></span>
+            </div>
+          </li>
+
+          <li class="node" data-agent="researcher" data-state="idle" data-order="1">
+            <span class="node__status" aria-hidden="true"></span>
+            <div class="node__body">
+              <span class="node__name">Entry·Validator</span>
+              <span class="node__role">질문 분류 · 유효성 검증</span>
+              <span class="node__meta" data-slot="meta"></span>
+            </div>
+          </li>
+
+          <li class="node" data-agent="writer" data-state="idle" data-order="2">
+            <span class="node__status" aria-hidden="true"></span>
+            <div class="node__body">
+              <span class="node__name">ENPKG 해석</span>
+              <span class="node__role">한국어 엔티티 매핑 · 엔티티 해석</span>
+              <span class="node__meta" data-slot="meta"></span>
+            </div>
+          </li>
+
+          <li class="node" data-agent="coder" data-state="idle" data-order="3">
+            <span class="node__status" aria-hidden="true"></span>
+            <div class="node__body">
+              <span class="node__name">SPARQL 조회</span>
+              <span class="node__role">지식그래프(ENPKG) 질의 · 자가수정</span>
+              <span class="node__meta" data-slot="meta"></span>
+            </div>
+          </li>
+
+          <li class="node" data-agent="reviewer" data-state="idle" data-order="4">
+            <span class="node__status" aria-hidden="true"></span>
+            <div class="node__body">
+              <span class="node__name">ReportGenerator</span>
+              <span class="node__role">RAG 논문 검증 · 최종 보고서</span>
+              <span class="node__meta" data-slot="meta"></span>
+            </div>
+          </li>
+        </ol>
+            </aside>
+
+            <!-- ---------- LOG TIMELINE (mount: #log-timeline) ---------- -->
+            <!-- DEVELOPER: append .log-entry nodes (latest at bottom, auto-scroll). -->
+            <section class="timeline" id="log-timeline" aria-label="에이전트 로그">
+        <h2 class="panel-title">
+          실행 로그
+          <span class="panel-title__hint">최신 항목이 하단에 추가됩니다</span>
+        </h2>
+        <div class="timeline__scroll" data-slot="log-list">
+          <!-- Empty state shown until first run -->
+          <div class="timeline__empty" data-slot="log-empty">
+            <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor"
+                 stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <p>의뢰서와 데이터를 업로드하고 <b>분석 시작</b>을 누르면<br />에이전트 로그가 여기에 스트리밍됩니다.</p>
+          </div>
+        </div>
+      </section>
+
+          </div>
+        </div>
+      </main>
+
+      <!-- ===================================================== -->
+      <!-- VIEW 2: 분석 결과 (result-panel 6탭 전체 폭)           -->
+      <!-- ===================================================== -->
+      <main class="view" id="view-result" data-view-panel="result" hidden>
+        <!-- 샘플 미선택 안내 배너 (view.js가 상태에 따라 표시/숨김) -->
+        <div class="result-empty-hint" id="result-empty-hint">
+          <span>🧪 샘플을 선택하고 ▶️ 분석 시작을 누르면 결과가 여기에 표시됩니다.</span>
+          <button type="button" data-view="run">🧪 분석 실행으로 이동</button>
+        </div>
+
+        <!-- ---------- RESULT PANEL (mount: #result-panel) ---------- -->
+        <aside class="result" id="result-panel" aria-label="결과 패널">
+        <div class="result__head">
+          <h2 class="panel-title" style="margin:0">결과</h2>
+          <!-- Review score badge (mount: #score-badge) -->
+          <!-- DEVELOPER: set data-score + data-verdict; text = score value. -->
+          <span class="score-badge" id="score-badge" data-score="" data-verdict="" hidden>
+            <span class="score-badge__value" data-slot="score-value">–</span>
+            <span class="score-badge__label" data-slot="score-label">리뷰</span>
+          </span>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs" role="tablist" aria-label="결과 탭">
+          <button class="tab is-active" role="tab" aria-selected="true"  data-tab="doc"     aria-controls="tab-doc">📝 AI 보고서</button>
+          <button class="tab"           role="tab" aria-selected="false" data-tab="request" aria-controls="tab-request">📄 의뢰서</button>
+          <button class="tab"           role="tab" aria-selected="false" data-tab="data"    aria-controls="tab-data">📊 데이터</button>
+          <button class="tab"           role="tab" aria-selected="false" data-tab="code"    aria-controls="tab-code">📋 분석 결과</button>
+          <button class="tab"           role="tab" aria-selected="false" data-tab="viz"     aria-controls="tab-viz">📊 통계 시각화</button>
+          <button class="tab"           role="tab" aria-selected="false" data-tab="review"  aria-controls="tab-review">📋 파이프라인 요약</button>
+        </div>
+
+        <!-- Tab panels (mounts: #tab-doc / #tab-request / #tab-data / #tab-code / #tab-viz / #tab-review) -->
+        <!-- DEVELOPER: inject artifact content into each data-slot below. -->
+        <div class="tab-panels">
+          <div class="tab-panel is-active" id="tab-doc" role="tabpanel" data-tabpanel="doc">
+            <div class="result__slot" data-slot="doc-content">
+              <div class="result__placeholder">분석 보고서(최종 보고서)가 여기에 표시됩니다.</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-request" role="tabpanel" data-tabpanel="request" hidden>
+            <div class="result__slot" data-slot="request-content">
+              <div class="result__placeholder">의뢰서(분석 요청 문서)가 여기에 표시됩니다.</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-data" role="tabpanel" data-tabpanel="data" hidden>
+            <div class="result__slot" data-slot="data-content">
+              <div class="result__placeholder">원본 데이터 테이블(LC-MS 피처)이 여기에 표시됩니다.</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-code" role="tabpanel" data-tabpanel="code" hidden>
+            <div class="result__slot" data-slot="code-content">
+              <div class="result__placeholder">SPARQL 조회 결과(동정 테이블)가 여기에 표시됩니다.</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-review" role="tabpanel" data-tabpanel="review" hidden>
+            <div class="result__slot" data-slot="review-content">
+              <div class="result__placeholder">RAG 논문 검증 결과 · 파이프라인 요약이 여기에 표시됩니다.</div>
+            </div>
+          </div>
+
+          <div class="tab-panel" id="tab-viz" role="tabpanel" data-tabpanel="viz" hidden>
+            <div class="result__slot" data-slot="viz-content">
+              <div class="result__placeholder">Volcano Plot이 여기에 표시됩니다. (질량분석/통계 CSV 필요)</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+      </main>
+
+      <!-- ===================================================== -->
+      <!-- VIEW 3: 관리자 (자리표시 — 라운드3에서 구현)            -->
+      <!-- ===================================================== -->
+      <main class="view" id="view-admin" data-view-panel="admin" hidden>
+        <div class="admin-placeholder">
+          <div class="admin-placeholder__icon" aria-hidden="true">⚙️</div>
+          <h2 class="admin-placeholder__title">관리자 페이지 (준비 중)</h2>
+          <p class="admin-placeholder__desc">라운드 3에서 구현 예정 — 데모 샘플 관리 · 실행 이력 · 파이프라인 설정 기능이 제공됩니다.</p>
+          <button type="button" data-view="run">🧪 분석 실행으로 이동</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Developer wires orchestration JS here (outside Designer scope). -->
+  <!-- <script src="../src/orchestrator.js?v=3"></script> -->
+  <!-- MetaboT: <script src="../src/vendor/plotly.min.js"></script> <script src="../src/metabot.js?v=11"></script> <script src="../src/modal.js?v=5"></script> -->
+  <!-- 뷰 전환(라운드2): <script src="../src/view.js?v=1"></script> -->
+
+  <!-- 사용법 모달: 3단계 + 실제 데모 화면 스크린샷 -->
+  <div class="modal-overlay" id="modal-usage" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <span>📖 사용법 — MetaboT-Automation 데모</span>
+        <button class="modal__close" type="button" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="modal__body">
+        <div class="usage-step">
+          <h3 class="usage-step__title">① 파일/샘플 선택</h3>
+          <p class="usage-step__desc">의뢰서(PDF/TXT/MD)와 질량분석/통계 CSV를 업로드하거나, 업로드 패널의 🧪 데모 샘플 5종 중 하나를 클릭합니다. 샘플을 선택하면 프롬프트와 결과 미리보기(📝 보고서 · 📄 의뢰서 · 📊 데이터 · 📊 Volcano)가 즉시 채워집니다.</p>
+          <div class="usage-step__shot"><img src="assets/screens/usage-main.png?v=2" alt="메인 화면 — 파일/샘플 선택" /></div>
+        </div>
+        <div class="usage-step">
+          <h3 class="usage-step__title">② ▶️ 분석 시작</h3>
+          <p class="usage-step__desc">▶️ 분석 시작을 누르면 AI 에이전트 파이프라인(의뢰서 파싱 → 한국어 엔티티 매핑 → 지식그래프 조회 → RAG 보고서)이 5단계로 자동 실행됩니다. 왼쪽 파이프라인 노드와 실행 로그 타임라인에서 진행 상황을 실시간으로 확인할 수 있습니다.</p>
+          <div class="usage-step__shot"><img src="assets/screens/usage-run.png?v=2" alt="파이프라인 진행 화면" /></div>
+        </div>
+        <div class="usage-step">
+          <h3 class="usage-step__title">③ 결과 확인</h3>
+          <p class="usage-step__desc">완료 후 결과 패널의 6개 탭에서 최종 결과를 확인합니다. 📝 AI 보고서(다운로드 가능) · 📄 의뢰서 · 📊 데이터 · 📋 분석 결과 · 📊 통계 시각화(Volcano/PCA/Heatmap/Box Plot 선택) · 📋 파이프라인 요약.</p>
+          <div class="usage-step__shot"><img src="assets/screens/usage-result.png?v=2" alt="결과 6탭 화면" /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 소개 모달: 포스터(이미지) / 브리핑 보고서(fetch 텍스트) -->
+  <div class="modal-overlay" id="modal-poster" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <span>🖼️ 소개 포스터</span>
+        <button class="modal__close" type="button" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="modal__body modal__body--img">
+        <img src="assets/poster.png" alt="MetaboT-Automation 소개 포스터" />
+      </div>
+      <div class="modal__foot">
+        <a class="sample-link" href="assets/poster.png" download>⬇ 원본 다운로드</a>
+      </div>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-briefing" hidden data-fetch="docs/브리핑_보고서.md">
+    <div class="modal">
+      <div class="modal__head">
+        <span>📘 브리핑 보고서</span>
+        <button class="modal__close" type="button" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="modal__body">
+        <pre class="modal__pre" data-slot="modal-text">불러오는 중...</pre>
+      </div>
+      <div class="modal__foot">
+        <a class="sample-link" href="docs/브리핑_보고서.md" download>⬇ 원본 다운로드</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

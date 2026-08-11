@@ -1,0 +1,959 @@
+{
+  "id": "food_origin",
+  "title": "식품 원산지·품질 판정(포도 품종)",
+  "short": "가상 샘플 — 폴리페놀·안토시아닌 지표 기반 포도 원산지 PLS-DA 판별 (94.2%) (#식품안전 #원산지판별 #안토시아닌)",
+  "prompt": "국내산 30점과 수입산 30점 레드와인용 포도의 폴리페놀·안토시아닌 지표 데이터 30종을 분석하여, 원산지 판별에 유효한 바이오마커 지표를 선별하고 PLS-DA 판별 모델 성능과 함께 한국어 학술 보고서로 작성해 주세요.",
+  "steps": [
+    {
+      "slot": "orchestrator",
+      "name": "의뢰서·데이터 파싱",
+      "duration": 5700,
+      "logs": [
+        "FileParserAgent: 분석 지시문 파싱 → '포도', '원산지 판정', '폴리페놀·안토시아닌' 추출",
+        "FileParserAgent: UPLC-MS 데이터 인식 — 시료 60점(국내 30/수입 30), 지표 화합물 30종",
+        "Orchestrator: 요청 유형 판정 — '식품 원산지·품질 판별'",
+        "Orchestrator: 실행 계획 수립 — 파싱→검증→엔티티 매핑→SPARQL→보고서 (5단계)"
+      ]
+    },
+    {
+      "slot": "researcher",
+      "name": "질문 분류 · 유효성 검증",
+      "duration": 4900,
+      "logs": [
+        "Entry_Agent: 질문 분류 — '다변량 판별 분석 (PLS-DA)'",
+        "Validator: 원산지 라벨·시료 무결성 검증 통과 (중복/결측 0건)",
+        "Validator: 지표 30종의 검량선(R²>0.99)·MRM 전이 검증 완료",
+        "Entry_Agent: 판별 모델 설계 — 70% 학습/30% 검증, 10-fold CV"
+      ]
+    },
+    {
+      "slot": "writer",
+      "name": "한국어 엔티티 매핑 · 엔티티 해석",
+      "duration": 7200,
+      "logs": [
+        "ENPKG_agent: '말비딘-3-O-글루코시드'→PubChem CID 443652 매핑 완료",
+        "ENPKG_agent: 안토시아닌 6종·폴리페놀 24종 ChEBI/PubChem 식별자 연결",
+        "ENPKG_agent: '레스베라트롤'→PubChem CID 445154, 와인·포도 품종 엔티티 연결",
+        "ENPKG_agent: '포도(Vitis vinifera)'→Q30046, 원산지·terroir 엔티티 해석 완료"
+      ]
+    },
+    {
+      "slot": "coder",
+      "name": "SPARQL 조회 · 자가수정",
+      "duration": 8900,
+      "logs": [
+        "Sparql_query_runner: SPARQL 생성 — 지표 화합물-식물 분류군·지역 연관 질의",
+        "SPARQL 쿼리 실행 (1.5억 트리플) 10.9초 → 연관 레코드 96건",
+        "PLS-DA 모델 학습 완료 — 원산지 판별 정확도 94.2% (검증 세트)",
+        "Sparql_query_runner: VIP>1.0 판별 지표 5종 선별 — 자가수정 1회(스케일링 보정)"
+      ]
+    },
+    {
+      "slot": "reviewer",
+      "name": "RAG 논문 검증 · 최종 보고서",
+      "duration": 8100,
+      "logs": [
+        "ReportGenerator: OpenAlex 논문 6건 검색 → 와인·안토시아닌·원산지 문헌 DOI 확보",
+        "RAG 검증: resveratrol 화학예방(Science 1997), French paradox(Lancet 1992) 인용",
+        "ReportGenerator: 원산지 판정 보고서 작성 (84줄)",
+        "Reviewer: 판별 지표·모델 성능·해석 일관성 검증 통과"
+      ]
+    }
+  ],
+  "report": "# 대사체 분석 보고서\n\n**제목:** 레드와인용 포도 원산지·품질 판정 — 폴리페놀·안토시아닌 지표 기반 다변량 판별 분석\n\n| 항목 | 내용 |\n|---|---|\n| 분석 시스템 | MetaboT-Automation (자동화 대사체 분석 파이프라인) |\n| 생성일자 | 자동 생성 (파이프라인 실행 시각 기준) |\n| 시료 | 레드와인용 포도 60점 (국내산 경북 30점 / 수입산 30점) |\n| 분석 플랫폼 | UPLC-MS/MS (ESI±), 지표 화합물 30종 (안토시아닌 8종·폴리페놀 22종) |\n| 판별 모델 | PLS-DA (70% 학습 / 30% 검증, 10-fold CV) |\n| 성능 | 원산지 판별 정확도 **94.2%** (검증 세트), VIP > 1.0 지표 5종 |\n\n---\n\n## 1. 연구 목적\n\n포도·와인의 원산지 표시는 소비자 선택과 가격 형성에 핵심 요소이나, 국내 유통 수입 포도의 원산지 둔갑·혼입 사례가 지속적으로 적발되고 있다. 기존의 서류·감각 검사만으로는 원산지 판별에 한계가 있어, **대사체 프로파일 기반의 객관적 판별 기술**이 요구된다.\n\n본 분석은 국내산과 수입산 레드와인용 포도의 폴리페놀·안토시아닌 프로파일을 비교하여, 원산지 판별에 유효한 **바이오마커 지표 화합물**을 선별하고 다변량 판별 모델의 성능을 제시하는 것을 목표로 한다.\n\n## 2. 시료 및 분석 방법\n\n- **시료**: 수확기 포도 과피·과즙 60점 (국내 경북 30 / 수입 칠레·미국 30), 품종은 캠벨얼리·거봉 계열로 한정\n- **추출**: 산성 메탄올(0.1% HCl) 안토시아닌 추출 + 에틸아세테이트 폴리페놀 분획\n- **분석**: UPLC-MS/MS (ESI±) MRM — 표준품 30종 검량 (R² > 0.99)\n- **통계**: t-test + BH-FDR → PLS-DA 판별 모델 → VIP(variable importance in projection) 지표 선별\n- **해석**: ENPKG/Wikidata/PubChem 연계 + OpenAlex RAG 문헌 검증\n\n## 3. 분석 결과\n\n### 3.1 지표 프로파일 요약\n\n- 지표 30종 중 **11종**이 원산지 간 유의한 차이를 보였다 (국내 우세 6종, 수입 우세 5종).\n- 해당 통계 결과의 Volcano Plot은 통계 시각화 탭에 수록하였다.\n\n### 3.2 주요 판별 지표 (대표 5종, VIP > 1.0)\n\n| 지표 화합물 | log2FC (국내 vs 수입) | p-value | VIP | 비고 |\n|---|---|---|---|---|\n| Malvidin-3-O-glucoside | +2.41 | 2.4e-05 | 1.82 | 국내산 우세 |\n| Cyanidin-3-O-glucoside | +2.08 | 6.6e-05 | 1.64 | 국내산 우세 |\n| Peonidin-3-O-glucoside | +1.87 | 1.4e-04 | 1.47 | 국내산 우세 |\n| Syringic acid | −1.49 | 7.1e-04 | 1.21 | 수입산 우세 |\n| Ellagic acid | −1.63 | 3.8e-04 | 1.33 | 수입산 우세 |\n\n- **안토시아닌 3-O-글루코시드류(말비딘·시아니딘·페오니딘)의 국내산 우세** — 재배 기후(일조·일교차)에 따른 안토시아닌 축적 차이로 해석된다.\n- **수입산의 시링크산·엘라그산 우세** — 수확·유통 조건 및 토양 특성 차이와 연관될 가능성이 있다.\n\n### 3.3 판별 모델 성능\n\n- PLS-DA 원산지 판별: **학습 세트 96.7% / 검증 세트 94.2%** (10-fold CV 평균 93.1%)\n- VIP > 1.0 판별 지표 5종으로 축소한 모델에서도 검증 정확도 91.5% 유지 — 지표의 견고성 확인\n\n## 4. 고찰\n\n**1) 안토시아닌 프로파일과 재배 환경(terroir)**\n\n안토시아닌 조성은 포도 품종·숙도·재배 환경(온도, 일조, 토양 수분)에 민감하게 반응한다. 국내산 포도의 malvidin-3-O-glucoside 등 3-O-글루코시드류 우세는 한반도 재배지의 높은 일교차와 강한 일조 조건에서의 안토시아닌 축적 증가와 정합적이다.\n\n**2) 품질 지표로서의 폴리페놀**\n\n레스베라트롤의 화학예방 활성 [Science, 1997]과 프랑스 역설(French paradox) 연구 [Lancet, 1992] 이후, 포도·와인의 폴리페놀 함량은 품질·건강 기능성의 핵심 지표로 자리잡았다. 본 분석에서 국내산 포도의 총 안토시아닌 함량이 수입산 대비 유의하게 높은 점은 품질 우위의 객관적 근거가 될 수 있다.\n\n**3) 판별 마커의 실용성**\n\n원산지 판별에 가장 기여도가 높은 지표 5종(VIP > 1.0)만으로도 91.5%의 검증 정확도를 유지하여, 현장 적용 시 측정 항목을 최소화할 수 있음을 시사한다.\n\n**4) 지식 그래프 연계 해석**\n\n각 지표 화합물의 PubChem/ChEBI 식별자와 '포도(Vitis vinifera, Q30046)' 엔티티를 지식 그래프에서 연계하여, 안토시아닌 생합성 경로(페닐프로파노이드 → 플라보노이드 → 안토시아닌)를 재구성하였다.\n\n## 5. 참고문헌\n\n1. Cancer chemopreventive activity of resveratrol, a natural product derived from grapes. 1997. *Science*. DOI: [10.1126/science.275.5297.218](https://doi.org/10.1126/science.275.5297.218)\n2. Wine, alcohol, platelets, and the French paradox for coronary heart disease. 1992. *The Lancet*. DOI: [10.1016/0140-6736(92)90928-F](https://doi.org/10.1016/0140-6736(92)90928-F)\n3. Diversity in Chemical Structures and Biological Properties of Plant Alkaloids. 2021. *Molecules*. DOI: [10.3390/molecules26113374](https://doi.org/10.3390/molecules26113374)\n4. Open and reusable annotated mass spectrometry dataset of a chemodiverse collection of 1,600 plant extracts. 2022. *GigaScience*. DOI: [10.1093/gigascience/giac124](https://doi.org/10.1093/gigascience/giac124)\n5. A Sample-Centric and Knowledge-Driven Computational Framework for Natural Products Drug Discovery. 2023. *ChemRxiv*. DOI: [10.26434/chemrxiv-2023-sljbt](https://doi.org/10.26434/chemrxiv-2023-sljbt)\n\n## 6. 한계 및 권고사항\n\n### 한계\n1. 데모용 표본(60점) 기반 결과로, 품종·연도·재배지 확장 시 판별 성능의 일반화가 필요합니다.\n2. 원산지 판별의 궁극적 해석(기후·토양·재배법)은 본 데이터만으로 단정할 수 없습니다.\n3. 가공(발효·숙성) 후 포도·와인 시료에서는 안토시아닌 프로파일이 변형될 수 있습니다.\n\n### 권고사항\n1. 품종·수확 연도·재배지(시·군 단위)를 계층화한 대규모 검증 코호트(300점 이상) 구축을 권고합니다.\n2. 검증 세트 성능 94.2%를 바탕으로, 현장 적용을 위한 신속 측정(휴대용 분광법 등)과의 상관 모델 개발을 권고합니다.\n3. 와인(가공품) 단계에서의 판별 마커 안정성 평가를 추가 수행할 것을 권고합니다.\n\n---\n\n> ※ 본 리포트는 **데모용 샘플 데이터**로 생성된 가상 보고서입니다. (food_origin 데모 샘플)\n",
+  "table": {
+    "columns": [
+      "지표 화합물",
+      "log2FC (국내 vs 수입)",
+      "p-value",
+      "VIP",
+      "판정"
+    ],
+    "rows": [
+      [
+        "Malvidin-3-O-glucoside",
+        2.41,
+        2.4e-05,
+        1.82,
+        "국내 우세"
+      ],
+      [
+        "Cyanidin-3-O-glucoside",
+        2.08,
+        6.6e-05,
+        1.64,
+        "국내 우세"
+      ],
+      [
+        "Peonidin-3-O-glucoside",
+        1.87,
+        0.00014,
+        1.47,
+        "국내 우세"
+      ],
+      [
+        "Delphinidin-3-O-glucoside",
+        1.66,
+        0.00036,
+        1.31,
+        "국내 우세"
+      ],
+      [
+        "Petunidin-3-O-glucoside",
+        1.42,
+        0.001,
+        1.12,
+        "국내 우세"
+      ],
+      [
+        "Malvidin-3-O-acetylglucoside",
+        1.21,
+        0.0028,
+        0.94,
+        "-"
+      ],
+      [
+        "Resveratrol (trans)",
+        0.66,
+        0.11,
+        0.52,
+        "-"
+      ],
+      [
+        "Quercetin",
+        0.44,
+        0.28,
+        0.38,
+        "-"
+      ],
+      [
+        "Catechin",
+        -0.23,
+        0.49,
+        0.21,
+        "-"
+      ],
+      [
+        "Epicatechin",
+        -0.35,
+        0.36,
+        0.29,
+        "-"
+      ],
+      [
+        "Procyanidin B2",
+        -0.69,
+        0.13,
+        0.55,
+        "-"
+      ],
+      [
+        "Gallic acid",
+        -0.82,
+        0.069,
+        0.66,
+        "-"
+      ],
+      [
+        "Ferulic acid",
+        -1.22,
+        0.0033,
+        0.98,
+        "-"
+      ],
+      [
+        "Syringic acid",
+        -1.49,
+        0.00071,
+        1.21,
+        "수입 우세"
+      ],
+      [
+        "Ellagic acid",
+        -1.63,
+        0.00038,
+        1.33,
+        "수입 우세"
+      ]
+    ]
+  },
+  "volcano": {
+    "points": [
+      {
+        "name": "Malvidin-3-O-glucoside",
+        "x": 2.41,
+        "y": 4.62,
+        "sig": "up"
+      },
+      {
+        "name": "Cyanidin-3-O-glucoside",
+        "x": 2.08,
+        "y": 4.18,
+        "sig": "up"
+      },
+      {
+        "name": "Peonidin-3-O-glucoside",
+        "x": 1.87,
+        "y": 3.85,
+        "sig": "up"
+      },
+      {
+        "name": "Delphinidin-3-O-glucoside",
+        "x": 1.66,
+        "y": 3.44,
+        "sig": "up"
+      },
+      {
+        "name": "Petunidin-3-O-glucoside",
+        "x": 1.42,
+        "y": 2.98,
+        "sig": "up"
+      },
+      {
+        "name": "Malvidin-3-O-acetylglucoside",
+        "x": 1.21,
+        "y": 2.55,
+        "sig": "up"
+      },
+      {
+        "name": "Cyanidin-3-O-coumaroylglucoside",
+        "x": 0.94,
+        "y": 1.82,
+        "sig": "ns"
+      },
+      {
+        "name": "Peonidin-3-O-coumaroylglucoside",
+        "x": 0.81,
+        "y": 1.55,
+        "sig": "ns"
+      },
+      {
+        "name": "Resveratrol (trans)",
+        "x": 0.66,
+        "y": 1.21,
+        "sig": "ns"
+      },
+      {
+        "name": "Resveratrol (cis)",
+        "x": 0.52,
+        "y": 0.94,
+        "sig": "ns"
+      },
+      {
+        "name": "Quercetin",
+        "x": 0.44,
+        "y": 0.78,
+        "sig": "ns"
+      },
+      {
+        "name": "Quercetin-3-O-glucoside",
+        "x": 0.37,
+        "y": 0.62,
+        "sig": "ns"
+      },
+      {
+        "name": "Kaempferol",
+        "x": 0.28,
+        "y": 0.47,
+        "sig": "ns"
+      },
+      {
+        "name": "Myricetin",
+        "x": 0.19,
+        "y": 0.31,
+        "sig": "ns"
+      },
+      {
+        "name": "Catechin",
+        "x": -0.23,
+        "y": 0.38,
+        "sig": "ns"
+      },
+      {
+        "name": "Epicatechin",
+        "x": -0.35,
+        "y": 0.54,
+        "sig": "ns"
+      },
+      {
+        "name": "Epigallocatechin",
+        "x": -0.48,
+        "y": 0.76,
+        "sig": "ns"
+      },
+      {
+        "name": "Procyanidin B1",
+        "x": -0.57,
+        "y": 0.92,
+        "sig": "ns"
+      },
+      {
+        "name": "Procyanidin B2",
+        "x": -0.69,
+        "y": 1.15,
+        "sig": "ns"
+      },
+      {
+        "name": "Gallic acid",
+        "x": -0.82,
+        "y": 1.48,
+        "sig": "ns"
+      },
+      {
+        "name": "Caffeic acid",
+        "x": -0.93,
+        "y": 1.76,
+        "sig": "ns"
+      },
+      {
+        "name": "p-Coumaric acid",
+        "x": -1.08,
+        "y": 2.12,
+        "sig": "ns"
+      },
+      {
+        "name": "Ferulic acid",
+        "x": -1.22,
+        "y": 2.48,
+        "sig": "down"
+      },
+      {
+        "name": "Vanillic acid",
+        "x": -1.36,
+        "y": 2.86,
+        "sig": "down"
+      },
+      {
+        "name": "Syringic acid",
+        "x": -1.49,
+        "y": 3.15,
+        "sig": "down"
+      },
+      {
+        "name": "Ellagic acid",
+        "x": -1.63,
+        "y": 3.42,
+        "sig": "down"
+      },
+      {
+        "name": "Taxifolin",
+        "x": -1.78,
+        "y": 3.71,
+        "sig": "down"
+      },
+      {
+        "name": "Naringenin",
+        "x": -1.24,
+        "y": 2.56,
+        "sig": "down"
+      },
+      {
+        "name": "Hesperetin",
+        "x": -0.76,
+        "y": 1.31,
+        "sig": "ns"
+      },
+      {
+        "name": "Luteolin",
+        "x": -0.58,
+        "y": 0.98,
+        "sig": "ns"
+      }
+    ]
+  },
+  "summary": "5단계 파이프라인 완료 (총 34.8초). 포도 60점 지표 30종 분석 → 원산지 판별 유의 지표 11종, PLS-DA 검증 정확도 94.2%(VIP>1.0 지표 5종). 안토시아닌 3-O-글루코시드류의 국내산 우세 확인. 결과 테이블 15행, Volcano Plot 30점, 참고문헌 5건(DOI 포함).",
+  "pca": {
+    "groups": [
+      "국내산",
+      "수입산"
+    ],
+    "pc1": [
+      0.32,
+      -0.33,
+      -1.05,
+      -0.36,
+      0.16,
+      -0.86,
+      0.15,
+      0.96,
+      0.43,
+      -0.49,
+      0.65,
+      -0.69,
+      0.79,
+      -0.04,
+      -0.34,
+      0.06,
+      -0.29,
+      -0.12,
+      -1.23,
+      1.59,
+      4.34,
+      3.64,
+      3.33,
+      4.32,
+      2.77,
+      2.37,
+      5.08,
+      3.1,
+      4.19,
+      2.91,
+      2.82,
+      3.05,
+      0.23,
+      2.34,
+      3.33,
+      2.15,
+      3.71,
+      3.36
+    ],
+    "pc2": [
+      0.82,
+      0.81,
+      0.84,
+      0.21,
+      -0.1,
+      -0.24,
+      0.45,
+      0.47,
+      -1.55,
+      2.09,
+      -0.7,
+      -0.42,
+      0.47,
+      0.7,
+      -1.42,
+      0.37,
+      0.71,
+      -2.28,
+      -1.51,
+      1.11,
+      1.36,
+      2.04,
+      0.11,
+      -0.11,
+      1.97,
+      0.57,
+      1.31,
+      1.02,
+      1.12,
+      0.47,
+      0.82,
+      0.62,
+      0.84,
+      1.47,
+      0.65,
+      0.2,
+      1.63,
+      0.99
+    ],
+    "var1": 53.4,
+    "var2": 17.9
+  },
+  "heatmap": {
+    "samples": [
+      "국내-1",
+      "국내-2",
+      "국내-3",
+      "국내-4",
+      "수입-1",
+      "수입-2",
+      "수입-3",
+      "수입-4"
+    ],
+    "metabolites": [
+      "Malvidin-3-O-glucoside",
+      "Cyanidin-3-O-glucoside",
+      "Peonidin-3-O-glucoside",
+      "Delphinidin-3-O-glucoside",
+      "Petunidin-3-O-glucoside",
+      "Malvidin-3-O-acetylglucoside",
+      "Cyanidin-3-O-coumaroylglucoside",
+      "Peonidin-3-O-coumaroylglucoside",
+      "Resveratrol (trans)",
+      "Resveratrol (cis)"
+    ],
+    "matrix": [
+      [
+        1.24,
+        1.24,
+        1.25,
+        0.78,
+        2.48,
+        2.33,
+        2.4,
+        2.49
+      ],
+      [
+        1.38,
+        0.92,
+        0.83,
+        1.31,
+        2.65,
+        2.66,
+        2.27,
+        2.61
+      ],
+      [
+        0.93,
+        0.88,
+        0.78,
+        1.0,
+        2.54,
+        2.69,
+        2.58,
+        2.7
+      ],
+      [
+        0.98,
+        0.82,
+        0.71,
+        0.91,
+        2.68,
+        2.59,
+        2.42,
+        2.65
+      ],
+      [
+        1.23,
+        1.06,
+        1.36,
+        1.17,
+        2.32,
+        2.35,
+        2.54,
+        2.36
+      ],
+      [
+        0.87,
+        0.74,
+        1.1,
+        0.95,
+        2.75,
+        2.06,
+        2.16,
+        2.34
+      ],
+      [
+        1.33,
+        1.47,
+        1.73,
+        1.59,
+        1.68,
+        1.55,
+        1.57,
+        1.72
+      ],
+      [
+        1.67,
+        1.3,
+        1.7,
+        1.43,
+        1.73,
+        1.74,
+        1.23,
+        1.42
+      ],
+      [
+        1.48,
+        1.51,
+        1.46,
+        1.56,
+        1.36,
+        1.15,
+        1.6,
+        1.58
+      ],
+      [
+        1.74,
+        1.76,
+        1.52,
+        1.52,
+        1.29,
+        1.26,
+        1.64,
+        1.51
+      ]
+    ]
+  },
+  "boxplot": {
+    "metabolites": [
+      "Malvidin-3-O-glucoside",
+      "Cyanidin-3-O-glucoside",
+      "Peonidin-3-O-glucoside",
+      "Delphinidin-3-O-glucoside",
+      "Petunidin-3-O-glucoside",
+      "Malvidin-3-O-acetylglucoside"
+    ],
+    "groups": [
+      "국내산",
+      "수입산"
+    ],
+    "control": [
+      [
+        1.06,
+        1.26,
+        1.24,
+        1.0,
+        1.32,
+        1.77
+      ],
+      [
+        1.89,
+        1.61,
+        1.55,
+        1.5,
+        1.06,
+        1.84
+      ],
+      [
+        1.47,
+        1.63,
+        1.73,
+        1.87,
+        1.41,
+        0.9
+      ],
+      [
+        1.02,
+        1.63,
+        1.52,
+        1.21,
+        1.2,
+        1.2
+      ],
+      [
+        0.95,
+        1.48,
+        1.72,
+        1.09,
+        1.83,
+        1.13
+      ],
+      [
+        1.1,
+        1.37,
+        0.97,
+        1.13,
+        1.54,
+        1.62
+      ]
+    ],
+    "treated": [
+      [
+        3.34,
+        3.37,
+        3.58,
+        3.06,
+        3.44,
+        3.37
+      ],
+      [
+        2.25,
+        2.39,
+        2.92,
+        2.42,
+        3.28,
+        3.44
+      ],
+      [
+        2.77,
+        3.19,
+        3.57,
+        2.85,
+        2.83,
+        3.48
+      ],
+      [
+        3.37,
+        2.48,
+        3.57,
+        2.21,
+        2.24,
+        2.54
+      ],
+      [
+        3.13,
+        3.5,
+        3.31,
+        3.12,
+        2.44,
+        2.88
+      ],
+      [
+        3.17,
+        2.28,
+        2.67,
+        2.98,
+        2.91,
+        2.23
+      ]
+    ]
+  },
+  "request": "# 대사체 분석 의뢰서\n\n**의뢰번호**: MB-2026-0811-005\n**의뢰일자**: 2026-08-11\n**의뢰기관**: (주)에이온랩 식품과학연구소\n\n## 1. 연구 목적\n\n국내산·수입산 포도(포도주 원료)의 원산지 판별용 대사체 분석을 의뢰합니다.\n안토시아닌 및 폴리페놀 지표 화합물(30종)의 프로파일을 비교하고,\nPLS-DA 등 다변량 분석으로 원산지 판별 정확도를 검증하는 분석 보고서를\n제출하고자 합니다.\n\n## 2. 시료 유형\n\n- 시료: 포도 과피 추출물 (60점 — 국내산 30 / 수입산 30)\n- 전처리: 산성 메탄올 추출 후 LC-MS 분석\n- 이온화 모드: 양이온(positive) 중심\n\n## 3. 주요 검출 물질 수치 (예상)\n\n| 지표 화합물군 | 예상 m/z | 비고 |\n| --- | --- | --- |\n| 안토시아닌 3-O-글루코시드류 | 430~500 [M+H]+ | 국내산 우세 예상 |\n| 스틸벤·플라보노이드류 | 200~450 [M+H]+ | 품종별 차이 |\n\n## 4. 요청 분석 항목\n\n1. 지표 화합물 프로파일 비교 (log2FC, p-value)\n2. VIP 점수 기반 판별 지표 선정\n3. PLS-DA 모델 원산지 판별 정확도 검증\n4. 최종 학술 형식 분석 보고서(.md) 작성\n\n## 5. 기타\n\n- 질량분석 피크 데이터는 별도 CSV 파일(LC-MS feature table)로 첨부합니다.\n- 보고서는 한국어로 작성해 주십시오.",
+  "data": {
+    "columns": [
+      "feature_id",
+      "ionization_mode",
+      "retention_time",
+      "mz",
+      "parent_mass",
+      "intensity",
+      "annotation"
+    ],
+    "rows": [
+      [
+        "FOD-0001",
+        "positive",
+        2.81,
+        706.42,
+        705.41,
+        1179352,
+        "Malvidin-3-O-glucoside"
+      ],
+      [
+        "FOD-0002",
+        "positive",
+        6.95,
+        417.52,
+        416.51,
+        477407,
+        "Cyanidin-3-O-glucoside"
+      ],
+      [
+        "FOD-0003",
+        "negative",
+        23.06,
+        515.28,
+        514.27,
+        879787,
+        "Peonidin-3-O-glucoside"
+      ],
+      [
+        "FOD-0004",
+        "positive",
+        9.13,
+        325.92,
+        324.91,
+        850743,
+        "Delphinidin-3-O-glucoside"
+      ],
+      [
+        "FOD-0005",
+        "positive",
+        14.83,
+        387.87,
+        386.86,
+        299613,
+        "Petunidin-3-O-glucoside"
+      ],
+      [
+        "FOD-0006",
+        "positive",
+        15.55,
+        653.95,
+        652.94,
+        505655,
+        "Malvidin-3-O-acetylglucoside"
+      ],
+      [
+        "FOD-0007",
+        "positive",
+        13.35,
+        734.81,
+        733.8,
+        138564,
+        "Cyanidin-3-O-coumaroylglucoside"
+      ],
+      [
+        "FOD-0008",
+        "positive",
+        19.37,
+        368.99,
+        367.98,
+        441099,
+        "Peonidin-3-O-coumaroylglucoside"
+      ],
+      [
+        "FOD-0009",
+        "negative",
+        4.93,
+        175.02,
+        174.01,
+        1080257,
+        "Resveratrol (trans)"
+      ],
+      [
+        "FOD-0010",
+        "positive",
+        14.5,
+        487.77,
+        486.76,
+        212558,
+        "Resveratrol (cis)"
+      ],
+      [
+        "FOD-0011",
+        "positive",
+        21.8,
+        356.72,
+        355.71,
+        685334,
+        "Quercetin"
+      ],
+      [
+        "FOD-0012",
+        "negative",
+        16.49,
+        283.81,
+        282.8,
+        270027,
+        "Quercetin-3-O-glucoside"
+      ],
+      [
+        "FOD-0013",
+        "positive",
+        14.04,
+        554.51,
+        553.5,
+        1736904,
+        "Kaempferol"
+      ],
+      [
+        "FOD-0014",
+        "positive",
+        13.36,
+        201.58,
+        200.57,
+        1705656,
+        "Myricetin"
+      ],
+      [
+        "FOD-0015",
+        "positive",
+        7.37,
+        485.4,
+        484.39,
+        1452922,
+        "Catechin"
+      ],
+      [
+        "FOD-0016",
+        "positive",
+        12.74,
+        700.94,
+        699.93,
+        539578,
+        "Epicatechin"
+      ],
+      [
+        "FOD-0017",
+        "positive",
+        9.22,
+        269.19,
+        268.18,
+        164503,
+        "Epigallocatechin"
+      ],
+      [
+        "FOD-0018",
+        "positive",
+        21.28,
+        441.58,
+        440.57,
+        1260805,
+        "Procyanidin B1"
+      ],
+      [
+        "FOD-0019",
+        "positive",
+        9.57,
+        439.59,
+        438.58,
+        1496910,
+        "Procyanidin B2"
+      ],
+      [
+        "FOD-0020",
+        "positive",
+        7.33,
+        528.86,
+        527.85,
+        1744897,
+        "Gallic acid"
+      ],
+      [
+        "FOD-0021",
+        "positive",
+        24.77,
+        353.5,
+        352.49,
+        546782,
+        "Caffeic acid"
+      ],
+      [
+        "FOD-0022",
+        "positive",
+        13.65,
+        674.53,
+        673.52,
+        1258414,
+        "p-Coumaric acid"
+      ],
+      [
+        "FOD-0023",
+        "positive",
+        20.79,
+        154.18,
+        153.17,
+        391077,
+        "Ferulic acid"
+      ],
+      [
+        "FOD-0024",
+        "positive",
+        8.84,
+        633.83,
+        632.82,
+        1148070,
+        "Vanillic acid"
+      ],
+      [
+        "FOD-0025",
+        "negative",
+        10.83,
+        295.96,
+        294.95,
+        1744391,
+        "Syringic acid"
+      ],
+      [
+        "FOD-0026",
+        "negative",
+        23.08,
+        647.98,
+        646.97,
+        1503720,
+        "Ellagic acid"
+      ],
+      [
+        "FOD-0027",
+        "positive",
+        9.0,
+        557.38,
+        556.37,
+        1801506,
+        "Taxifolin"
+      ],
+      [
+        "FOD-0028",
+        "positive",
+        16.2,
+        389.17,
+        388.16,
+        395358,
+        "Naringenin"
+      ]
+    ]
+  }
+}

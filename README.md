@@ -3,8 +3,9 @@
 > **"분석 의뢰서를 올리면, AI 에이전트가 조회·검증·논문 교차검증을 거쳐 최종 보고서를 자동 생성합니다."**
 >
 > **프로젝트 저장소**: https://github.com/lhg96/metabot-automation (private)
-> **데모**: https://metabot.aionpat.top — **제안용 데모 모드** (샘플 5종 선택 → 파이프라인 재현, 실제 API 미호출)
+> **데모**: https://metabot.okkorea.net — **제안용 데모 모드** (샘플 5종 선택 → 파이프라인 재현, 실제 API 미호출)
 > **소개 자료**: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md) · [`assets/poster.png`](assets/poster.png) (소개 포스터)
+> **데모 소스**: 루트의 `index.html`/`design/`/`src/`/`demo_data/` (정적 사이트) · [`serve_demo.py`](serve_demo.py) (정적 서버)
 >
 > 오픈소스 [MetaboT](https://github.com/HolobiomicsLab/MetaboT)(HolobiomicsLab, Apache-2.0)의
 > LangGraph 멀티에이전트 아키텍처를 기반으로, 연구소·임상·식품 실무자가 바로 쓸 수 있도록
@@ -125,3 +126,23 @@ python -m app.core.main \
 - **MetaboT** (기반 오픈소스): HolobiomicsLab, Apache-2.0 — https://github.com/HolobiomicsLab/MetaboT
 - **ENPKG 데이터**: Experimental Natural Products Knowledge Graph (1,600 식물 추출물, CC-BY 계열)
 - **본 저장소**: 제안·데모 목적의 확장 구현 — 메인 LLM DeepSeek, 한국어 매핑·보고서 생성 레이어 추가
+
+## 배포 (맥미니1, metabot.okkorea.net)
+
+```bash
+# 1) 소스 (GitHub에서 클론)
+git clone https://github.com/lhg96/metabot-automation.git ~/workspace/metabot-automation
+
+# 2) Python 환경
+python3 -m venv venv && venv/bin/pip install fastapi uvicorn
+
+# 3) 정적 서버 기동 (데모 모드 — 클라이언트 시뮬레이션, 실API 없음)
+venv/bin/python -m uvicorn serve_demo:app --host 127.0.0.1 --port 8502
+# launchd: com.aionlab.metabot (RunAtLoad + KeepAlive)
+# 터널: mini1-news-tunnel config.yml ingress + cloudflared tunnel route dns -f <tunnel-id> metabot.okkorea.net
+
+# 4) 검증
+curl -s https://metabot.okkorea.net/ | grep -c "MetaboT-Automation"
+```
+
+> 실제 파이프라인(DeepSeek/SPARQL) 연동은 `metabot-sample/`(로컬 개발)의 `backend_app.py` 참고.
