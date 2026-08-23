@@ -1,0 +1,47 @@
+{
+    "agents": [
+        {"name": "FileParser_agent", "path": "app.core.agents.file_parser.agent", "llm_choice": "deepseek_deepseek-chat"},
+        {"name": "Entry_Agent", "path": "app.core.agents.entry.agent", "llm_choice": "deepseek_deepseek-chat"},
+        {"name": "ENPKG_agent", "path": "app.core.agents.enpkg.agent", "llm_choice": "deepseek_deepseek-chat"},
+        {"name": "Sparql_query_runner", "path": "app.core.agents.sparql.agent", "llm_choice": "deepseek_deepseek-chat"},
+        {"name": "supervisor", "path": "app.core.agents.supervisor.agent", "llm_choice": "deepseek_deepseek-chat"},
+        {"name": "Validator", "path": "app.core.agents.validator.agent", "llm_choice": "deepseek_deepseek-chat"},
+        {"name": "ReportGenerator", "path": "app.core.agents.report_generator.agent", "llm_choice": "deepseek_deepseek-chat"}
+    ],
+    "edges": [
+        {"source": "ENPKG_agent", "target": "supervisor"},
+        {"source": "Sparql_query_runner", "target": "supervisor"},
+        {"source": "FileParser_agent", "target": "Entry_Agent"},
+        {"source": "ReportGenerator", "target": "__end__"}
+    ],
+    "conditional_edges": [
+        {
+            "source": "supervisor",
+            "condition": "next",
+            "targets": [
+                {"condition_value": "ENPKG_agent", "target": "ENPKG_agent"},
+                {"condition_value": "Sparql_query_runner", "target": "Sparql_query_runner"},
+                {"condition_value": "FINISH", "target": "ReportGenerator"}
+            ]
+        },
+        {
+            "source": "Validator",
+            "targets": [
+                {"condition_value": "supervisor", "target": "supervisor"},
+                {"condition_value": "__end__", "target": "__end__"}
+            ]
+        },
+        {
+            "source": "Entry_Agent",
+            "targets": [
+                {"condition_value": "supervisor", "target": "supervisor"},
+                {"condition_value": "Validator", "target": "Validator"}
+            ]
+        }
+    ],
+    "entry_point": "FileParser_agent",
+    "supervisor": {
+        "name": "supervisor",
+        "members": ["ENPKG_agent", "Sparql_query_runner"]
+    }
+}

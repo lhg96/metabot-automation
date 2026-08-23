@@ -4,3 +4,13 @@ __pycache__/
 *.pyc
 .DS_Store
 node_modules/
+
+# MetaboT 엔진 — 로컬 데이터/모델 제외
+__pycache__/
+*.pyc
+outputs/
+models/
+*.db
+.graphs/
+*.rdf
+node_modules/

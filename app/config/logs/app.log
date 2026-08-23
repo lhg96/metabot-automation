@@ -1,0 +1,1189 @@
+2026-08-11 15:27:01 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:27:01 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:27:04 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'Entry_Agent': numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:27:04 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:27:04 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:27:04 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'Sparql_query_runner': numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
+2026-08-11 15:27:04 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:27:04 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:27:04 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'Validator': numpy.dtype size changed, may indicate binary incompatibility. Expected 96 from C header, got 88 from PyObject
+2026-08-11 15:27:04 - app.core.agents.agents_factory- INFO - Created 2 agents.
+2026-08-11 15:27:04 - app.core.agents.agents_factory- INFO - Agents: ['ENPKG_agent', 'supervisor']
+2026-08-11 15:29:35 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:29:35 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:29:41 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:29:41 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:29:41 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:29:41 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:29:47 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:29:47 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'Sparql_query_runner': 'llm_o'
+2026-08-11 15:29:48 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:29:48 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:29:48 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:29:48 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:29:48 - app.core.agents.agents_factory- INFO - Created 4 agents.
+2026-08-11 15:29:48 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'supervisor', 'Validator']
+2026-08-11 15:30:07 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:30:07 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:30:08 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:30:08 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:30:08 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:30:08 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:30:08 - app.core.agents.agents_factory- INFO - Created 5 agents.
+2026-08-11 15:30:08 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator']
+2026-08-11 15:30:08 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 458c291502984dfda07879ca740a956d
+2026-08-11 15:30:08 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:30:08 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 458c291502984dfda07879ca740a956d
+2026-08-11 15:30:10 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content='Starting the processing of the question: Count the number of LCMS features in negative ionization mode\n\nThis is a **New Knowledge Question** requiring database information. The ionization mode is specified (negative), and no taxa or chemical entity is explicitly mentioned, so the query encompasses all relevant database entries. No clarification is needed, and no file was detected in the request. The query has been forwarded for further processing.', additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:30:10 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:30:12 - app.core.workflow.langraph_workflow- INFO - {'Validator': {'messages': [HumanMessage(content='The question is valid.', additional_kwargs={}, response_metadata={}, name='Validator')]}}
+2026-08-11 15:30:12 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:30:14 - app.core.workflow.langraph_workflow- ERROR - An error occurred: Could not parse function call: 'function_call'
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/output_parsers/openai_functions.py", line 102, in parse_result
+    function_call = message.additional_kwargs["function_call"]
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'function_call'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 239, in process_workflow
+    for s in app.stream(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langgraph/pregel/__init__.py", line 2433, in stream
+    for _ in runner.tick(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/output_parsers/base.py", line 200, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 2092, in _call_with_config
+    context.run(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/output_parsers/base.py", line 201, in <lambda>
+    lambda inner_input: self.parse_result(
+                        ^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/output_parsers/openai_functions.py", line 107, in parse_result
+    raise OutputParserException(msg) from exc
+langchain_core.exceptions.OutputParserException: Could not parse function call: 'function_call'
+For troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/OUTPUT_PARSING_FAILURE 
+During task with name 'supervisor' and id '7a2e2d3c-4159-1eda-3a9e-47b4bf809130'
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:30:56 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:30:56 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:30:56 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:30:56 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:30:56 - app.core.agents.agents_factory- INFO - Created 5 agents.
+2026-08-11 15:30:56 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator']
+2026-08-11 15:30:56 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 3706c6b072364d8eb845d431c2a37247
+2026-08-11 15:30:56 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:30:56 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 3706c6b072364d8eb845d431c2a37247
+2026-08-11 15:31:01 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content='Starting the processing of the question: Count the number of LCMS features in negative ionization mode\n\nNo file was mentioned in your request. If you intended to submit a data file for analysis (e.g., LC-MS raw data or feature tables), please resubmit with the file attached, and I will analyze it accordingly. Otherwise, your query has been forwarded as a New Knowledge Question covering all relevant database entries with negative ionization mode specified.', additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:31:01 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:03 - app.core.workflow.langraph_workflow- INFO - {'Validator': {'messages': [HumanMessage(content='The question is valid.', additional_kwargs={}, response_metadata={}, name='Validator')]}}
+2026-08-11 15:31:03 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:03 - app.core.workflow.langraph_workflow- ERROR - An error occurred: 'Input to ChatPromptTemplate is missing variables {\'"next"\'}.  Expected: [\'"next"\', \'messages\'] Received: [\'messages\']\nNote: if you intended {"next"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"next"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 239, in process_workflow
+    for s in app.stream(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langgraph/pregel/__init__.py", line 2433, in stream
+    for _ in runner.tick(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/prompts/base.py", line 214, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 2092, in _call_with_config
+    context.run(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/prompts/base.py", line 187, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/prompts/base.py", line 181, in _validate_input
+    raise KeyError(
+KeyError: 'Input to ChatPromptTemplate is missing variables {\'"next"\'}.  Expected: [\'"next"\', \'messages\'] Received: [\'messages\']\nNote: if you intended {"next"} to be part of the string and not a variable, please escape it with double curly braces like: \'{{"next"}}\'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT '
+During task with name 'supervisor' and id 'd54995a1-ff56-0766-fc72-74b679fa236f'
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:31:13 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:31:13 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:31:13 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:31:13 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:31:14 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:31:14 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:31:14 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:31:14 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:31:14 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:31:14 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:31:14 - app.core.agents.agents_factory- INFO - Created 5 agents.
+2026-08-11 15:31:14 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator']
+2026-08-11 15:31:14 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 3a97bc522b4e4dd7a256a1863b96f31d
+2026-08-11 15:31:14 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:31:14 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 3a97bc522b4e4dd7a256a1863b96f31d
+2026-08-11 15:31:16 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content='Starting the processing of the question: Count the number of LCMS features in negative ionization mode', additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:31:16 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:18 - app.core.workflow.langraph_workflow- INFO - {'Validator': {'messages': [HumanMessage(content='The question is valid.', additional_kwargs={}, response_metadata={}, name='Validator')]}}
+2026-08-11 15:31:18 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:19 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'Sparql_query_runner'}}
+2026-08-11 15:31:19 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:33 - app.core.memory.tools_database- INFO - Data for tool_sparql updated.
+2026-08-11 15:31:39 - app.core.workflow.langraph_workflow- INFO - {'Sparql_query_runner': {'messages': [HumanMessage(content='Based on the SPARQL query execution, I have the answer.\n\n## Final Answer\n\nThe number of LCMS features in negative ionization mode is **364,967**.\n\n**Details:**\n- **Question:** Count the number of LCMS features in negative ionization mode\n- **Generated SPARQL Query:**\n```sparql\nPREFIX ns1: <https://enpkg.commons-lab.org/kg/>\n\nSELECT (COUNT(DISTINCT ?feature) AS ?count)\nWHERE {\n  ?analysis a ns1:LCMSAnalysisNeg .\n  ?analysis ns1:has_lcms_feature_list ?feature_list .\n  ?feature_list ns1:has_lcms_feature ?feature .\n  ?feature a ns1:LCMSFeature .\n}\n```\n- **File path:** `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/3a97bc522b4e4dd7a256a1863b96f31d/tmpdp49z_o7.csv`\n\n**Dictionary for supervisor:**\n```json\n{\n  "question": "Count the number of LCMS features in negative ionization mode",\n  "generated_sparql_query": "PREFIX ns1: <https://enpkg.commons-lab.org/kg/>\\n\\nSELECT (COUNT(DISTINCT ?feature) AS ?count)\\nWHERE {\\n  ?analysis a ns1:LCMSAnalysisNeg .\\n  ?analysis ns1:has_lcms_feature_list ?feature_list .\\n  ?feature_list ns1:has_lcms_feature ?feature .\\n  ?feature a ns1:LCMSFeature .\\n}",\n  "file_path": "/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/3a97bc522b4e4dd7a256a1863b96f31d/tmpdp49z_o7.csv"\n}\n```', additional_kwargs={}, response_metadata={}, name='Sparql_query_runner')]}}
+2026-08-11 15:31:39 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:41 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'FINISH'}}
+2026-08-11 15:31:41 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:31:56 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:31:56 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:31:57 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:31:57 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:31:57 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:31:57 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:31:57 - app.core.agents.agents_factory- INFO - Created 5 agents.
+2026-08-11 15:31:57 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator']
+2026-08-11 15:31:57 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 7dfcb24aafa0411786ff0763e7fcaf6e
+2026-08-11 15:31:57 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:31:57 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser']_data columns. Session_id = 7dfcb24aafa0411786ff0763e7fcaf6e
+2026-08-11 15:32:01 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content='No files were detected in the submission. Proceeding with the knowledge question.\n\nStarting the processing of the question: Which molecules (represented by their InChIkey) have reported ChEMBL activity with activity type IC50 and activity values below 500 nM against Leishmania donovani target?', additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:32:01 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:32:04 - app.core.workflow.langraph_workflow- INFO - {'Validator': {'messages': [HumanMessage(content='The question is valid.', additional_kwargs={}, response_metadata={}, name='Validator')]}}
+2026-08-11 15:32:04 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:32:08 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'ENPKG_agent'}}
+2026-08-11 15:32:08 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:32:20 - app.core.workflow.langraph_workflow- INFO - {'ENPKG_agent': {'messages': [HumanMessage(content='I have resolved the entities. Here is my final report to the supervisor:\n\n**Resolved Entities:**\n\n1. **Target:** Leishmania donovani\n   - Passed to TARGET_RESOLVER: "Leishmania donovani"\n   - IRI: `https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL367`\n   - Type: ChEMBLTarget\n\n2. **Taxon:** Leishmania donovani\n   - Passed to TAXON_RESOLVER: "Leishmania donovani"\n   - IRI: `http://www.wikidata.org/entity/Q1950752`\n   - Type: Wikidata\n\n**Units:**\n- The activity value in this question is expressed in **nM (nanomolar)** — the question specifies an IC50 threshold of "below 500 nM" for the ChEMBL activity values. These are the units of the quantities found in the knowledge graph. No other numerical quantities with units are present in the question.', additional_kwargs={}, response_metadata={}, name='ENPKG_agent')]}}
+2026-08-11 15:32:20 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:32:22 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'Sparql_query_runner'}}
+2026-08-11 15:32:22 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:38:06 - app.core.memory.tools_database- INFO - Data for tool_sparql updated.
+2026-08-11 15:38:10 - app.core.workflow.langraph_workflow- INFO - {'Sparql_query_runner': {'messages': [HumanMessage(content='The SPARQL query was generated and executed. The result contains the query and the path to the output file. Since the output includes only the query and the file path (not the direct SPARQL output content), I\'ll compile the required dictionary for the supervisor.\n\n**SPARQL Query Generated:**\n```sparql\nPREFIX ns1: <https://enpkg.commons-lab.org/kg/>\nPREFIX ns2: <https://enpkg.commons-lab.org/module/>\nSELECT DISTINCT ?InChIkey\nWHERE {\n  ?InChIkey a ns1:InChIkey ;\n            ns2:has_chembl_id ?chembl_chemical .\n  ?chembl_chemical ns2:has_chembl_activity ?assay_result .\n  ?assay_result ns2:target_id <https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL367> ;\n               ns2:activity_type "IC50" ;\n               ns2:activity_unit "nM" ;\n               ns2:activity_value ?activity_value .\n  FILTER(?activity_value < 500)\n}\n```\n\n**Dictionary for Supervisor:**\n- **question:** Which molecules (represented by their InChIkey) have reported ChEMBL activity with activity type IC50 and activity values below 500 nM against Leishmania donovani target?\n- **generated_sparql_query:** The SPARQL query above\n- **file_path:** `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/7dfcb24aafa0411786ff0763e7fcaf6e/tmprkfcc1hf.csv`\n\nThe query filters molecules (InChIkeys) that have ChEMBL activity against the Leishmania donovani target (CHEMBL367), with activity type "IC50", unit "nM", and activity values below 500. The output file has been generated and is ready for further analysis by the Interpreter agent to extract the final list of InChIkeys.', additional_kwargs={}, response_metadata={}, name='Sparql_query_runner')]}}
+2026-08-11 15:38:10 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:38:23 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'FINISH'}}
+2026-08-11 15:38:23 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:38:24 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'FileParser_agent': Invalid variable name '...' in f-string template. Variable names cannot contain attribute access (.) or indexing ([]).
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:38:24 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:38:24 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:38:24 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:38:24 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:38:24 - app.core.agents.agents_factory- INFO - Created 6 agents.
+2026-08-11 15:38:24 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:38:25 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'FileParser_agent': Invalid variable name '...' in f-string template. Variable names cannot contain attribute access (.) or indexing ([]).
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:38:25 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:38:25 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:38:25 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:38:25 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:38:26 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:38:26 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:38:26 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:38:26 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:38:26 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:38:26 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:38:26 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:38:26 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:38:26 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:38:26 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:38:26 - app.core.agents.agents_factory- INFO - Created 6 agents.
+2026-08-11 15:38:26 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:38:26 - app.core.agents.agents_factory- ERROR - Failed to import or create agent for 'FileParser_agent': Invalid variable name '...' in f-string template. Variable names cannot contain attribute access (.) or indexing ([]).
+2026-08-11 15:38:26 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:38:26 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:38:27 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:38:27 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:38:27 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:38:27 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:38:27 - app.core.agents.agents_factory- INFO - Created 6 agents.
+2026-08-11 15:38:27 - app.core.agents.agents_factory- INFO - Agents: ['Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_file_parser.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_file_parser
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.file_parser.tool_file_parser
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: FILE_PARSER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:39:46 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:39:46 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:39:46 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:39:46 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:39:46 - app.core.agents.agents_factory- INFO - Created 7 agents.
+2026-08-11 15:39:46 - app.core.agents.agents_factory- INFO - Agents: ['FileParser_agent', 'Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:39:46 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = cc4756e1feb941ab91102ebe684a3e8e
+2026-08-11 15:39:46 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:39:46 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = cc4756e1feb941ab91102ebe684a3e8e
+2026-08-11 15:39:53 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content="업로드된 파일을 감지하고 분석을 완료했습니다. 감지된 파일 정보는 다음과 같습니다:\n\n**감지된 파일 목록:**\n\n1. **질량분석 데이터 (LC-MS 데이터)**\n   - 전체 경로: `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/cc4756e1feb941ab91102ebe684a3e8e/input_files/LCMS_T_coffeoides.csv`\n   - 파일 크기: 1045 bytes\n   - 행 수: 15개 (피처 15개), 열 수: 7개\n   - 헤더: `feature_id, ionization_mode, retention_time, mz, parent_mass, intensity, annotation`\n   - 첫 번째 레코드 예시: `{'feature_id': 'TCF-0001', 'ionization_mode': 'positive', 'retention_time': 3.42, 'mz': 285.1812, 'parent_mass': 284.1739, 'intensity': 1852034, 'annotation': 'aspidosperma-type alkaloid'}`\n\n2. **분석 의뢰서**\n   - 전체 경로: `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/cc4756e1feb941ab91102ebe684a3e8e/input_files/의뢰서_T_coffeoides.md`\n   - 파일 크기: 1494 bytes\n   - 행 수: 37개\n\n**요약:** 분석 의뢰서(`의뢰서_T_coffeoides.md`)와 LC-MS 질량분석 데이터(`LCMS_T_coffeoides.csv`, 15개 피처, positive/negative 이온화 모드 포함, retention time·m/z·parent mass·intensity·annotation 정보 포함)가 정상적으로 감지되었습니다. 파일명으로 보아 *Tabernaemontana coffeoides* 관련 분석으로 추정됩니다.\n\n요청하신 내용은 업로드된 분석 의뢰서와 질량분석 데이터를 종합한 최종 분석 보고서 생성이므로, 감지된 파일 정보를 컨텍스트로 포함하여 후속 처리를 진행합니다.\n\nCalling the supervisor.", additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:39:53 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:39:56 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'ENPKG_agent'}}
+2026-08-11 15:39:56 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:40:07 - app.core.workflow.langraph_workflow- ERROR - An error occurred: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 299, in process_workflow
+    for s in app.stream(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langgraph/pregel/__init__.py", line 2433, in stream
+    for _ in runner.tick(
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 232, in agent_node
+    result = agent.invoke(state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/chains/base.py", line 165, in invoke
+    self._call(inputs, run_manager=run_manager)
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1625, in _call
+    next_step_output = self._take_next_step(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1325, in _take_next_step
+    list(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1408, in _iter_next_step
+    yield self._perform_agent_action(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1433, in _perform_agent_action
+    observation = tool.run(
+                  ^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/tools/base.py", line 895, in run
+    raise error_to_raise
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/tools/base.py", line 864, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/app/core/agents/enpkg/tool_chemicals.py", line 69, in _run
+    self.retriever = self.npc_retriever(self.csv_data)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/app/core/agents/enpkg/tool_chemicals.py", line 112, in npc_retriever
+    embeddings = OpenAIEmbeddings(api_key=self.openai_key)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_openai/embeddings/base.py", line 331, in validate_environment
+    self.client = openai.OpenAI(**client_params, **sync_specific).embeddings  # type: ignore[arg-type]
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/openai/_client.py", line 158, in __init__
+    raise OpenAIError(
+openai.OpenAIError: The api_key client option must be set either by passing api_key to the client or by setting the OPENAI_API_KEY environment variable
+During task with name 'ENPKG_agent' and id '24d9ce3e-512c-841f-a392-495ed868e94e'
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_file_parser.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_file_parser
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.file_parser.tool_file_parser
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: FILE_PARSER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:40:45 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:40:45 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:40:45 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:40:45 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:40:45 - app.core.agents.agents_factory- INFO - Created 7 agents.
+2026-08-11 15:40:45 - app.core.agents.agents_factory- INFO - Agents: ['FileParser_agent', 'Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:40:45 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = 0ace1cb7c8f947fd95795db92dde66ff
+2026-08-11 15:40:45 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:40:45 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = 0ace1cb7c8f947fd95795db92dde66ff
+2026-08-11 15:40:45 - app.core.workflow.langraph_workflow- ERROR - An error occurred: "Input to ChatPromptTemplate is missing variables {'input', 'chat_history'}.  Expected: ['agent_scratchpad', 'chat_history', 'input'] Received: ['messages', 'intermediate_steps', 'agent_scratchpad']\nNote: if you intended {input} to be part of the string and not a variable, please escape it with double curly braces like: '{{input}}'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT "
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 299, in process_workflow
+    for s in app.stream(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langgraph/pregel/__init__.py", line 2433, in stream
+    for _ in runner.tick(
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 243, in file_parser_node
+    result = agent.invoke(state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/chains/base.py", line 165, in invoke
+    self._call(inputs, run_manager=run_manager)
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1625, in _call
+    next_step_output = self._take_next_step(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1325, in _take_next_step
+    list(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1352, in _iter_next_step
+    output = self._action_agent.plan(
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 573, in plan
+    for chunk in self.runnable.stream(inputs, config={"callbacks": callbacks}):
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 3658, in stream
+    yield from self.transform(iter([input]), config, **kwargs)
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 3644, in transform
+    yield from self._transform_stream_with_config(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 2376, in _transform_stream_with_config
+    chunk: Output = context.run(next, iterator)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 3603, in _transform
+    yield from final_pipeline
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 1571, in transform
+    for ichunk in input:
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 5936, in transform
+    yield from self.bound.transform(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 1571, in transform
+    for ichunk in input:
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 1589, in transform
+    yield from self.stream(final, config, **kwargs)
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 1155, in stream
+    yield self.invoke(input, config, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/prompts/base.py", line 214, in invoke
+    return self._call_with_config(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/base.py", line 2092, in _call_with_config
+    context.run(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/runnables/config.py", line 430, in call_func_with_variable_args
+    return func(input, **kwargs)  # type: ignore[call-arg]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/prompts/base.py", line 187, in _format_prompt_with_error_handling
+    inner_input_ = self._validate_input(inner_input)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/prompts/base.py", line 181, in _validate_input
+    raise KeyError(
+KeyError: "Input to ChatPromptTemplate is missing variables {'input', 'chat_history'}.  Expected: ['agent_scratchpad', 'chat_history', 'input'] Received: ['messages', 'intermediate_steps', 'agent_scratchpad']\nNote: if you intended {input} to be part of the string and not a variable, please escape it with double curly braces like: '{{input}}'.\nFor troubleshooting, visit: https://python.langchain.com/docs/troubleshooting/errors/INVALID_PROMPT_INPUT "
+During task with name 'FileParser_agent' and id 'a65df3ae-2020-c961-8ea8-5d566610d4c9'
+2026-08-11 15:41:23 - app.core.utils- INFO - Importing tool from tool_file_parser.py
+2026-08-11 15:41:23 - app.core.utils- INFO - Module name: tool_file_parser
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.file_parser.tool_file_parser
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: FILE_PARSER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:41:24 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:41:24 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:41:24 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:41:24 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:41:24 - app.core.agents.agents_factory- INFO - Created 7 agents.
+2026-08-11 15:41:24 - app.core.agents.agents_factory- INFO - Agents: ['FileParser_agent', 'Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:41:24 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = a7e07b6a4ca54c51b01257bb887b654b
+2026-08-11 15:41:24 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:41:24 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = a7e07b6a4ca54c51b01257bb887b654b
+2026-08-11 15:41:36 - app.core.workflow.langraph_workflow- INFO - {'FileParser_agent': {'messages': [HumanMessage(content='PARSED_REQUEST_JSON: {"research_objective": "Tabernaemontana coffeoides(타베르네몬타나) 종자 추출물의 LC-MS 대사체 분석. 양이온 모드에서 검출된 주요 피처(feature)에 대해 알칼로이드(aspidosperma 계열) 동정을 수행하고, 동정된 화합물의 생물활성(리슈마니아(Leishmania) 억제) 관련 정보를 지식 그래프에서 조회하여 최종 분석 보고서로 제출. (LC-MS metabolomics analysis of Tabernaemontana coffeoides seed extract; identification of aspidosperma-type alkaloids from positive-mode features and retrieval of Leishmania-inhibitory bioactivity information for a final report.)", "sample_types": ["식물 종자 추출물 (Tabernaemontana coffeoides, Apocynaceae) / plant seed extract (methanol)", "추출 용매: 메탄올 / extraction solvent: methanol"], "detected_metabolites": [{"term": "알칼로이드류 (aspidosperma 계열) / alkaloids (aspidosperma family)", "value": "250~450 [M+H]+", "unit": "m/z"}, {"term": "테르페노이드류 / terpenoids", "value": "300~600 [M+H]+", "unit": "m/z"}], "taxa": ["Tabernaemontana coffeoides", "Apocynaceae", "Leishmania"], "ionization_mode": "양이온(positive)", "requested_analyses": ["양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인", "aspidosperma-type 알칼로이드로 주석된 피처 수 및 목록", "동정 화합물의 ChEMBL/지식그래프 생물활성 정보 (리슈마니아 표적)", "최종 학술 형식 분석 보고서(.md) 작성 (한국어)"], "dataset_summary": {"file": "LCMS_T_coffeoides.csv", "n_rows": 15, "columns": ["feature_id", "ionization_mode", "retention_time", "mz", "parent_mass", "intensity", "annotation"], "numeric_ranges": {"retention_time": {"min": 3.42, "max": 24.36, "mean": 13.21866666666667}, "mz": {"min": 285.1812, "max": 677.6184, "mean": 481.3995}, "parent_mass": {"min": 284.1739, "max": 676.6111, "mean": 480.3922}, "intensity": {"min": 522.0, "max": 1852034.0, "mean": 305696.3333333333}}, "ionization_modes_observed": ["positive"], "top_features": [{"feature_id": "TCF-0001", "retention_time": 3.42, "mz": 285.1812, "intensity": 1852034, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0002", "retention_time": 4.05, "mz": 313.2125, "intensity": 942110, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0003", "retention_time": 5.18, "mz": 341.2438, "intensity": 621430, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0004", "retention_time": 6.77, "mz": 369.2741, "intensity": 458902, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0005", "retention_time": 8.31, "mz": 397.3054, "intensity": 312880, "annotation": "aspidosperma-type alkaloid"}]}, "files_empty": false}', additional_kwargs={}, response_metadata={}, name='FileParser_agent')], 'parsed_request': {'research_objective': 'Tabernaemontana coffeoides(타베르네몬타나) 종자 추출물의 LC-MS 대사체 분석. 양이온 모드에서 검출된 주요 피처(feature)에 대해 알칼로이드(aspidosperma 계열) 동정을 수행하고, 동정된 화합물의 생물활성(리슈마니아(Leishmania) 억제) 관련 정보를 지식 그래프에서 조회하여 최종 분석 보고서로 제출. (LC-MS metabolomics analysis of Tabernaemontana coffeoides seed extract; identification of aspidosperma-type alkaloids from positive-mode features and retrieval of Leishmania-inhibitory bioactivity information for a final report.)', 'sample_types': ['식물 종자 추출물 (Tabernaemontana coffeoides, Apocynaceae) / plant seed extract (methanol)', '추출 용매: 메탄올 / extraction solvent: methanol'], 'detected_metabolites': [{'term': '알칼로이드류 (aspidosperma 계열) / alkaloids (aspidosperma family)', 'value': '250~450 [M+H]+', 'unit': 'm/z'}, {'term': '테르페노이드류 / terpenoids', 'value': '300~600 [M+H]+', 'unit': 'm/z'}], 'taxa': ['Tabernaemontana coffeoides', 'Apocynaceae', 'Leishmania'], 'ionization_mode': '양이온(positive)', 'requested_analyses': ['양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인', 'aspidosperma-type 알칼로이드로 주석된 피처 수 및 목록', '동정 화합물의 ChEMBL/지식그래프 생물활성 정보 (리슈마니아 표적)', '최종 학술 형식 분석 보고서(.md) 작성 (한국어)'], 'dataset_summary': {'file': 'LCMS_T_coffeoides.csv', 'n_rows': 15, 'columns': ['feature_id', 'ionization_mode', 'retention_time', 'mz', 'parent_mass', 'intensity', 'annotation'], 'numeric_ranges': {'retention_time': {'min': 3.42, 'max': 24.36, 'mean': 13.21866666666667}, 'mz': {'min': 285.1812, 'max': 677.6184, 'mean': 481.3995}, 'parent_mass': {'min': 284.1739, 'max': 676.6111, 'mean': 480.3922}, 'intensity': {'min': 522.0, 'max': 1852034.0, 'mean': 305696.3333333333}}, 'ionization_modes_observed': ['positive'], 'top_features': [{'feature_id': 'TCF-0001', 'retention_time': 3.42, 'mz': 285.1812, 'intensity': 1852034, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0002', 'retention_time': 4.05, 'mz': 313.2125, 'intensity': 942110, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0003', 'retention_time': 5.18, 'mz': 341.2438, 'intensity': 621430, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0004', 'retention_time': 6.77, 'mz': 369.2741, 'intensity': 458902, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0005', 'retention_time': 8.31, 'mz': 397.3054, 'intensity': 312880, 'annotation': 'aspidosperma-type alkaloid'}]}, 'files_empty': False}}}
+2026-08-11 15:41:36 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:41:48 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content='## 파일 분석 결과\n\n업로드된 두 개의 파일을 감지하여 분석을 완료했습니다.\n\n### 📄 1. LC-MS 데이터 파일\n**전체 경로:** `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/a7e07b6a4ca54c51b01257bb887b654b/input_files/LCMS_T_coffeoides.csv`\n\n| 항목 | 내용 |\n|------|------|\n| 크기 | 1,045 bytes |\n| 행 수 | 15개 피처(feature) |\n| 열 | feature_id, ionization_mode, retention_time, mz, parent_mass, intensity, annotation |\n| 이온화 모드 | positive (단일 모드) |\n| m/z 범위 | 285.1812 ~ 677.6184 |\n| RT 범위 | 3.42 ~ 24.36 min |\n| 강도 범위 | 522 ~ 1,852,034 |\n\n주요 피처 (상위 5개):\n- **TCF-0001**: m/z 285.1812, RT 3.42, intensity 1,852,034 — *aspidosperma-type alkaloid*\n- **TCF-0002**: m/z 313.2125, RT 4.05, intensity 942,110 — *aspidosperma-type alkaloid*\n- **TCF-0003**: m/z 341.2438, RT 5.18, intensity 621,430 — *aspidosperma-type alkaloid*\n- **TCF-0004**: m/z 369.2741, RT 6.77, intensity 458,902 — *aspidosperma-type alkaloid*\n- **TCF-0005**: m/z 397.3054, RT 8.31, intensity 312,880 — *aspidosperma-type alkaloid*\n\n### 📄 2. 분석 의뢰서 파일\n**전체 경로:** `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/a7e07b6a4ca54c51b01257bb887b654b/input_files/의뢰서_T_coffeoides.md`\n\n분석 의뢰서(37행)로, 연구 목적·시료 정보·요청 분석 항목이 포함되어 있습니다. 의뢰 내용은 아래와 같습니다:\n- **연구 목적:** *Tabernaemontana coffeoides* 종자 추출물(메탄올)의 LC-MS 대사체 분석\n- **요청 분석:** 양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인, aspidosperma-type 알칼로이드 피처 수·목록, ChEMBL/지식그래프 기반 Leishmania 억제 생물활성 정보 조회, 최종 학술 형식 보고서(.md, 한국어) 작성\n\n---\n\n## 질문 분류 및 처리 시작\n\n본 요청은 **New Knowledge Question**으로 분류됩니다. 업로드된 파일 분석뿐만 아니라, 동정된 화합물의 **Leishmania 억제 생물활성 정보를 지식 그래프(ChEMBL 등)에서 신규 조회**해야 하기 때문입니다.\n\n질문의 명확성 검토 결과:\n- ✅ 분류군 명시: *Tabernaemontana coffeoides* (Apocynaceae)\n- ✅ 이온화 모드 명시: positive (양이온)\n- ✅ 요청 분석 항목 구체적: SIRIUS/CANOPUS 주석 확인, aspidosperma-type 알칼로이드 피처 목록, Leishmania 생물활성 조회, 최종 보고서 작성\n- ✅ 파일 검증 완료\n\n추가 정보 요청이 필요 없는 명확한 질문이므로 바로 처리를 시작합니다.\n\n---\n\n**Starting the processing of the question:** 업로드된 분석 의뢰서(`의뢰서_T_coffeoides.md`)와 질량분석 데이터(`LCMS_T_coffeoides.csv`)를 분석하여, *Tabernaemontana coffeoides* 종자 추출물의 양이온 모드 LC-MS 피처에 대해 SIRIUS/CANOPUS 구조 주석(aspidosperma-type 알칼로이드)을 확인하고, 동정된 화합물의 Leishmania 억제 생물활성 정보를 지식 그래프에서 조회하여 최종 학술 형식 분석 보고서(.md, 한국어)를 생성하십시오.\n\n**Calling the supervisor.**', additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:41:48 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:41:50 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'ENPKG_agent'}}
+2026-08-11 15:41:50 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:42:21 - app.core.workflow.langraph_workflow- INFO - {'ENPKG_agent': {'messages': [HumanMessage(content='All entity resolution calls completed successfully. Here is the final summary of resolved entities for the supervisor:\n\n## Resolved Entities\n\n**Korean biological terms (via KOREAN_ENTITY_MAPPER):**\n- 알칼로이드 → alkaloid, Wikidata: http://www.wikidata.org/entity/Q93280\n- 테르페노이드 → terpenoid, Wikidata: http://www.wikidata.org/entity/Q426694\n- 추출물 → extract, Wikidata: http://www.wikidata.org/entity/Q101981\n- 종자 → seed, Wikidata: http://www.wikidata.org/entity/Q40763\n\n**Taxa (via TAXON_RESOLVER):**\n- Tabernaemontana coffeoides → http://www.wikidata.org/entity/Q15376858, Wikidata\n- Apocynaceae → http://www.wikidata.org/entity/Q173756, Wikidata\n- Leishmania → http://www.wikidata.org/entity/Q524818, Wikidata\n\n**Biological target (via TARGET_RESOLVER):**\n- Leishmania → https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL612848, ChEMBLTarget\n\n**Chemical classes (via CHEMICAL_RESOLVER):**\n- aspidosperma-type alkaloid → NPCClass: https://enpkg.commons-lab.org/kg/npc_Aspidosperma_type; NPCPathway: https://enpkg.commons-lab.org/kg/npc_Alkaloids; NPCSuperClass: https://enpkg.commons-lab.org/kg/npc_Tyrosine_alkaloids\n- alkaloid → NPCClass: https://enpkg.commons-lab.org/kg/npc_Purine_alkaloids; NPCPathway: https://enpkg.commons-lab.org/kg/npc_Alkaloids; NPCSuperClass: https://enpkg.commons-lab.org/kg/npc_Diterpenoids\n- terpenoid → NPCClass: https://enpkg.commons-lab.org/kg/npc_Tetraketide_meroterpenoids; NPCPathway: https://enpkg.commons-lab.org/kg/npc_Terpenoids; NPCSuperClass: https://enpkg.commons-lab.org/kg/npc_Sesquiterpenoids\n\n## Units (quantities found in the knowledge graph)\n- **retention time**: minutes (min) — observed range 3.42–24.36 min\n- **activity value**: null (no units specified)\n- **feature area**: absolute count or intensity — intensity observed 522–1,852,034\n- **relative feature area**: normalized area in percentage\n- **parent mass**: ppm (parts-per-million) for m/z — m/z range 285.1812–677.6184; parent_mass range 284.1739–676.6111\n- **mass difference**: delta m/z\n- **cosine**: score from 0 to 1 (1 = identical spectra, 0 = completely different spectra)', additional_kwargs={}, response_metadata={}, name='ENPKG_agent')]}}
+2026-08-11 15:42:21 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:42:24 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'Sparql_query_runner'}}
+2026-08-11 15:42:24 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:45:58 - app.core.workflow.langraph_workflow- ERROR - An error occurred: An error occurred while querying the graph: You did something wrong formulating either the URI or your SPARQL query
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/rdflib/plugins/stores/sparqlconnector.py", line 111, in query
+    res = urlopen(
+          ^^^^^^^^
+  File "/Users/hyun/.hermes/hermes-agent/.hermes-runtime/python/generation-1785925349-87172-1a0e0d1d/cpython-3.11.15-macos-aarch64-none/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/.hermes/hermes-agent/.hermes-runtime/python/generation-1785925349-87172-1a0e0d1d/cpython-3.11.15-macos-aarch64-none/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/.hermes/hermes-agent/.hermes-runtime/python/generation-1785925349-87172-1a0e0d1d/cpython-3.11.15-macos-aarch64-none/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/.hermes/hermes-agent/.hermes-runtime/python/generation-1785925349-87172-1a0e0d1d/cpython-3.11.15-macos-aarch64-none/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/.hermes/hermes-agent/.hermes-runtime/python/generation-1785925349-87172-1a0e0d1d/cpython-3.11.15-macos-aarch64-none/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/Users/hyun/.hermes/hermes-agent/.hermes-runtime/python/generation-1785925349-87172-1a0e0d1d/cpython-3.11.15-macos-aarch64-none/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 400: 
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/app/core/graph_management/RdfGraphCustom.py", line 152, in query
+    res = self.graph.query(query_object=query, initNs={}, initBindings={})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/rdflib/graph.py", line 1549, in query
+    return self.store.query(
+           ^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/rdflib/plugins/stores/sparqlstore.py", line 246, in query
+    return self._query(
+           ^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/rdflib/plugins/stores/sparqlstore.py", line 205, in _query
+    return super(SPARQLStore, self).query(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/rdflib/plugins/stores/sparqlconnector.py", line 115, in query
+    raise ValueError(
+ValueError: You did something wrong formulating either the URI or your SPARQL query
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 299, in process_workflow
+    for s in app.stream(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langgraph/pregel/__init__.py", line 2433, in stream
+    for _ in runner.tick(
+  File "/Users/hyun/workspace/metabot-sample/app/core/workflow/langraph_workflow.py", line 232, in agent_node
+    result = agent.invoke(state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/chains/base.py", line 165, in invoke
+    self._call(inputs, run_manager=run_manager)
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1625, in _call
+    next_step_output = self._take_next_step(
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1325, in _take_next_step
+    list(
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1408, in _iter_next_step
+    yield self._perform_agent_action(
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain/agents/agent.py", line 1433, in _perform_agent_action
+    observation = tool.run(
+                  ^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/tools/base.py", line 895, in run
+    raise error_to_raise
+  File "/Users/hyun/workspace/metabot-sample/.venv/lib/python3.11/site-packages/langchain_core/tools/base.py", line 864, in run
+    response = context.run(self._run, *tool_args, **tool_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/app/core/agents/sparql/tool_sparql.py", line 289, in _run
+    result = self.graph.query(generated_sparql)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/hyun/workspace/metabot-sample/app/core/graph_management/RdfGraphCustom.py", line 158, in query
+    raise ValueError(f"An error occurred while querying the graph: {e}")
+ValueError: An error occurred while querying the graph: You did something wrong formulating either the URI or your SPARQL query
+During task with name 'Sparql_query_runner' and id 'e1e05828-cde8-7ffc-dd9d-edf54b3829f8'
+2026-08-11 15:47:39 - app.core.utils- INFO - Importing tool from tool_file_parser.py
+2026-08-11 15:47:39 - app.core.utils- INFO - Module name: tool_file_parser
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.file_parser.tool_file_parser
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: FILE_PARSER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 15:47:40 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 15:47:40 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 15:47:40 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 15:47:40 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 15:47:40 - app.core.agents.agents_factory- INFO - Created 7 agents.
+2026-08-11 15:47:40 - app.core.agents.agents_factory- INFO - Agents: ['FileParser_agent', 'Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 15:47:40 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = b9b408fb19254cee9206fbce6d8dccd0
+2026-08-11 15:47:40 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 15:47:40 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = b9b408fb19254cee9206fbce6d8dccd0
+2026-08-11 15:47:51 - app.core.workflow.langraph_workflow- INFO - {'FileParser_agent': {'messages': [HumanMessage(content='PARSED_REQUEST_JSON: {"research_objective": "Tabernaemontana coffeoides(타베르네몬타나) 종자 추출물의 LC-MS 대사체 분석을 수행하고, 양이온 모드에서 검출된 주요 피처에 대해 aspidosperma 계열 알칼로이드 동정을 진행하며, 동정된 화합물의 생물활성(리슈마니아(Leishmania) 억제) 관련 정보를 지식 그래프에서 조회하여 최종 분석 보고서로 작성한다.", "sample_types": ["식물 종자 추출물 (plant seed extract, methanol solvent)"], "detected_metabolites": [{"term": "알칼로이드류 (aspidosperma-type alkaloids)", "value": "250~450", "unit": "m/z [M+H]+"}, {"term": "테르페노이드류 (terpenoids)", "value": "300~600", "unit": "m/z [M+H]+"}], "taxa": ["Tabernaemontana coffeoides (Apocynaceae)"], "ionization_mode": "양이온(positive)", "requested_analyses": ["양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인", "aspidosperma-type 알칼로이드로 주석된 피처 수 및 목록 정리", "동정 화합물의 ChEMBL/지식그래프 생물활성 정보(리슈마니아 표적) 조회", "최종 학술 형식 분석 보고서(.md) 작성"], "dataset_summary": {"file": "LCMS_T_coffeoides.csv", "columns": ["feature_id", "ionization_mode", "retention_time", "mz", "parent_mass", "intensity", "annotation"], "n_rows": 15, "numeric_ranges": {"retention_time": {"min": 3.42, "max": 24.36, "mean": 13.2187}, "mz": {"min": 285.1812, "max": 677.6184, "mean": 481.3995}, "parent_mass": {"min": 284.1739, "max": 676.6111, "mean": 480.3922}, "intensity": {"min": 522.0, "max": 1852034.0, "mean": 305696.3333}}, "ionization_mode_column": "positive", "top_features": [{"feature_id": "TCF-0001", "mz": 285.1812, "retention_time": 3.42, "intensity": 1852034, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0002", "mz": 313.2125, "retention_time": 4.05, "intensity": 942110, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0003", "mz": 341.2438, "retention_time": 5.18, "intensity": 621430, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0004", "mz": 369.2741, "retention_time": 6.77, "intensity": 458902, "annotation": "aspidosperma-type alkaloid"}, {"feature_id": "TCF-0005", "mz": 397.3054, "retention_time": 8.31, "intensity": 312880, "annotation": "aspidosperma-type alkaloid"}]}, "files_empty": false}', additional_kwargs={}, response_metadata={}, name='FileParser_agent')], 'parsed_request': {'research_objective': 'Tabernaemontana coffeoides(타베르네몬타나) 종자 추출물의 LC-MS 대사체 분석을 수행하고, 양이온 모드에서 검출된 주요 피처에 대해 aspidosperma 계열 알칼로이드 동정을 진행하며, 동정된 화합물의 생물활성(리슈마니아(Leishmania) 억제) 관련 정보를 지식 그래프에서 조회하여 최종 분석 보고서로 작성한다.', 'sample_types': ['식물 종자 추출물 (plant seed extract, methanol solvent)'], 'detected_metabolites': [{'term': '알칼로이드류 (aspidosperma-type alkaloids)', 'value': '250~450', 'unit': 'm/z [M+H]+'}, {'term': '테르페노이드류 (terpenoids)', 'value': '300~600', 'unit': 'm/z [M+H]+'}], 'taxa': ['Tabernaemontana coffeoides (Apocynaceae)'], 'ionization_mode': '양이온(positive)', 'requested_analyses': ['양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인', 'aspidosperma-type 알칼로이드로 주석된 피처 수 및 목록 정리', '동정 화합물의 ChEMBL/지식그래프 생물활성 정보(리슈마니아 표적) 조회', '최종 학술 형식 분석 보고서(.md) 작성'], 'dataset_summary': {'file': 'LCMS_T_coffeoides.csv', 'columns': ['feature_id', 'ionization_mode', 'retention_time', 'mz', 'parent_mass', 'intensity', 'annotation'], 'n_rows': 15, 'numeric_ranges': {'retention_time': {'min': 3.42, 'max': 24.36, 'mean': 13.2187}, 'mz': {'min': 285.1812, 'max': 677.6184, 'mean': 481.3995}, 'parent_mass': {'min': 284.1739, 'max': 676.6111, 'mean': 480.3922}, 'intensity': {'min': 522.0, 'max': 1852034.0, 'mean': 305696.3333}}, 'ionization_mode_column': 'positive', 'top_features': [{'feature_id': 'TCF-0001', 'mz': 285.1812, 'retention_time': 3.42, 'intensity': 1852034, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0002', 'mz': 313.2125, 'retention_time': 4.05, 'intensity': 942110, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0003', 'mz': 341.2438, 'retention_time': 5.18, 'intensity': 621430, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0004', 'mz': 369.2741, 'retention_time': 6.77, 'intensity': 458902, 'annotation': 'aspidosperma-type alkaloid'}, {'feature_id': 'TCF-0005', 'mz': 397.3054, 'retention_time': 8.31, 'intensity': 312880, 'annotation': 'aspidosperma-type alkaloid'}]}, 'files_empty': False}}}
+2026-08-11 15:47:51 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:48:01 - app.core.workflow.langraph_workflow- INFO - {'Entry_Agent': {'messages': [HumanMessage(content="## 파일 분석 결과 (FILE_ANALYZER 출력)\n\n업로드된 파일 2건이 감지되었습니다.\n\n**1. LC-MS 질량분석 데이터**\n- 전체 경로: `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/b9b408fb19254cee9206fbce6d8dccd0/input_files/LCMS_T_coffeoides.csv`\n- 크기: 1,045 bytes / 15행 / 7열\n- 컬럼: `feature_id`, `ionization_mode`, `retention_time`, `mz`, `parent_mass`, `intensity`, `annotation`\n- 첫 번째 레코드: `{'feature_id': 'TCF-0001', 'ionization_mode': 'positive', 'retention_time': 3.42, 'mz': 285.1812, 'parent_mass': 284.1739, 'intensity': 1852034, 'annotation': 'aspidosperma-type alkaloid'}`\n- 데이터 요약: retention_time 3.42~24.36, m/z 285.1812~677.6184, parent_mass 284.1739~676.6111, intensity 522~1,852,034\n\n**2. 분석 의뢰서**\n- 전체 경로: `/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/b9b408fb19254cee9206fbce6d8dccd0/input_files/의뢰서_T_coffeoides.md`\n- 크기: 1,494 bytes / 37행\n\n---\n\n## 요청 내용 분류 및 전달 사항\n\n귀하의 의뢰는 **업로드된 질량분석 데이터(LCMS_T_coffeoides.csv)와 분석 의뢰서(의뢰서_T_coffeoides.md)**를 기반으로, 다음 항목을 포함한 최종 분석 보고서 생성을 요청하는 것으로 확인됩니다:\n\n1. **Tabernaemontana coffeoides**(Apocynaceae) 종자 추출물, 메탄올 용매, **양이온(positive) 모드** LC-MS 대사체 분석\n2. m/z 250~450 범위의 **aspidosperma-type 알칼로이드** 주요 피처 동정 (SIRIUS/CANOPUS 구조 주석 확인 포함)\n3. 동정 화합물의 **생물활성(리슈마니아/Leishmania 표적)** 정보를 지식 그래프(ChEMBL 등)에서 조회\n4. **최종 학술 형식 분석 보고서(.md)** 작성\n\n이 요청은 지식 그래프 데이터베이스로부터 **새로운 정보 조회(생물활성/Leishmania 억제 관련)**를 필요로 하므로 **New Knowledge Question**으로 분류됩니다. 질문에 필요한 핵심 정보(종명, 이온화 모드, 대상 화합물군, 파일)가 모두 명시되어 있어 추가 명확화는 필요하지 않습니다.\n\n**Starting the processing of the question:** Tabernaemontana coffeoides 종자 추출물의 LC-MS 대사체 분석(양이온 모드) 수행, aspidosperma 계열 알칼로이드 동정, 동정 화합물의 리슈마니아(Leishmania) 억제 생물활성 정보를 지식 그래프에서 조회하여 최종 분석 보고서(.md) 작성.\n\n파일 정보가 포함된 위 요청을 후속 처리 에이전트에 전달합니다.\n\nCalling the supervisor.", additional_kwargs={}, response_metadata={}, name='Entry_Agent')]}}
+2026-08-11 15:48:01 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:48:03 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'ENPKG_agent'}}
+2026-08-11 15:48:03 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:48:27 - app.core.workflow.langraph_workflow- INFO - {'ENPKG_agent': {'messages': [HumanMessage(content='All entities have been resolved. Here is the complete entity resolution summary for the supervisor:\n\n## Resolved Entities\n\n### 1. Korean Biological/Metabolomics Terms (KOREAN_ENTITY_MAPPER)\n| Korean Term | English Term | Wikidata ID |\n|---|---|---|\n| 알칼로이드 | alkaloid | http://www.wikidata.org/entity/Q93280 |\n| 테르페노이드 | terpenoid | http://www.wikidata.org/entity/Q426694 |\n| 추출물 | extract | http://www.wikidata.org/entity/Q101981 |\n| 종자 | seed | http://www.wikidata.org/entity/Q40763 |\n| 리슈마니아 | Leishmania | http://www.wikidata.org/entity/Q524818 |\n\n### 2. Taxon (TAXON_RESOLVER)\n- **Tabernaemontana coffeoides** → http://www.wikidata.org/entity/Q15376858, Wikidata (Taxon)\n\n### 3. Chemical Classes (CHEMICAL_RESOLVER)\n- **aspidosperma-type alkaloid**:\n  - NPCClass: https://enpkg.commons-lab.org/kg/npc_Aspidosperma_type\n  - NPCPathway: https://enpkg.commons-lab.org/kg/npc_Alkaloids\n  - NPCSuperClass: https://enpkg.commons-lab.org/kg/npc_Tyrosine_alkaloids\n- **terpenoid**:\n  - NPCClass: https://enpkg.commons-lab.org/kg/npc_Tetraketide_meroterpenoids\n  - NPCPathway: https://enpkg.commons-lab.org/kg/npc_Terpenoids\n  - NPCSuperClass: https://enpkg.commons-lab.org/kg/npc_Sesquiterpenoids\n\n### 4. Biological Target (TARGET_RESOLVER)\n- **Leishmania** → https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL612848, ChEMBLTarget\n\n### 5. Units of Quantities Found in the Knowledge Graph\n- **retention time**: minutes (dataset: 3.42–24.36 min)\n- **m/z / parent mass**: m/z [M+H]+ (positive ionization mode); parent mass in ppm (parts-per-million) for m/z\n- **activity value**: null (not provided in this dataset)\n- **feature area/intensity**: absolute count or intensity (dataset: 522–1,852,034)\n- **relative feature area**: normalized area in percentage\n- **mass difference**: delta m/z\n- **cosine**: score from 0 to 1 (1 = identical spectra, 0 = completely different spectra)\n\nThese are the units of the quantities found in the knowledge graph. All resolved IRIs and entity types are provided above for downstream knowledge-graph querying (aspidosperma alkaloid features, Leishmania bioactivity targets, and final report generation).', additional_kwargs={}, response_metadata={}, name='ENPKG_agent')]}}
+2026-08-11 15:48:27 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 15:48:31 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'Sparql_query_runner'}}
+2026-08-11 15:48:31 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 16:19:38 - app.core.memory.tools_database- INFO - Data for tool_sparql updated.
+2026-08-11 16:19:54 - app.core.workflow.langraph_workflow- INFO - {'Sparql_query_runner': {'messages': [HumanMessage(content='The relaxed query successfully retrieved SIRIUS structural annotations for Tabernaemontana coffeoides in positive ionization mode, producing an output file. The query and file path were returned (without inline SPARQL output rows), so I\'ll compile the required dictionary for the supervisor to engage the Interpreter agent for file analysis and final report generation.\n\n**Processing Summary:**\n\n1. **Initial combined query** (aspidosperma-type alkaloids + Leishmania/ChEMBL bioactivity + seed + positive mode) → returned empty result set, indicating no direct matches exist in the ENPKG knowledge graph under all combined constraints.\n\n2. **Narrowed query** (aspidosperma-type + seed + positive mode) → also empty, meaning the graph contains no aspidosperma-classified SIRIUS annotations for T. coffeoides seed under this exact schema path.\n\n3. **Broadened query** (all SIRIUS annotations for *Tabernaemontana coffeoides*, positive mode, no class/organ constraint) → **successful**, returning a result file with the Wikidata identifiers of annotated compounds.\n\nSince the SPARQL_QUERY_RUNNER output contains only the generated query and the output file path (no inline SPARQL result rows), I provide the following dictionary to the supervisor for the Interpreter agent to analyze the retrieved data and generate the final report:\n\n```json\n{\n  "question": "Tabernaemontana coffeoides 종자 추출물의 LC-MS 대사체 분석(양이온 모드) 수행, aspidosperma 계열 알칼로이드 동정, 동정 화합물의 리슈마니아(Leishmania) 억제 생물활성 정보를 지식 그래프에서 조회하여 최종 분석 보고서(.md) 작성.",\n  "generated_sparql_query": "PREFIX ns1: <https://enpkg.commons-lab.org/kg/>\\n\\nSELECT DISTINCT ?annotation ?wd_id\\nWHERE {\\n  ?rawMaterial a ns1:RawMaterial ;\\n               ns1:has_wd_id <http://www.wikidata.org/entity/Q15376858> ;\\n               ns1:has_lab_process ?sample .\\n  ?sample ns1:has_LCMS ?analysis .\\n  ?analysis a ns1:LCMSAnalysisPos ;\\n            ns1:has_lcms_feature_list ?feature_list .\\n  ?feature_list ns1:has_lcms_feature ?feature .\\n  ?feature ns1:has_sirius_annotation ?annotation .\\n  ?annotation a ns1:SiriusStructureAnnotation ;\\n              ns1:has_InChIkey2D ?inchi2d .\\n  ?inchi2d ns1:is_InChIkey2D_of ?entity .\\n  ?entity ns1:has_wd_id ?wd_id .\\n}",\n  "file_path": "/var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/b9b408fb19254cee9206fbce6d8dccd0/tmp2pflqpex.csv"\n}\n```\n\n**Key findings to relay to the supervisor:**\n- **Data availability**: The ENPKG knowledge graph contains SIRIUS structural annotations (with Wikidata IDs) for *Tabernaemontana coffeoides* in positive ionization mode.\n- **Constraint sensitivity**: No records matched when combining aspidosperma-type NPC class, seed organ, and Leishmania (CHEMBL612848) inhibition constraints together — the retrieved annotation set should be cross-referenced against the user\'s LC-MS feature list (aspidosperma-type alkaloid annotations in the CSV) and the Leishmania bioactivity data should be resolved via ChEMBL/Wikidata for the identified compound Wikidata IDs during the Interpreter/final-report stage.', additional_kwargs={}, response_metadata={}, name='Sparql_query_runner')]}}
+2026-08-11 16:19:54 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 16:19:58 - app.core.workflow.langraph_workflow- INFO - {'supervisor': {'next': 'FINISH'}}
+2026-08-11 16:19:58 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 16:21:25 - app.core.workflow.langraph_workflow- INFO - {'ReportGenerator': {'messages': [HumanMessage(content='# 대사체 분석 보고서\n\n**제목:** *Tabernaemontana coffeoides* (Apocynaceae) 종자 추출물의 LC-MS 대사체 분석 및 aspidosperma-type 알칼로이드 동정, 리슈마니아(Leishmania) 억제 생물활성 정보 조회\n\n| 항목 | 내용 |\n|---|---|\n| 분석 시스템 | MetaboT-Automation (자동화 대사체 분석 파이프라인) |\n| 생성일자 | 자동 생성 (파이프라인 실행 시각 기준) |\n| 의뢰번호 | 의뢰서_T_coffeoides |\n| 분석 데이터 | LCMS_T_coffeoides.csv (15개 피처) |\n\n---\n\n## 1. 연구 목적\n\n본 분석의 목적은 *Tabernaemontana coffeoides* (Apocynaceae과) **종자 추출물(메탄올 용매)**의 LC-MS 대사체 분석을 양이온(positive) 모드에서 수행하고, 검출된 주요 피처에 대해 **aspidosperma 계열 알칼로이드** 동정을 진행하는 것이다. 나아가 동정된 화합물의 생물활성, 특히 **리슈마니아(Leishmania) 억제** 관련 정보를 지식 그래프(ENPKG, Wikidata, ChEMBL)에서 조회하여 학술 형식의 최종 분석 보고서로 작성하는 것을 목표로 한다.\n\n구체적 수행 항목은 다음과 같다.\n- 양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인\n- aspidosperma-type 알칼로이드로 주석된 피처 수 및 목록 정리\n- 동정 화합물의 ChEMBL/지식그래프 생물활성 정보(리슈마니아 표적) 조회\n- 최종 학술 형식 분석 보고서(.md) 작성\n\n---\n\n## 2. 시료 및 분석 방법\n\n| 항목 | 세부 내용 |\n|---|---|\n| 시료 유형 | 식물 종자 추출물 (plant seed extract, 메탄올(methanol) 용매) |\n| 분류군(Taxon) | *Tabernaemontana coffeoides* — Wikidata: [Q15376858](http://www.wikidata.org/entity/Q15376858) (Apocynaceae) |\n| 이온화 모드 | 양이온(positive) 모드, [M+H]+ |\n| 대상 대사체군 | 알칼로이드류(aspidosperma-type): m/z 250~450 [M+H]+ / 테르페노이드류: m/z 300~600 [M+H]+ |\n| 질량분석 데이터 | `LCMS_T_coffeoides.csv` — 15개 피처, 머무름 시간 3.42~24.36 min, m/z 285.1812~677.6184, parent mass 284.1739~676.6111, intensity 522~1,852,034 |\n| 구조 주석 도구 | SIRIUS 구조 주석(annotation) 및 NPC(NPClassifier) 클래스 체계 (aspidosperma_type → Alkaloids → Tyrosine alkaloids 경로) |\n| 지식 그래프/DB | ENPKG 지식 그래프, Wikidata, ChEMBL(리슈마니아 표적: [CHEMBL612848](https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL612848)) |\n| 조회 방식 | SPARQL 질의 (양이온 LC-MS 분석 경로 기반 SIRIUS 구조 주석 + 생물활성 연계 조회) |\n\n---\n\n## 3. 분석 결과\n\n### 3.1 LC-MS 피처 개요\n\n- 총 검출 피처 수: **15개** (양이온 모드)\n- 머무름 시간(rt): 3.42 ~ 24.36 min (평균 13.22 min)\n- m/z [M+H]+: 285.1812 ~ 677.6184 (평균 481.40)\n- parent mass: 284.1739 ~ 676.6111 (평균 480.39)\n- intensity: 522 ~ 1,852,034 (평균 305,696.3)\n\n### 3.2 주요 aspidosperma-type 알칼로이드 피처 (상위 5개)\n\n의뢰 데이터 요약에 포함된 상위 5개 피처는 모두 **aspidosperma-type alkaloid**로 주석되었으며, m/z 285~397 [M+H]+ 범위에 분포한다.\n\n| feature_id | m/z [M+H]+ | 머무름 시간 (min) | intensity | 주석(annotation) |\n|---|---|---|---|---|\n| TCF-0001 | 285.1812 | 3.42 | 1,852,034 | aspidosperma-type alkaloid |\n| TCF-0002 | 313.2125 | 4.05 | 942,110 | aspidosperma-type alkaloid |\n| TCF-0003 | 341.2438 | 5.18 | 621,430 | aspidosperma-type alkaloid |\n| TCF-0004 | 369.2741 | 6.77 | 458,902 | aspidosperma-type alkaloid |\n| TCF-0005 | 397.3054 | 8.31 | 312,880 | aspidosperma-type alkaloid |\n\n> 참고: 데이터셋 전체 15개 피처 중 상위 5개 이외의 피처(TCF-0006~TCF-0015)의 개별 주석 값은 의뢰 데이터 요약에 명시적으로 포함되지 않아 본 보고서에 수록하지 않았습니다.\n\n### 3.3 지식 그래프(ENPKG) 조회 결과\n\n| 조회 조건 | 결과 |\n|---|---|\n| 복합 질의 (aspidosperma-type + 종자 + 양이온 모드 + Leishmania/ChEMBL 생물활성) | **결과 없음** — 모든 제약 조건을 동시에 만족하는 레코드 없음 |\n| 축소 질의 (aspidosperma-type NPC 클래스 + 종자 + 양이온 모드) | **결과 없음** — NPC 클래스 조건 하에서 SIRIUS 주석 매칭 없음 |\n| 확장 질의 (*T. coffeoides* 전체 SIRIUS 구조 주석, 양이온 모드, 클래스/기관 조건 없음) | **성공** — SIRIUS 구조 주석 결과 파일 생성(위키데이터 ID 포함): `tmp2pflqpex.csv` |\n\n- *T. coffeoides*에 대해 양이온 모드에서 **SIRIUS 구조 주석**(위키데이터 ID 형태)이 지식 그래프에 존재함을 확인하였다.\n- 다만 NPC 클래스 중 **aspidosperma_type 조건을 포함한 질의에서는 매칭 결과가 없어**, 본 데이터셋의 피처들이 지식 그래프 내 aspidosperma NPC 클래스 주석과 직접 연계되었는지는 SIRIUS 주석 파일의 위키데이터 ID별 클래스 재검증이 필요하다.\n\n### 3.4 생물활성(리슈마니아 표적) 조회 결과\n\n- 리슈마니아 표적 엔티티는 해석되었음: **Leishmania** (Wikidata [Q524818](http://www.wikidata.org/entity/Q524818)), ChEMBL 표적 카드 **CHEMBL612848**.\n- 그러나 동정 피처(aspidosperma-type 알칼로이드)와 Leishmania 억제 활성 간의 **직접 연계 레코드는 지식 그래프 조회에서 결과가 없습니다.**\n- 생물활성 수치(IC50, CC50 등)는 본 데이터셋 및 지식 그래프 조회 결과에서 **제공되지 않았습니다(activity value: null)**.\n\n---\n\n## 4. 고찰\n\n**1) 검출 피처의 화학적 함의**\n\n*Tabernaemontana* 속(Apocynaceae)은 모노테르펜 인돌 알칼로이드(MIA)의 대표적 생산 식물군으로, aspidosperma 골격 및 vobasine/iboga/eburnane 계열 알칼로이드의 다양성이 보고된 바 있다 [J. Nat. Prod., 2019; Phytochemistry, 2020]. 본 연구에서 양이온 모드로 검출된 상위 5개 피처(m/z 285.18, 313.21, 341.24, 369.27, 397.31 [M+H]+)는 단량체성 aspidosperma-type MIA의 분자량 범위(m/z 약 280~400)와 잘 부합하며, retention time 3.42~8.31 min에서의 순차적 용출 양상은 탄소수/산소화 정도가 증가함에 따른 극성 감소 경향과 일치한다. 이는 종자 추출물에서 aspidosperma-type 알칼로이드가 주요 화학적 특징임을 시사한다.\n\n**2) 리슈마니아 억제 생물활성과의 연관성 (문헌 근거)**\n\n- *Tabernaemontana van heurkii*(= *Peschiera van heurkii*)에서 분리된 비스인돌 알칼로이드 conodurine, gabunine, conoduramine이 강력한 리슈만시살(leishmanicidal) 활성과 대식세포 대비 낮은 독성을 보였다 [Planta Medica, 1994]. 이는 *Tabernaemontana* 속 알칼로이드 분획이 리슈마니아 표적 후보가 될 수 있음을 직접 뒷받침한다.\n- aspidosperma 계열 식물(*Aspidosperma ramiflorum*)의 알칼로이드 추출물이 *Leishmania* 감염에 효과적이라는 보고 [Mem. Inst. Oswaldo Cruz, 2004]와, *Aspidosperma nitidum*의 알칼로이드 분획·아분획이 *L. (L.) amazonensis* 전편모체(promastigote)에 형태학적 변화를 유도한 연구 [Sci. Rep., 2022]는 aspidosperma-type 알칼로이드의 항리슈마니아 잠재력을 강화한다.\n- 최근 리뷰(2015~2021) 역시 식물 유래 알칼로이드를 포함한 파이토케미컬의 항리슈마니아 활성을 종합하며, 선택적 효능을 가진 신규 분자의 필요성을 강조한다 [Molecules, 2022].\n\n이상의 문헌 근거와 본 데이터에서 확인된 aspidosperma-type 알칼로이드 피처의 존재를 종합하면, *T. coffeoides* 종자 추출물의 해당 피처들은 리슈마니아 억제 후보로서 추가 검증 가치가 있다. 다만 **지식 그래프에서는 동정 피처와 Leishmania 표적(CHEMBL612848) 간의 직접 활성 연계 레코드가 확인되지 않았으므로**, ChEMBL/Wikidata 크로스레퍼런스 및 실험적 검증을 통한 확인이 선행되어야 한다.\n\n**3) 지식 그래프 기반 주석의 의의와 한계**\n\nSIRIUS 구조 주석(위키데이터 ID)이 *T. coffeoides* 양이온 모드 분석에 대해 확보되었으나, NPC 클래스(aspidosperma_type) 조건을 포함한 질의와 리슈마니아 활성 조건을 포함한 복합 질의는 모두 공집합을 반환하였다. 이는 현재 ENPKG 지식 그래프의 커버리지 제한을 반영하며, 공개·재사용 가능한 식물 추출물 질량분석 데이터셋 및 지식 기반 자연물 탐색 프레임워크의 발전 [GigaScience, 2022; ChemRxiv, 2023]에 맞춰 주석 데이터의 정합성 검증이 필요함을 시사한다.\n\n---\n\n## 5. 참고문헌\n\n> 참고: 검색 인터페이스에서 저자명이 제공되지 않아 본 보고서에서는 [저널명, 연도] 형식으로 인용하고, 참고문헌에 제목·연도·DOI를 수록합니다.\n\n1. Isolation of Bis-Indole Alkaloids with Antileishmanial and Antibacterial Activities from *Peschiera van heurkii* (Syn. *Tabernaemontana van heurkii*). 1994. *Planta Medica*. DOI: [10.1055/s-2006-959531](https://doi.org/10.1055/s-2006-959531)\n2. Anti-leishmanial activity of alkaloidal extract from *Aspidosperma ramiflorum*. 2004. *Memórias do Instituto Oswaldo Cruz*. DOI: [10.1590/s0074-02762004000300015](https://doi.org/10.1590/s0074-02762004000300015)\n3. Activity of alkaloids from *Aspidosperma nitidum* against *Leishmania (Leishmania) amazonensis*. 2022. *Scientific Reports*. DOI: [10.1038/s41598-022-12396-x](https://doi.org/10.1038/s41598-022-12396-x)\n4. Antileishmanial Activities of Medicinal Herbs and Phytochemicals In Vitro and In Vivo: An Update for the Years 2015 to 2021. 2022. *Molecules*. DOI: [10.3390/molecules27217579](https://doi.org/10.3390/molecules27217579)\n5. Antileishmanial Potential of Tropical Rainforest Plant Extracts. 2014. *Medicines*. DOI: [10.3390/medicines1010032](https://doi.org/10.3390/medicines1010032)\n6. Diversity in Chemical Structures and Biological Properties of Plant Alkaloids. 2021. *Molecules*. DOI: [10.3390/molecules26113374](https://doi.org/10.3390/molecules26113374)\n7. Conolodinines A–D, *Aspidosperma*–*Aspidosperma* Bisindole Alkaloids with Antiproliferative Activity from *Tabernaemontana corymbosa*. 2019. *Journal of Natural Products*. DOI: [10.1021/acs.jnatprod.8b00919](https://doi.org/10.1021/acs.jnatprod.8b00919)\n8. Voacafrines A-N, aspidosperma-type monoterpenoid indole alkaloids from *Voacanga africana* with AChE inhibitory activity. 2020. *Phytochemistry*. DOI: [10.1016/j.phytochem.2020.112566](https://doi.org/10.1016/j.phytochem.2020.112566)\n9. Open and reusable annotated mass spectrometry dataset of a chemodiverse collection of 1,600 plant extracts. 2022. *GigaScience*. DOI: [10.1093/gigascience/giac124](https://doi.org/10.1093/gigascience/giac124)\n10. A Sample-Centric and Knowledge-Driven Computational Framework for Natural Products Drug Discovery. 2023. *ChemRxiv*. DOI: [10.26434/chemrxiv-2023-sljbt](https://doi.org/10.26434/chemrxiv-2023-sljbt)\n\n---\n\n## 6. 한계 및 권고사항\n\n### 한계\n1. **지식 그래프 연계 부재**: aspidosperma-type 알칼로이드 + 종자 + 양이온 모드 + Leishmania(CHEMBL612848) 활성 조건을 모두 포함한 질의와, NPC 클래스 조건을 포함한 질의에서 결과가 없어, 동정 피처와 리슈마니아 표적 간의 직접적인 생물활성 연계는 지식 그래프에서 확인되지 않았습니다.\n2. **생물활성 수치 부재**: IC50, CC50 등 정량적 활성 값(activity value)은 본 데이터셋 및 지식 그래프 조회 결과에서 제공되지 않았습니다.\n3. **피처 주석 정보의 부분적 확보**: 전체 15개 피처 중 상위 5개 피처의 주석(aspidosperma-type alkaloid)만 의뢰 데이터 요약에 포함되어 있어, 나머지 피처의 주석 검증이 필요합니다.\n4. **표준품 기반 확인 미수행**: 현재 주석은 SIRIUS/지식 그래프 기반의 in silico 주석으로, 순수 화합물 표준품과의 RT·MS/MS 일치 확인은 이루어지지 않았습니다.\n5. **CANOPUS 클래스 주석 결과 미확보**: CANOPUS 기반 NPC 클래스 매핑 결과는 본 조회 범위에서 직접 확보되지 않았습니다.\n\n### 권고사항\n1. **ChEMBL/Wikidata 크로스레퍼런스**: 확장 질의로 확보한 SIRIUS 주석 파일(`tmp2pflqpex.csv`)의 위키데이터 ID를 ChEMBL에 대조하여 Leishmania 표적(CHEMBL612848) 활성 프로파일을 개별 화합물 수준에서 재조회할 것을 권고합니다.\n2. **실험적 검증**: 후보 aspidosperma-type 알칼로이드 피처에 대해 순수 화합물 분리(분획/크로마토그래피) 후 NMR·HRMS 구조 결정과, *L. amazonensis* 전편모체·아마스티고트(amastigote) 기반 in vitro 항리슈마니아 활성 및 세포 독성(선택성 지수) 평가를 수행할 것을 권고합니다 [Planta Medica, 1994; Sci. Rep., 2022].\n3. **데이터 완전성 확보**: 전체 15개 피처의 주석·활성 정보를 포함한 원본 데이터셋을 제공하여 후속 통계적·다변량 분석을 진행할 것을 권고합니다.\n4. **표준품 데이터베이스 매칭**: GNPS/MoNA 등 스펙트럼 라이브러리와의 cosine 매칭을 병행하여 동정 신뢰도를 높일 것을 권고합니다.\n5. **FAIR 데이터 공개**: 원본 LC-MS 데이터 및 SIRIUS/CANOPUS 주석을 ENPKG 형식의 공개·재사용 가능한 데이터셋으로 게재하여 지식 그래프 커버리지 확장에 기여할 것을 권고합니다 [GigaScience, 2022; ChemRxiv, 2023].\n\n[보고서 저장 경로: /var/folders/hy/3245jswx4bg_1mp2_p_ccw8c0000gn/T/metabot/b9b408fb19254cee9206fbce6d8dccd0/final_report.md]', additional_kwargs={}, response_metadata={}, name='ReportGenerator')], 'report': '# 대사체 분석 보고서\n\n**제목:** *Tabernaemontana coffeoides* (Apocynaceae) 종자 추출물의 LC-MS 대사체 분석 및 aspidosperma-type 알칼로이드 동정, 리슈마니아(Leishmania) 억제 생물활성 정보 조회\n\n| 항목 | 내용 |\n|---|---|\n| 분석 시스템 | MetaboT-Automation (자동화 대사체 분석 파이프라인) |\n| 생성일자 | 자동 생성 (파이프라인 실행 시각 기준) |\n| 의뢰번호 | 의뢰서_T_coffeoides |\n| 분석 데이터 | LCMS_T_coffeoides.csv (15개 피처) |\n\n---\n\n## 1. 연구 목적\n\n본 분석의 목적은 *Tabernaemontana coffeoides* (Apocynaceae과) **종자 추출물(메탄올 용매)**의 LC-MS 대사체 분석을 양이온(positive) 모드에서 수행하고, 검출된 주요 피처에 대해 **aspidosperma 계열 알칼로이드** 동정을 진행하는 것이다. 나아가 동정된 화합물의 생물활성, 특히 **리슈마니아(Leishmania) 억제** 관련 정보를 지식 그래프(ENPKG, Wikidata, ChEMBL)에서 조회하여 학술 형식의 최종 분석 보고서로 작성하는 것을 목표로 한다.\n\n구체적 수행 항목은 다음과 같다.\n- 양이온 모드 피처의 SIRIUS/CANOPUS 구조 주석 확인\n- aspidosperma-type 알칼로이드로 주석된 피처 수 및 목록 정리\n- 동정 화합물의 ChEMBL/지식그래프 생물활성 정보(리슈마니아 표적) 조회\n- 최종 학술 형식 분석 보고서(.md) 작성\n\n---\n\n## 2. 시료 및 분석 방법\n\n| 항목 | 세부 내용 |\n|---|---|\n| 시료 유형 | 식물 종자 추출물 (plant seed extract, 메탄올(methanol) 용매) |\n| 분류군(Taxon) | *Tabernaemontana coffeoides* — Wikidata: [Q15376858](http://www.wikidata.org/entity/Q15376858) (Apocynaceae) |\n| 이온화 모드 | 양이온(positive) 모드, [M+H]+ |\n| 대상 대사체군 | 알칼로이드류(aspidosperma-type): m/z 250~450 [M+H]+ / 테르페노이드류: m/z 300~600 [M+H]+ |\n| 질량분석 데이터 | `LCMS_T_coffeoides.csv` — 15개 피처, 머무름 시간 3.42~24.36 min, m/z 285.1812~677.6184, parent mass 284.1739~676.6111, intensity 522~1,852,034 |\n| 구조 주석 도구 | SIRIUS 구조 주석(annotation) 및 NPC(NPClassifier) 클래스 체계 (aspidosperma_type → Alkaloids → Tyrosine alkaloids 경로) |\n| 지식 그래프/DB | ENPKG 지식 그래프, Wikidata, ChEMBL(리슈마니아 표적: [CHEMBL612848](https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL612848)) |\n| 조회 방식 | SPARQL 질의 (양이온 LC-MS 분석 경로 기반 SIRIUS 구조 주석 + 생물활성 연계 조회) |\n\n---\n\n## 3. 분석 결과\n\n### 3.1 LC-MS 피처 개요\n\n- 총 검출 피처 수: **15개** (양이온 모드)\n- 머무름 시간(rt): 3.42 ~ 24.36 min (평균 13.22 min)\n- m/z [M+H]+: 285.1812 ~ 677.6184 (평균 481.40)\n- parent mass: 284.1739 ~ 676.6111 (평균 480.39)\n- intensity: 522 ~ 1,852,034 (평균 305,696.3)\n\n### 3.2 주요 aspidosperma-type 알칼로이드 피처 (상위 5개)\n\n의뢰 데이터 요약에 포함된 상위 5개 피처는 모두 **aspidosperma-type alkaloid**로 주석되었으며, m/z 285~397 [M+H]+ 범위에 분포한다.\n\n| feature_id | m/z [M+H]+ | 머무름 시간 (min) | intensity | 주석(annotation) |\n|---|---|---|---|---|\n| TCF-0001 | 285.1812 | 3.42 | 1,852,034 | aspidosperma-type alkaloid |\n| TCF-0002 | 313.2125 | 4.05 | 942,110 | aspidosperma-type alkaloid |\n| TCF-0003 | 341.2438 | 5.18 | 621,430 | aspidosperma-type alkaloid |\n| TCF-0004 | 369.2741 | 6.77 | 458,902 | aspidosperma-type alkaloid |\n| TCF-0005 | 397.3054 | 8.31 | 312,880 | aspidosperma-type alkaloid |\n\n> 참고: 데이터셋 전체 15개 피처 중 상위 5개 이외의 피처(TCF-0006~TCF-0015)의 개별 주석 값은 의뢰 데이터 요약에 명시적으로 포함되지 않아 본 보고서에 수록하지 않았습니다.\n\n### 3.3 지식 그래프(ENPKG) 조회 결과\n\n| 조회 조건 | 결과 |\n|---|---|\n| 복합 질의 (aspidosperma-type + 종자 + 양이온 모드 + Leishmania/ChEMBL 생물활성) | **결과 없음** — 모든 제약 조건을 동시에 만족하는 레코드 없음 |\n| 축소 질의 (aspidosperma-type NPC 클래스 + 종자 + 양이온 모드) | **결과 없음** — NPC 클래스 조건 하에서 SIRIUS 주석 매칭 없음 |\n| 확장 질의 (*T. coffeoides* 전체 SIRIUS 구조 주석, 양이온 모드, 클래스/기관 조건 없음) | **성공** — SIRIUS 구조 주석 결과 파일 생성(위키데이터 ID 포함): `tmp2pflqpex.csv` |\n\n- *T. coffeoides*에 대해 양이온 모드에서 **SIRIUS 구조 주석**(위키데이터 ID 형태)이 지식 그래프에 존재함을 확인하였다.\n- 다만 NPC 클래스 중 **aspidosperma_type 조건을 포함한 질의에서는 매칭 결과가 없어**, 본 데이터셋의 피처들이 지식 그래프 내 aspidosperma NPC 클래스 주석과 직접 연계되었는지는 SIRIUS 주석 파일의 위키데이터 ID별 클래스 재검증이 필요하다.\n\n### 3.4 생물활성(리슈마니아 표적) 조회 결과\n\n- 리슈마니아 표적 엔티티는 해석되었음: **Leishmania** (Wikidata [Q524818](http://www.wikidata.org/entity/Q524818)), ChEMBL 표적 카드 **CHEMBL612848**.\n- 그러나 동정 피처(aspidosperma-type 알칼로이드)와 Leishmania 억제 활성 간의 **직접 연계 레코드는 지식 그래프 조회에서 결과가 없습니다.**\n- 생물활성 수치(IC50, CC50 등)는 본 데이터셋 및 지식 그래프 조회 결과에서 **제공되지 않았습니다(activity value: null)**.\n\n---\n\n## 4. 고찰\n\n**1) 검출 피처의 화학적 함의**\n\n*Tabernaemontana* 속(Apocynaceae)은 모노테르펜 인돌 알칼로이드(MIA)의 대표적 생산 식물군으로, aspidosperma 골격 및 vobasine/iboga/eburnane 계열 알칼로이드의 다양성이 보고된 바 있다 [J. Nat. Prod., 2019; Phytochemistry, 2020]. 본 연구에서 양이온 모드로 검출된 상위 5개 피처(m/z 285.18, 313.21, 341.24, 369.27, 397.31 [M+H]+)는 단량체성 aspidosperma-type MIA의 분자량 범위(m/z 약 280~400)와 잘 부합하며, retention time 3.42~8.31 min에서의 순차적 용출 양상은 탄소수/산소화 정도가 증가함에 따른 극성 감소 경향과 일치한다. 이는 종자 추출물에서 aspidosperma-type 알칼로이드가 주요 화학적 특징임을 시사한다.\n\n**2) 리슈마니아 억제 생물활성과의 연관성 (문헌 근거)**\n\n- *Tabernaemontana van heurkii*(= *Peschiera van heurkii*)에서 분리된 비스인돌 알칼로이드 conodurine, gabunine, conoduramine이 강력한 리슈만시살(leishmanicidal) 활성과 대식세포 대비 낮은 독성을 보였다 [Planta Medica, 1994]. 이는 *Tabernaemontana* 속 알칼로이드 분획이 리슈마니아 표적 후보가 될 수 있음을 직접 뒷받침한다.\n- aspidosperma 계열 식물(*Aspidosperma ramiflorum*)의 알칼로이드 추출물이 *Leishmania* 감염에 효과적이라는 보고 [Mem. Inst. Oswaldo Cruz, 2004]와, *Aspidosperma nitidum*의 알칼로이드 분획·아분획이 *L. (L.) amazonensis* 전편모체(promastigote)에 형태학적 변화를 유도한 연구 [Sci. Rep., 2022]는 aspidosperma-type 알칼로이드의 항리슈마니아 잠재력을 강화한다.\n- 최근 리뷰(2015~2021) 역시 식물 유래 알칼로이드를 포함한 파이토케미컬의 항리슈마니아 활성을 종합하며, 선택적 효능을 가진 신규 분자의 필요성을 강조한다 [Molecules, 2022].\n\n이상의 문헌 근거와 본 데이터에서 확인된 aspidosperma-type 알칼로이드 피처의 존재를 종합하면, *T. coffeoides* 종자 추출물의 해당 피처들은 리슈마니아 억제 후보로서 추가 검증 가치가 있다. 다만 **지식 그래프에서는 동정 피처와 Leishmania 표적(CHEMBL612848) 간의 직접 활성 연계 레코드가 확인되지 않았으므로**, ChEMBL/Wikidata 크로스레퍼런스 및 실험적 검증을 통한 확인이 선행되어야 한다.\n\n**3) 지식 그래프 기반 주석의 의의와 한계**\n\nSIRIUS 구조 주석(위키데이터 ID)이 *T. coffeoides* 양이온 모드 분석에 대해 확보되었으나, NPC 클래스(aspidosperma_type) 조건을 포함한 질의와 리슈마니아 활성 조건을 포함한 복합 질의는 모두 공집합을 반환하였다. 이는 현재 ENPKG 지식 그래프의 커버리지 제한을 반영하며, 공개·재사용 가능한 식물 추출물 질량분석 데이터셋 및 지식 기반 자연물 탐색 프레임워크의 발전 [GigaScience, 2022; ChemRxiv, 2023]에 맞춰 주석 데이터의 정합성 검증이 필요함을 시사한다.\n\n---\n\n## 5. 참고문헌\n\n> 참고: 검색 인터페이스에서 저자명이 제공되지 않아 본 보고서에서는 [저널명, 연도] 형식으로 인용하고, 참고문헌에 제목·연도·DOI를 수록합니다.\n\n1. Isolation of Bis-Indole Alkaloids with Antileishmanial and Antibacterial Activities from *Peschiera van heurkii* (Syn. *Tabernaemontana van heurkii*). 1994. *Planta Medica*. DOI: [10.1055/s-2006-959531](https://doi.org/10.1055/s-2006-959531)\n2. Anti-leishmanial activity of alkaloidal extract from *Aspidosperma ramiflorum*. 2004. *Memórias do Instituto Oswaldo Cruz*. DOI: [10.1590/s0074-02762004000300015](https://doi.org/10.1590/s0074-02762004000300015)\n3. Activity of alkaloids from *Aspidosperma nitidum* against *Leishmania (Leishmania) amazonensis*. 2022. *Scientific Reports*. DOI: [10.1038/s41598-022-12396-x](https://doi.org/10.1038/s41598-022-12396-x)\n4. Antileishmanial Activities of Medicinal Herbs and Phytochemicals In Vitro and In Vivo: An Update for the Years 2015 to 2021. 2022. *Molecules*. DOI: [10.3390/molecules27217579](https://doi.org/10.3390/molecules27217579)\n5. Antileishmanial Potential of Tropical Rainforest Plant Extracts. 2014. *Medicines*. DOI: [10.3390/medicines1010032](https://doi.org/10.3390/medicines1010032)\n6. Diversity in Chemical Structures and Biological Properties of Plant Alkaloids. 2021. *Molecules*. DOI: [10.3390/molecules26113374](https://doi.org/10.3390/molecules26113374)\n7. Conolodinines A–D, *Aspidosperma*–*Aspidosperma* Bisindole Alkaloids with Antiproliferative Activity from *Tabernaemontana corymbosa*. 2019. *Journal of Natural Products*. DOI: [10.1021/acs.jnatprod.8b00919](https://doi.org/10.1021/acs.jnatprod.8b00919)\n8. Voacafrines A-N, aspidosperma-type monoterpenoid indole alkaloids from *Voacanga africana* with AChE inhibitory activity. 2020. *Phytochemistry*. DOI: [10.1016/j.phytochem.2020.112566](https://doi.org/10.1016/j.phytochem.2020.112566)\n9. Open and reusable annotated mass spectrometry dataset of a chemodiverse collection of 1,600 plant extracts. 2022. *GigaScience*. DOI: [10.1093/gigascience/giac124](https://doi.org/10.1093/gigascience/giac124)\n10. A Sample-Centric and Knowledge-Driven Computational Framework for Natural Products Drug Discovery. 2023. *ChemRxiv*. DOI: [10.26434/chemrxiv-2023-sljbt](https://doi.org/10.26434/chemrxiv-2023-sljbt)\n\n---\n\n## 6. 한계 및 권고사항\n\n### 한계\n1. **지식 그래프 연계 부재**: aspidosperma-type 알칼로이드 + 종자 + 양이온 모드 + Leishmania(CHEMBL612848) 활성 조건을 모두 포함한 질의와, NPC 클래스 조건을 포함한 질의에서 결과가 없어, 동정 피처와 리슈마니아 표적 간의 직접적인 생물활성 연계는 지식 그래프에서 확인되지 않았습니다.\n2. **생물활성 수치 부재**: IC50, CC50 등 정량적 활성 값(activity value)은 본 데이터셋 및 지식 그래프 조회 결과에서 제공되지 않았습니다.\n3. **피처 주석 정보의 부분적 확보**: 전체 15개 피처 중 상위 5개 피처의 주석(aspidosperma-type alkaloid)만 의뢰 데이터 요약에 포함되어 있어, 나머지 피처의 주석 검증이 필요합니다.\n4. **표준품 기반 확인 미수행**: 현재 주석은 SIRIUS/지식 그래프 기반의 in silico 주석으로, 순수 화합물 표준품과의 RT·MS/MS 일치 확인은 이루어지지 않았습니다.\n5. **CANOPUS 클래스 주석 결과 미확보**: CANOPUS 기반 NPC 클래스 매핑 결과는 본 조회 범위에서 직접 확보되지 않았습니다.\n\n### 권고사항\n1. **ChEMBL/Wikidata 크로스레퍼런스**: 확장 질의로 확보한 SIRIUS 주석 파일(`tmp2pflqpex.csv`)의 위키데이터 ID를 ChEMBL에 대조하여 Leishmania 표적(CHEMBL612848) 활성 프로파일을 개별 화합물 수준에서 재조회할 것을 권고합니다.\n2. **실험적 검증**: 후보 aspidosperma-type 알칼로이드 피처에 대해 순수 화합물 분리(분획/크로마토그래피) 후 NMR·HRMS 구조 결정과, *L. amazonensis* 전편모체·아마스티고트(amastigote) 기반 in vitro 항리슈마니아 활성 및 세포 독성(선택성 지수) 평가를 수행할 것을 권고합니다 [Planta Medica, 1994; Sci. Rep., 2022].\n3. **데이터 완전성 확보**: 전체 15개 피처의 주석·활성 정보를 포함한 원본 데이터셋을 제공하여 후속 통계적·다변량 분석을 진행할 것을 권고합니다.\n4. **표준품 데이터베이스 매칭**: GNPS/MoNA 등 스펙트럼 라이브러리와의 cosine 매칭을 병행하여 동정 신뢰도를 높일 것을 권고합니다.\n5. **FAIR 데이터 공개**: 원본 LC-MS 데이터 및 SIRIUS/CANOPUS 주석을 ENPKG 형식의 공개·재사용 가능한 데이터셋으로 게재하여 지식 그래프 커버리지 확장에 기여할 것을 권고합니다 [GigaScience, 2022; ChemRxiv, 2023].'}}
+2026-08-11 16:21:25 - app.core.workflow.langraph_workflow- INFO - ----
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_file_parser.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_file_parser
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.file_parser.tool_file_parser
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: FILE_PARSER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_filesparser.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_filesparser
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.entry.tool_filesparser
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: FILE_ANALYZER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_target.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_target
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_target
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: TARGET_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_smiles.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_smiles
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_smiles
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: SMILES_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_chemicals.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_chemicals
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_chemicals
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: CHEMICAL_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_taxon.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_taxon
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_taxon
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: TAXON_RESOLVER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_korean_mapper.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_korean_mapper
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.enpkg.tool_korean_mapper
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: KOREAN_ENTITY_MAPPER
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_wikidata_query.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_wikidata_query
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_wikidata_query
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: WIKIDATA_QUERY_TOOL
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_merge_result.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_merge_result
+2026-08-11 16:34:24 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_merge_result
+2026-08-11 16:34:24 - app.core.utils- INFO - Imported tool: OUTPUT_MERGE
+2026-08-11 16:34:24 - app.core.utils- INFO - Importing tool from tool_sparql.py
+2026-08-11 16:34:24 - app.core.utils- INFO - Module name: tool_sparql
+2026-08-11 16:34:25 - app.core.utils- INFO - Module path: app.core.agents.sparql.tool_sparql
+2026-08-11 16:34:25 - app.core.utils- INFO - Imported tool: SPARQL_QUERY_RUNNER
+2026-08-11 16:34:25 - app.core.utils- INFO - Importing tool from tool_validator.py
+2026-08-11 16:34:25 - app.core.utils- INFO - Module name: tool_validator
+2026-08-11 16:34:25 - app.core.utils- INFO - Module path: app.core.agents.validator.tool_validator
+2026-08-11 16:34:25 - app.core.utils- INFO - Imported tool: PLANT_DATABASE_CHECKER
+2026-08-11 16:34:25 - app.core.utils- INFO - Importing tool from tool_literature_search.py
+2026-08-11 16:34:25 - app.core.utils- INFO - Module name: tool_literature_search
+2026-08-11 16:34:25 - app.core.utils- INFO - Module path: app.core.agents.report_generator.tool_literature_search
+2026-08-11 16:34:25 - app.core.utils- INFO - Imported tool: LITERATURE_SEARCH
+2026-08-11 16:34:25 - app.core.agents.agents_factory- INFO - Created 7 agents.
+2026-08-11 16:34:25 - app.core.agents.agents_factory- INFO - Agents: ['FileParser_agent', 'Entry_Agent', 'ENPKG_agent', 'Sparql_query_runner', 'supervisor', 'Validator', 'ReportGenerator']
+2026-08-11 16:34:25 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = b7271984c9d34426b9d52c87a92b159f
+2026-08-11 16:34:25 - app.core.memory.tools_database- INFO - SqliteToolsDatabase initialized with path: tools_database.db
+2026-08-11 16:34:25 - app.core.memory.tools_database- INFO - Database initialized with ['tool_interpreter', 'tool_spectrum', 'tool_target', 'tool_smiles', 'tool_chemicals', 'tool_taxon', 'tool_korean_mapper', 'tool_validator', 'tool_wikidata_query', 'tool_merge_result', 'tool_sparql', 'tool_filesparser', 'tool_file_parser', 'tool_literature_search']_data columns. Session_id = b7271984c9d34426b9d52c87a92b159f
