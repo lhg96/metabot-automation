@@ -12,9 +12,9 @@
 >
 > **"Upload an analysis request form, and an AI agent queries, validates, and cross-checks the literature — then generates the final report automatically."**
 >
-> 📌 **Repository**: https://github.com/lhg96/metabot-automation (private)
+> 📌 **Repository**: https://github.com/lhg96/metabot-automation (public)
 > 🌐 **Live demo**: https://metabot.okkorea.net — *proposal demo mode* (pick one of 5 samples → replay the pipeline; no real API calls)
-> 🖼️ **Poster**: [`assets/poster.png`](assets/poster.png) · 📄 Briefing: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md)
+> 🖼️ **Poster**: [`assets/poster.png`](assets/poster.png) · 🗺️ **Architecture diagram**: [`assets/architecture.png`](assets/architecture.png) (interactive: [`docs/architecture.html`](docs/architecture.html)) · 📄 Briefing: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md)
 
 ---
 
@@ -142,6 +142,10 @@ python -m app.core.main \
 │   └─ completed analyses auto-ingested into KB v2 (accumulating loop)        │
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
+
+> 🗺️ **Full visual diagram** — a rendered dark-theme architecture figure is available at
+> [`assets/architecture.png`](assets/architecture.png), and the interactive HTML version
+> (pan/zoom-free standalone SVG) at [`docs/architecture.html`](docs/architecture.html).
 
 ## 🔬 Bio-API Tools (v2) — 8 tools
 
