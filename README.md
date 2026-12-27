@@ -214,6 +214,14 @@ Two integration points connecting KB v2 to the LangGraph workflow (`app/core/wor
 
 Further design details: [`docs/AUTOMATION_ARCHITECTURE.md`](docs/AUTOMATION_ARCHITECTURE.md) §7 · [`docs/UPGRADE_PLAN_v2.md`](docs/UPGRADE_PLAN_v2.md)
 
+### 🗺️ Visual Architecture Diagram
+
+An interactive dark-themed SVG diagram of the full system — WebApp/FastAPI entry points, the 7-agent LangGraph pipeline, v2 Bio-API tools, the federated SPARQL fallback, and the accumulating Knowledge Base — is available at [`docs/architecture.html`](docs/architecture.html):
+
+```bash
+open docs/architecture.html   # macOS (xdg-open on Linux)
+```
+
 ## 📊 Sample Data
 
 `generate_mock_data.py` instantly creates mock data (30 metabolites) for UI testing; real demo files live in `samples/`.
