@@ -432,7 +432,8 @@ STATIC_DIR = Path(os.environ.get("AIAUTO_DIR", REPO_ROOT))
 @app.get("/", include_in_schema=False)
 def index():
     # 루트 index.html(배포본)만 별도 라우트 — design/이 아니라 루트를 서빙
-    return FileResponse(STATIC_DIR / "index.html")
+    # 브라우저 휴리스틱 캐시로 구버전(로그인 UI 없는) index.html이 남지 않도록 no-cache 강제
+    return FileResponse(STATIC_DIR / "index.html", headers={"Cache-Control": "no-cache"})
 
 
 # 루트 repo 전체를 마운트 → /design/styles.css, /src/*.js 커버
