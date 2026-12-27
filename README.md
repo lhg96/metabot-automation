@@ -143,9 +143,9 @@ python -m app.core.main \
 └─────────────────────────────────────────────────────────────────────────────┘
 ```
 
-> 🗺️ **Full visual diagram** — a rendered dark-theme architecture figure is available at
-> [`assets/architecture.png`](assets/architecture.png), and the interactive HTML version
-> (pan/zoom-free standalone SVG) at [`docs/architecture.html`](docs/architecture.html).
+> 🗺️ **Full visual diagram** — rendered dark-theme architecture figure (interactive HTML version: [`docs/architecture.html`](docs/architecture.html)):
+
+![Architecture Diagram](assets/architecture.png)
 
 ## 🔬 Bio-API Tools (v2) — 8 tools
 
@@ -220,7 +220,7 @@ Further design details: [`docs/AUTOMATION_ARCHITECTURE.md`](docs/AUTOMATION_ARCH
 
 ### 🗺️ Visual Architecture Diagram
 
-An interactive dark-themed SVG diagram of the full system — WebApp/FastAPI entry points, the 7-agent LangGraph pipeline, v2 Bio-API tools, the federated SPARQL fallback, and the accumulating Knowledge Base — is available at [`docs/architecture.html`](docs/architecture.html):
+The diagram above ([`assets/architecture.png`](assets/architecture.png)) covers the full system — WebApp/FastAPI entry points, the 7-agent LangGraph pipeline, v2 Bio-API tools, the federated SPARQL fallback, and the accumulating Knowledge Base. An interactive standalone-SVG version is also included for zooming:
 
 ```bash
 open docs/architecture.html   # macOS (xdg-open on Linux)
