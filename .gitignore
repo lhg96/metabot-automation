@@ -16,3 +16,6 @@ models/
 node_modules/
 venv/
 app/config/logs/
+
+# 인증 — 사용자 화이트리스트 (비밀번호 해시; 절대 커밋 금지)
+config/users.json

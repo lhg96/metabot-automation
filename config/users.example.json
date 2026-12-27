@@ -1,0 +1,7 @@
+{
+  "_comment": "허가 사용자 화이트리스트 예시 — 이 파일을 config/users.json으로 복사해 사용하세요. users.json은 .gitignore에 등록돼 있으니 절대 커밋하지 마세요. password_sha256은 sha256(비밀번호)의 16진수 해시입니다: python3 -c \"import hashlib;print(hashlib.sha256('비밀번호'.encode()).hexdigest())\" — admin은 이 파일이 아니라 macOS 키체인(service=metabot-admin)으로 관리됩니다.",
+  "researcher1": {
+    "password_sha256": "<여기에 sha256 해시를 넣으세요>",
+    "role": "user"
+  }
+}

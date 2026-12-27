@@ -1780,3 +1780,140 @@ a.about-card__value:hover { color: var(--accent); }
 @media (max-width: 768px) {
   .site-footer__contact { align-items: flex-start; }
 }
+
+/* ---------- 18. 인증 (로그인 / 사용자 관리) ---------- */
+.auth-area {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: var(--accent-strong);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.modal--login { width: min(380px, 100%); }
+.modal--users { width: min(560px, 100%); }
+.login-form { display: flex; flex-direction: column; gap: 12px; }
+.login-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-soft);
+}
+.login-form__field input {
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+.login-form__field input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+.login-form__submit {
+  height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter var(--dur-fast) var(--ease);
+}
+.login-form__submit:hover { filter: brightness(1.08); }
+.login-form__error {
+  padding: 8px 12px;
+  border-radius: var(--radius-md, 8px);
+  background: rgba(220, 38, 38, .08);
+  color: #b91c1c;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.login-form__hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  opacity: .85;
+}
+.user-add-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.user-add-form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 13px;
+}
+.user-add-form input:focus { outline: none; border-color: var(--accent); }
+.user-add-form__error {
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: var(--radius-md, 8px);
+  background: rgba(220, 38, 38, .08);
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+.user-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.user-list__row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg);
+  font-size: 13px;
+}
+.user-list__name { font-weight: 700; }
+.user-list__role {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.user-list__del {
+  margin-left: auto;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-raised);
+  color: #b91c1c;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.user-list__del:hover { border-color: #b91c1c; }
+.user-list__empty, .user-list__msg {
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: var(--text-soft);
+}

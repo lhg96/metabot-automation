@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>🧬 대사체 분석 자동화 시스템 (MetaboT-Automation)</title>
-  <link rel="stylesheet" href="design/styles.css?v=13" />
+  <link rel="stylesheet" href="design/styles.css?v=14" />
 </head>
 <body>
   <!-- ============================================================= -->
@@ -65,6 +65,13 @@
           </div>
         </details>
         <button class="lang-toggle" id="lang-toggle" type="button" aria-label="언어 전환">🌐 EN</button>
+        <!-- 로그인: 게스트는 버튼만(모달 폼) — 로그인 후 사용자명 배지 + 로그아웃 (+ admin: 사용자 관리) -->
+        <span class="auth-area" id="auth-area">
+          <button class="menu__trigger menu__btn" id="auth-login-btn" type="button" data-i18n="auth_login_btn">🔐 로그인</button>
+          <span class="auth-badge" id="auth-badge" hidden></span>
+          <button class="menu__trigger menu__btn" id="auth-admin-btn" type="button" hidden data-i18n="auth_admin_btn">👥 사용자 관리</button>
+          <button class="menu__trigger menu__btn" id="auth-logout-btn" type="button" hidden data-i18n="auth_logout_btn">로그아웃</button>
+        </span>
       </nav>
     </header>
 
@@ -337,7 +344,8 @@
   <script src="src/memory.js"></script>
   <script src="src/agents.js"></script>
   <script src="src/orchestrator.js?v=3"></script>
-  <script src="src/metabot.js?v=12"></script>
+  <script src="src/metabot.js?v=13"></script>
+  <script src="src/auth.js?v=1"></script>
   <script src="src/modal.js?v=5"></script>
   <script src="src/view.js?v=1"></script>
 
@@ -394,6 +402,52 @@
       </div>
       <div class="modal__foot">
         <a class="sample-link" href="docs/브리핑_보고서.md" download data-i18n="download_original">⬇ 원본 다운로드</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 로그인 모달 (컴팩트): 아이디/비밀번호 → POST /api/auth/login -->
+  <div class="modal-overlay" id="modal-login" hidden>
+    <div class="modal modal--login">
+      <div class="modal__head">
+        <span data-i18n="auth_login_head">🔐 로그인 — MetaboT-Automation</span>
+        <button class="modal__close" type="button" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="login-form" class="login-form" autocomplete="off">
+          <label class="login-form__field">
+            <span data-i18n="auth_username">아이디</span>
+            <input type="text" id="login-username" name="username" required autocomplete="username" />
+          </label>
+          <label class="login-form__field">
+            <span data-i18n="auth_password">비밀번호</span>
+            <input type="password" id="login-password" name="password" required autocomplete="current-password" />
+          </label>
+          <div class="login-form__error" id="login-error" hidden></div>
+          <button class="login-form__submit" type="submit" data-i18n="auth_login_btn">🔐 로그인</button>
+          <p class="login-form__hint" data-i18n="auth_login_hint">게스트는 데모 샘플 재생만 가능합니다. 실제 분석은 로그인 후 이용할 수 있습니다.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 사용자 관리 모달 (admin 전용): 목록/추가/삭제 — GET/POST/DELETE /api/admin/users -->
+  <div class="modal-overlay" id="modal-users" hidden>
+    <div class="modal modal--users">
+      <div class="modal__head">
+        <span data-i18n="auth_users_head">👥 사용자 관리 — 허가 사용자 화이트리스트</span>
+        <button class="modal__close" type="button" data-close aria-label="닫기">✕</button>
+      </div>
+      <div class="modal__body">
+        <form id="user-add-form" class="user-add-form">
+          <input type="text" id="user-add-username" placeholder="아이디" data-i18n-placeholder="auth_username" required />
+          <input type="password" id="user-add-password" placeholder="비밀번호" data-i18n-placeholder="auth_password" required />
+          <button class="menu__trigger menu__btn" type="submit" data-i18n="auth_user_add">➕ 사용자 추가</button>
+        </form>
+        <div class="user-add-form__error" id="user-add-error" hidden></div>
+        <div class="user-list" id="user-list">
+          <div class="user-list__empty" data-i18n="auth_users_loading">사용자 목록을 불러오는 중…</div>
+        </div>
       </div>
     </div>
   </div>

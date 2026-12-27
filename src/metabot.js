@@ -32,7 +32,7 @@
    * true  : demo_data/*.json 샘플 재생 (아래 DEMO MODE 엔진 사용)
    * false : 실제 백엔드 호출 ("=== REAL BACKEND ===" 구획)
    * ------------------------------------------------------------------ */
-  var DEMO_MODE = true;
+  var DEMO_MODE = true;                // auth.js가 세션 역할에 따라 동적 전환 (guest=데모, 로그인=실분석)
   var DEMO_TOTAL = 5;                  // 데모 파이프라인 총 단계 (진행 n/5)
 
   var API_BASE = global.location.origin;   // 같은 origin의 /api (어디에 배포돼도 동작)
@@ -1297,7 +1297,7 @@
       if (reqFile) fd.append('request_file', reqFile);
       if (dataFile) fd.append('data_file', dataFile);
       fd.append('instruction', instruction);
-      var res = await fetch(API_BASE + '/api/analyze', { method: 'POST', body: fd });
+      var res = await fetch(API_BASE + '/api/analyze', { method: 'POST', body: fd, credentials: 'same-origin' });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       job = await res.json();
     } catch (err) {
@@ -1319,7 +1319,7 @@
       await sleep(POLL_INTERVAL);
       var json = null;
       try {
-        var r = await fetch(API_BASE + '/api/jobs/' + encodeURIComponent(jobId));
+        var r = await fetch(API_BASE + '/api/jobs/' + encodeURIComponent(jobId), { credentials: 'same-origin' });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         json = await r.json();
       } catch (err) {
@@ -1368,6 +1368,20 @@
     });
   }
 
+  /* auth.js에서 호출 — 로그인 상태에 따라 데모/실분석 경로 전환 */
+  function setDemoMode(demo) {
+    if (DEMO_MODE === demo) return;
+    DEMO_MODE = demo;
+    if (!demo) {
+      // 데모 → 실분석 전환: 데모 샘플 UI 숨김, 업로드 필드 안내 로그만 (파일 필드는 HTML 복원 시 동작)
+      if (typeof loadSampleIndex === 'function' && els.sampleList) {
+        els.sampleList.innerHTML = '';
+      }
+    } else if (typeof loadSampleIndex === 'function') {
+      loadSampleIndex();   // 실분석 → 데모 복귀 시 샘플 카드 재로드
+    }
+  }
+
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else { init(); }
@@ -1377,6 +1391,7 @@
     label: 'MetaboT-Automation',
     run: run,
     STEPS: STEPS,
+    setDemoMode: setDemoMode,             // auth.js — 로그인 시 실분석 전환
     _util: { parseCSV: parseCSV, extractVolcano: extractVolcano, mdToHtml: mdToHtml }
   };
 })(window);
