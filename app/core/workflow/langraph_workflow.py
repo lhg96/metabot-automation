@@ -256,10 +256,106 @@ def file_parser_node(state, agent, name: str = "FileParser_agent") -> Dict[str, 
     return {"messages": [HumanMessage(content=output, name=name)], "parsed_request": parsed}
 
 
+def _extract_identified_compounds(state: Dict[str, Any]) -> list:
+    """보고서 생성 전 상태에서 동정 화합물 후보를 추출한다 (KB 축적·검색 쿼리용).
+
+    우선순위: parsed_request.detected_metabolites > korean_mappings의 영어 매핑.
+    문자열/딕셔너리 형태 모두 허용하며, 실패해도 항상 리스트를 반환한다.
+    """
+    compounds: list = []
+    try:
+        parsed = state.get("parsed_request") or {}
+        detected = parsed.get("detected_metabolites") or []
+        for item in detected:
+            if isinstance(item, dict):
+                name = item.get("name") or item.get("compound_name") or ""
+                entry = dict(item)
+                entry.setdefault("name", name)
+                if name:
+                    compounds.append(entry)
+            elif isinstance(item, str) and item.strip():
+                compounds.append({"name": item.strip()})
+        if not compounds:
+            for mapping in state.get("korean_mappings") or []:
+                if isinstance(mapping, dict):
+                    english = mapping.get("english") or mapping.get("en") or ""
+                    if english.strip():
+                        compounds.append(
+                            {
+                                "name": english.strip(),
+                                "korean": mapping.get("korean") or mapping.get("ko") or "",
+                                "chebi_id": mapping.get("ontology_id") or "",
+                            }
+                        )
+    except Exception as exc:
+        logger.warning("identified compounds extraction failed (ignored): %s", exc)
+    return compounds
+
+
+def _build_kb_context(state: Dict[str, Any], compounds: list) -> str:
+    """보고서 생성 전 KB(RAG) 검색 컨텍스트를 만든다. 실패/비활성 시 빈 문자열."""
+    try:
+        from app.core.kb import KnowledgeBaseRetriever
+
+        retriever = KnowledgeBaseRetriever()
+        if not retriever.available:
+            return ""
+        query_terms = [c.get("name", "") for c in compounds if c.get("name")]
+        parsed = state.get("parsed_request") or {}
+        objective = (parsed.get("research_objective") or "").strip()
+        query = " ".join([objective] + query_terms).strip()
+        if not query:
+            messages = state.get("messages") or []
+            if messages:
+                query = getattr(messages[0], "content", "") or ""
+        if not query:
+            return ""
+        docs = retriever.search(query, k=6)
+        context = retriever.format_context(docs)
+        if context:
+            logger.info("KB 컨텍스트 주입: %d자 (질문: %s...)", len(context), query[:80])
+        return context
+    except Exception as exc:
+        logger.warning("KB context retrieval failed (ignored): %s", exc)
+        return ""
+
+
+def _ingest_report_to_kb(state, session_id, question, compounds, report_text) -> None:
+    """생성된 보고서를 KB에 축적한다. 절대 워크플로를 실패시키지 않는다."""
+    try:
+        from app.core.kb import KnowledgeBaseStore, ingest_analysis_result
+
+        store = KnowledgeBaseStore()
+        ingest_analysis_result(
+            store,
+            session_id=session_id or "unknown-session",
+            question=question,
+            identified_compounds=compounds,
+            report_md=report_text,
+        )
+    except Exception as exc:
+        logger.warning("KB accumulation failed (ignored): %s", exc)
+
+
 def report_generator_node(state, agent, name: str = "ReportGenerator", session_id: str = None) -> Dict[str, Any]:
     """Run the ReportGenerator agent, persist the markdown report to the session dir and
     store it in state.report."""
-    result = agent.invoke(state)
+    compounds = _extract_identified_compounds(state)
+    kb_context = _build_kb_context(state, compounds)
+    agent_state = dict(state)
+    if kb_context:
+        agent_state["kb_context"] = kb_context
+        agent_state["messages"] = list(state.get("messages") or []) + [
+            HumanMessage(
+                content=(
+                    "[축적된 지식베이스 컨텍스트 — 과거 분석·논문·온톨로지 매핑]\n"
+                    f"{kb_context}"
+                ),
+                name="KnowledgeBase",
+            )
+        ]
+
+    result = agent.invoke(agent_state)
     report_text = result["output"].strip()
     saved_path = None
     if session_id:
@@ -270,6 +366,13 @@ def report_generator_node(state, agent, name: str = "ReportGenerator", session_i
             saved_path = str(report_path)
         except Exception as exc:
             logger.warning(f"Could not persist report file: {exc}")
+    # KB 축적 훅 (UPGRADE_PLAN_v2 §2.2): 비활성/실패 시 조용히 통과
+    question = (state.get("parsed_request") or {}).get("research_objective") or ""
+    if not question:
+        messages = state.get("messages") or []
+        if messages:
+            question = getattr(messages[0], "content", "") or ""
+    _ingest_report_to_kb(state, session_id, question, compounds, report_text)
     message = report_text
     if saved_path:
         message += f"\n\n[보고서 저장 경로: {saved_path}]"

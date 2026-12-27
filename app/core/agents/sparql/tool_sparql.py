@@ -5,7 +5,7 @@ import json
 import os
 import re
 import tempfile
-from typing import Dict
+from typing import Dict, ClassVar
 from pathlib import Path
 
 from langchain.chains.llm import LLMChain
@@ -14,6 +14,8 @@ from pydantic import BaseModel, Field
 from langchain.tools import BaseTool
 from langchain_community.vectorstores import FAISS
 from langchain_openai import OpenAIEmbeddings
+from SPARQLWrapper import JSON as SPARQL_JSON
+from SPARQLWrapper import SPARQLWrapper
 
 from app.core.graph_management.RdfGraphCustom import RdfGraph
 from app.core.utils import token_counter
@@ -234,6 +236,18 @@ class GraphSparqlQAChain(BaseTool):
     session_id: str = None
     openai_key: Optional[str] = None
 
+    # Federated fallback endpoints (UPGRADE_PLAN_v2): queried in order when the
+    # primary ENPKG knowledge graph returns 0 rows or fails. Each entry maps a
+    # fallback name to its SPARQL endpoint URL. Schema differs per endpoint, so
+    # dedicated per-endpoint query templates are used (never reuse ENPKG SPARQL).
+    FALLBACK_ENDPOINTS: ClassVar[Dict[str, str]] = {
+        "chebi": "https://rdf.ebi.ac.uk/sparql/chebi",
+        "wikidata": "https://query.wikidata.org/sparql",
+    }
+    KG_ENDPOINT_URL: ClassVar[str] = os.environ.get(
+        "KG_ENDPOINT_URL", "https://enpkg.commons-lab.org/graphdb/repositories/ENPKG"
+    )
+
     def __init__(
         self,
         llm: dict,
@@ -333,6 +347,42 @@ class GraphSparqlQAChain(BaseTool):
                     }
                 }
 
+        # Federated fallback: when the primary knowledge graph still returned
+        # nothing (or every local attempt failed), try the auxiliary endpoints
+        # (ChEBI -> Wikidata) with endpoint-specific query templates.
+        if not result:
+            fallback_result, fallback_used = self.run_federated_fallback(
+                question=question,
+                entities=entities,
+            )
+            if fallback_result is not None:
+                fallback_bindings = (
+                    fallback_result.get("results", {}).get("bindings", [])
+                    if isinstance(fallback_result, dict)
+                    else []
+                )
+                contextualized_result = {
+                    "query": fallback_result.get("query", ""),
+                    "result": fallback_bindings,
+                    "fallback_used": fallback_used,
+                    "fallback_endpoint": self.FALLBACK_ENDPOINTS.get(fallback_used),
+                    "note": (
+                        "Primary knowledge graph returned no results; "
+                        f"answer retrieved from the '{fallback_used}' fallback endpoint."
+                    ),
+                    "temp_file_path": None,
+                }
+                return {"result": contextualized_result}
+            return {
+                "result": {
+                    "error": (
+                        "Primary knowledge graph returned no results and all "
+                        "federated fallback endpoints "
+                        f"({', '.join(self.FALLBACK_ENDPOINTS.keys())}) failed "
+                        "or returned no data."
+                    )
+                }
+            }
 
         # Create csv temp file inside the _call
         temp_file_path = self.json_to_csv(result)
@@ -376,6 +426,119 @@ class GraphSparqlQAChain(BaseTool):
             }
 
         return {"result": contextualized_result}
+
+    # ------------------------------------------------------------------
+    # Federated SPARQL fallback (UPGRADE_PLAN_v2): ENPKG -> ChEBI -> Wikidata
+    # ------------------------------------------------------------------
+
+    CEBI_FALLBACK_QUERY_TEMPLATE: ClassVar[str] = """
+        PREFIX chebi: <http://purl.obolibrary.org/obo/chebi/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?compound ?name ?definition
+        WHERE {{
+            ?compound rdfs:label ?name .
+            FILTER(CONTAINS(LCASE(STR(?name)), LCASE("{term}")))
+            OPTIONAL {{ ?compound chebi:IUPAC_NAME_ ?definition . }}
+        }}
+        LIMIT 25
+    """
+
+    WIKIDATA_FALLBACK_QUERY_TEMPLATE: ClassVar[str] = """
+        PREFIX wd: <http://www.wikidata.org/entity/>
+        PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?compound ?compoundLabel ?inchikey
+        WHERE {{
+            ?compound wdt:P31 wd:Q11173 .
+            ?compound wdt:P234 ?inchikey .
+            ?compound rdfs:label ?compoundLabel .
+            FILTER(LANG(?compoundLabel) = "en")
+            FILTER(CONTAINS(LCASE(STR(?compoundLabel)), LCASE("{term}")))
+        }}
+        LIMIT 25
+    """
+
+    FALLBACK_QUERY_TEMPLATES: ClassVar[Dict[str, str]] = {
+        "chebi": CEBI_FALLBACK_QUERY_TEMPLATE,
+        "wikidata": WIKIDATA_FALLBACK_QUERY_TEMPLATE,
+    }
+
+    def _extract_search_term(self, entities: str, question: str) -> str:
+        """
+        Extracts a simple search term for the fallback endpoints from the
+        resolved entities string (preferred) or the raw question.
+        """
+        for separator in [" has the ", " has ", ":", ";"]:
+            if separator in entities:
+                candidate = entities.split(separator)[0].strip()
+                if candidate:
+                    return candidate
+        return entities.strip() or question.strip()
+
+    def execute_fallback_query(self, endpoint_url: str, query: str):
+        """
+        Sends a SPARQL query to a fallback endpoint and returns the raw JSON
+        results, or None when the query fails or returns no bindings.
+
+        Args:
+            endpoint_url (str): The SPARQL endpoint URL to query.
+            query (str): The endpoint-compatible SPARQL query.
+
+        Returns:
+            dict: SPARQL JSON results when bindings exist, otherwise None.
+        """
+        sparql = SPARQLWrapper(endpoint_url)
+        sparql.setQuery(query)
+        sparql.setReturnFormat(SPARQL_JSON)
+        sparql.setTimeout(120)
+        try:
+            results = sparql.query().convert()
+        except Exception as exc:
+            logger.error(
+                "Fallback query against %s failed: %s", endpoint_url, exc
+            )
+            return None
+        bindings = (
+            results.get("results", {}).get("bindings", [])
+            if isinstance(results, dict)
+            else []
+        )
+        if not bindings:
+            logger.info("Fallback endpoint %s returned no bindings.", endpoint_url)
+            return None
+        return results
+
+    def run_federated_fallback(
+        self,
+        question: str,
+        entities: str = "",
+    ):
+        """
+        Sequentially queries the fallback endpoints (ChEBI -> Wikidata) with
+        endpoint-specific query templates until one returns bindings.
+
+        Args:
+            question (str): the original user question.
+            entities (str): resolved entities string from the agent.
+
+        Returns:
+            tuple: (results_dict_or_None, fallback_name_or_None). When every
+            endpoint fails or is empty, returns (None, None).
+        """
+        term = self._extract_search_term(entities, question)
+        for fallback_name, endpoint_url in self.FALLBACK_ENDPOINTS.items():
+            template = self.FALLBACK_QUERY_TEMPLATES[fallback_name]
+            query = template.format(term=term)
+            logger.info(
+                "Trying federated fallback '%s' at %s", fallback_name, endpoint_url
+            )
+            results = self.execute_fallback_query(endpoint_url, query)
+            if results:
+                logger.info(
+                    "Federated fallback succeeded via '%s'.", fallback_name
+                )
+                return results, fallback_name
+        return None, None
 
     @staticmethod
     def remove_markdown_quotes(query_with_markdown: str) -> str:

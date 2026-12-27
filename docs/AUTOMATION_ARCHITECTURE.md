@@ -4,6 +4,9 @@
 > LangGraph 멀티에이전트 파이프라인을 기반으로, 실무자용 **자동화 파이프라인**
 > (의뢰서/데이터 수신 → 자동 처리 → 최종 보고서)으로 확장한 설계.
 > 메인 LLM: **DeepSeek** (`DEEPSEEK_API_KEY`), 지식 그래프: **ENPKG** (공개 SPARQL 엔드포인트, 1.5억 트리플).
+>
+> **v2 (2026-12-27)**: 바이오 API 툴 8종 · 연합 SPARQL 폴백 · KB v2 축적형 RAG 추가
+> ([고도화 계획·진행결과](UPGRADE_PLAN_v2.md) 참조)
 
 ---
 
@@ -157,3 +160,58 @@ class AgentState(TypedDict):
 - `.env`: `DEEPSEEK_API_KEY`(keychain), `OPENAI_API_KEY`(keychain — NPC Classifier
   임베딩용), `KG_ENDPOINT_URL=https://enpkg.commons-lab.org/graphdb/repositories/ENPKG`
 - 샘플 데이터: `samples/의뢰서_T_coffeoides.md` + `samples/LCMS_T_coffeoides.csv`
+
+## 7. v2 고도화 모듈 (2026-12-27)
+
+### 7.1 바이오 API 툴 8종 (`app/core/agents/enpkg/`)
+
+기존 `tool_target.py`(ChEMBL target)/`tool_smiles.py`(GNPS)와 동일한 BaseTool 패턴
+(Pydantic `args_schema` + `requests` + 에러 JSON)로 구현, 전부 `enpkg/agent.py`에 등록.
+
+| 파일 | 툴 | API |
+| --- | --- | --- |
+| `tool_pubchem.py` | `PubChemLookupTool` · `PubChemCompoundInfoTool` | PubChem PUG-REST — 이름/InChIKey→CID, 화합물 속성·동정 교차검증 |
+| `tool_chembl_activity.py` | `ChEMBLActivitySearchTool` | ChEMBL REST `/activity` — 표적별 IC50/억제율 전면 조회 |
+| `tool_kegg.py` | `KEGLinkTool` · `KEGGPathwayListTool` | KEGG REST — 화합물→대사경로 매핑 |
+| `tool_uniprot.py` | `UniProtSearchTool` | UniProt REST — 단백질 검색·표적 정보 보강 |
+| `tool_gnps_extended.py` | `SMILESResolverTool` · `MassSpectrumSearchTool` | GNPS 확장 — SMILES resolve·질량스펙트럼 조회 |
+
+테스트: `tests_bio_tools/` 37건 (mock HTTP + 등록 검증).
+
+### 7.2 연합 SPARQL 폴백 (`app/core/agents/sparql/tool_sparql.py`)
+
+```
+ENPKG 쿼리 실행
+   │
+   ├─ 결과 ≥ 1건 ──▶ 그대로 반환
+   │
+   └─ 결과 0건 ──▶ FALLBACK_ENDPOINTS 순차 폴백
+            │
+            ├─ ① ChEBI  (https://rdf.ebi.ac.uk/sparql/chebi)  ← 전용 쿼리 템플릿
+            ├─ ② Wikidata                                      ← 전용 쿼리 템플릿
+            │
+            └─ 결과에 fallback_used / fallback_endpoint 마킹 후 반환
+```
+
+- 엔드포인트별 전용 쿼리 템플릿(스키마 차이 흡수), 공개 헬퍼 `run_federated_fallback`.
+- 테스트: `app/core/tests/test_federated_sparql.py` 9건.
+
+### 7.3 KB v2 축적형 RAG (`app/core/kb/` 신규 패키지)
+
+| 파일 | 역할 |
+| --- | --- |
+| `vector_store.py` | `KnowledgeBaseStore` — FAISS 영속 스토어, `app/data/kb/{papers,analysis_results,ontology}` 3컬렉션 (`KB_ROOT` env 오버라이드). 임베딩 키(`OPENAI_API_KEY`) 없으면 graceful degrade |
+| `ingest.py` | `ingest_analysis_result` · `ingest_papers` · `ingest_ontology_terms` 적재기 |
+| `retriever.py` | `KnowledgeBaseRetriever` — 3컬렉션 통합검색 + `format_context` 출처 표기 |
+
+기존 `app/data/faiss_db`(스키마 노드 검색 전용)와 **무손상 공존** — KB v2는 새 디렉토리에 구축.
+
+### 7.4 파이프라인 통합 (`app/core/workflow/langraph_workflow.py`)
+
+`report_generator_node`에 2개 훅 추가 (모두 try/except — KB unavailable 시 워크플로 영향 0):
+
+1. **검색 주입**: 보고서 프롬프트 생성 전 KB 통합검색 → 축적 지식 컨텍스트를 프롬프트 사전에 주입
+2. **자동 축적**: 분석 완료 후 `ingest_analysis_result`로 동정 결과·보고서를 KB에 축적
+
+신규 툴 `report_generator/tool_kb_search.py` (`KBSearchTool`/`kb_search_tool`),
+`report_generator/prompt.py`에 KB 근거 활용 규칙 보강. 임베딩은 `OPENAI_API_KEY` 필요(DeepSeek 불가).

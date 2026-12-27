@@ -1,148 +1,357 @@
-# 🧬 MetaboT-Automation — 바이오 대사체 분석 자동화 시스템 (제안서)
+# 🧬 MetaboT-Automation — Automated Bio-Metabolomics Analysis
 
-> **"분석 의뢰서를 올리면, AI 에이전트가 조회·검증·논문 교차검증을 거쳐 최종 보고서를 자동 생성합니다."**
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-Multi--Agent-1C3C3C?logo=langchain&logoColor=white)
+![FAISS](https://img.shields.io/badge/FAISS-Vector%20Store-005CB9?logo=meta&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-WebApp-FF4B4B?logo=streamlit&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-97%20passed-brightgreen)
+![License](https://img.shields.io/badge/based%20on-MetaboT%20Apache--2.0-blue)
+
+> **Version**: **v2** (2026-12-27) — extends the v1 pipeline with **8 Bio-API tools**, a **federated SPARQL fallback** (ENPKG → ChEBI → Wikidata), and an **accumulating Knowledge Base v2** (RAG). See the [upgrade plan & results](docs/UPGRADE_PLAN_v2.md).
 >
-> **프로젝트 저장소**: https://github.com/lhg96/metabot-automation (private)
-> **데모**: https://metabot.okkorea.net — **제안용 데모 모드** (샘플 5종 선택 → 파이프라인 재현, 실제 API 미호출)
-> **소개 자료**: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md) · [`assets/poster.png`](assets/poster.png) (소개 포스터)
-> **데모 소스**: 루트의 `index.html`/`design/`/`src/`/`demo_data/` (정적 사이트) · [`serve_demo.py`](serve_demo.py) (정적 서버)
+> **"Upload an analysis request form, and an AI agent queries, validates, and cross-checks the literature — then generates the final report automatically."**
 >
-> 오픈소스 [MetaboT](https://github.com/HolobiomicsLab/MetaboT)(HolobiomicsLab, Apache-2.0)의
-> LangGraph 멀티에이전트 아키텍처를 기반으로, 연구소·임상·식품 실무자가 바로 쓸 수 있도록
-> **'의뢰서/데이터 수신 → 자동 처리 → 최종 보고서'** 파이프라인으로 확장한 시스템입니다.
+> 📌 **Repository**: https://github.com/lhg96/metabot-automation (private)
+> 🌐 **Live demo**: https://metabot.okkorea.net — *proposal demo mode* (pick one of 5 samples → replay the pipeline; no real API calls)
+> 🖼️ **Poster**: [`assets/poster.png`](assets/poster.png) · 📄 Briefing: [`docs/브리핑_보고서.md`](docs/브리핑_보고서.md)
 
 ---
 
-## 1. 제안 배경
+| ![MetaboT-Automation Poster](assets/poster.png) |
+|:---:|
+| *Project overview poster — request intake → automated analysis → final report* |
 
-- 질량분석(LC-MS) 대사체 데이터는 규모가 크고(ENPKG 지식그래프 약 **1.5억 트리플**),
-  SPARQL·온톨로지 지식이 없으면 실무자가 직접 조회하기 어렵습니다.
-- 기존 대사체 분석 워크플로우는 **숙련자의 수작업**(툴 사용 + 문헌 검색 + 보고서 작성)에
-  의존해 건당 수 시간~수 일이 소요됩니다.
-- 챗봇형 질의응답(Q&A)은 "결과 문서"가 필요한 실무 프로세스와 맞지 않습니다.
+## 📖 About
 
-## 2. 솔루션 개요 — 의뢰 → 보고서 자동화
+MetaboT-Automation is built on the [MetaboT](https://github.com/HolobiomicsLab/MetaboT) open-source project (HolobiomicsLab, Apache-2.0) and its LangGraph multi-agent architecture, extended into a practical **"request intake → automated processing → final report"** pipeline for research labs, clinical settings, and food-industry practitioners.
 
-```
-[입력] 분석 의뢰서(PDF/TXT) + LC-MS 피크 데이터(CSV)
-   │
-   ▼
-① FileParserAgent ── 의뢰서를 정형 JSON으로 파싱 (연구 목적·시료·검출 물질·요청 항목)
-② Entry/Validator ── 질문 분류·유효성 검증
-③ ENPKG_agent ───── 한국어 → HMDB/ChEBI/Wikidata 영어 온톨로지 매핑 + 엔티티 해석
-④ Sparql_query_runner ─ 스키마 기반 SPARQL 생성·실행·자가수정(ReAct) → 결과 CSV
-⑤ ReportGenerator ── OpenAlex 논문 RAG 교차검증 → 한국어 학술/의학 보고서(.md)
-   │
-   ▼
-[출력] 최종 분석 보고서 + 동정 대사체 테이블 + Volcano Plot 대시보드
-```
+### Why this exists
 
-**Q&A가 아니라 "도구"입니다.** 실무자는 대화 없이 파일을 올리고 **▶ 분석 시작** 버튼만
-누르면 파이프라인이 돌고 결과 보고서가 다운로드됩니다.
+- LC-MS metabolomics data is huge — the ENPKG knowledge graph alone holds ~**150 million triples**. Without SPARQL and ontology expertise, practitioners cannot query it directly.
+- Conventional metabolomics workflows depend on **expert manual labor** (tool usage + literature search + report writing), taking **hours to days per sample**.
+- Chatbot-style Q&A does not fit real business processes that need a **result document**, not a conversation.
 
-## 3. 핵심 기능
+### What you get
 
-| 구분 | 기능 | 상세 |
-|---|---|---|
-| 입력 | 비정형 의뢰서 파싱 | PDF/TXT/MD에서 연구 목적·시료 유형·검출 물질·수치를 정형 JSON으로 추출 |
-| 입력 | MS 데이터 요약 | CSV/TSV/XLSX → 행 수·컬럼·m/z·RT 범위·상위 피처 통계 |
-| 조회 | **한국어-영어 엔티티 매핑** | 혈청→serum, 포도당→glucose(CHEBI:17634) 등 딕셔너리 70+ 용어 + Wikidata 검색 폴백 — 한국어 키워드로 지식그래프 조회 가능 |
-| 조회 | 지식그래프 마이닝 | ENPKG(1,600종 식물 추출물) 대상 SPARQL 자동 생성·실행, 쿼리 오류 시 ReAct 자가수정 |
-| 조회 | 생물활성 연계 | ChEMBL 표적(리슈마니아·파동편모충 등) IC50/억제율 조회 |
-| 출력 | **RAG 보고서 생성** | KG 결과 + OpenAlex 논문 근거 결합 → 한국어 학술/의학 보고서(.md) 자동 작성 |
-| 출력 | 대시보드 | 파이프라인 실시간 상태(6단계) + 동정 테이블 + **Volcano Plot**(log₂FC × -log₁₀p) + 보고서 미리보기/다운로드 |
+**Not a chatbot — a tool.** Practitioners upload files, press **▶ Run Analysis**, and the pipeline runs end-to-end: a downloaded report, an identified-metabolite table, and a Volcano Plot dashboard come out the other side.
 
-## 4. 시스템 아키텍처
-
-- **오케스트레이션**: LangGraph StateGraph — 7개 에이전트 노드
-  (`FileParser_agent → Entry_Agent → Validator → supervisor → {ENPKG_agent, Sparql_query_runner} → ReportGenerator`)
-- **LangGraph State 확장**: `parsed_request`(정형 의뢰 JSON) · `korean_mappings`(한국어→온톨로지 매핑) · `report`(최종 마크다운)
-- **LLM**: DeepSeek (`deepseek-v4-flash`) — OpenAI 호환 tools 방식, 레거시 function-calling 의존 제거
-- **지식 그래프**: ENPKG 공개 SPARQL 엔드포인트 (`enpkg.commons-lab.org`)
-- **엔티티 해석**: Wikidata · ChEMBL · NPC Classifier · GNPS + 자체 한국어 매핑 레이어
-- **문헌 RAG**: OpenAlex API(무료·키 불필요) — 관련 논문 제목·DOI·초록 수집 후 보고서에 인용
-- **프론트엔드**: AI Automation Studio 스타일 라이트모드 대시보드(정적 HTML/CSS/JS + Plotly 로컬 벤더링, 외부 요청 0건)
-- **백엔드**: FastAPI (`POST /api/analyze`, `GET /api/jobs/{id}` 폴링) — 비동기 잡 실행
-
-상세 설계: [`docs/AUTOMATION_ARCHITECTURE.md`](docs/AUTOMATION_ARCHITECTURE.md)
-
-## 5. 샘플 데이터 및 실행
-
-`generate_mock_data.py`로 화면 테스트용 가상 데이터(30개 대사체)를 즉시 생성할 수 있고,
-`samples/`에 실제 데모용 파일이 포함되어 있습니다.
-
-| 파일 | 설명 |
-|---|---|
-| `samples/의뢰서_T_coffeoides.md` | 한국어 분석 의뢰서 예시 (Tabernaemontana coffeoides 종자 추출물, 알칼로이드 동정 + 리슈마니아 생물활성) |
-| `samples/LCMS_T_coffeoides.csv` | LC-MS 피처 테이블 예시 (15개 피처: m/z, RT, 강도, 주석) |
-| `samples/mock_metabolomics_data.csv` | Volcano Plot용 가상 통계 데이터 (30행, log₂FC/p-value) |
-| `samples/leishmania_ic50_molecules.csv` | ENPKG 실조회 결과 (ChEMBL IC50 < 500nM 리슈마니아 표적 화합물 InChIKey) |
-| `samples/final_report.md` | **파이프라인 최종 산출물** — 한국어 학술 보고서 자동 생성 예시 (T. coffeoides, 2026-08-11 실행) |
-| `samples/pipeline_result_*.csv` | 파이프라인 SPARQL 조회 결과 CSV (SIRIUS 구조 주석 700+건) |
+## 🚀 Quickstart
 
 ```bash
-# 1) 가상 데이터 생성
+# 1) Create a Python 3.11 virtual environment
+python3.11 -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+
+# 2) Set credentials (see Environment Variables below)
+export DEEPSEEK_API_KEY="sk-..."      # required for the pipeline
+export OPENAI_API_KEY="sk-..."        # optional — enables KB v2 embeddings
+
+# 3) Generate mock data for UI testing (30 metabolites)
 python generate_mock_data.py
 
-# 2) 백엔드(대시보드 + API) 기동
-pip install -r requirements.txt        # Python 3.11 venv 권장
+# 4) Start the backend (dashboard + API)
 python -m uvicorn backend_app:app --host 127.0.0.1 --port 8502
-# → http://localhost:8502 (대시보드)
+# → http://localhost:8502
 
-# 3) CLI 파이프라인 직접 실행
+# 5) Or run the CLI pipeline directly
 python -m app.core.main \
-  -c "업로드된 분석 의뢰서와 질량분석 데이터를 분석하여 최종 분석 보고서를 생성하십시오." \
+  -c "Analyze the uploaded request form and LC-MS data and generate the final analysis report." \
   -f samples/의뢰서_T_coffeoides.md samples/LCMS_T_coffeoides.csv
-# → 세션 디렉터리에 final_report.md 생성
+# → final_report.md written to the session directory
 ```
 
-> **실측 결과 예시**: "음이온 모드 LCMS 피처 수" = **364,967개** / "리슈마니아 IC50 < 500nM
-> 화합물" = InChIKey 목록 CSV (실제 ENPKG 조회 결과, 2026-08-11)
+## 🖥️ Usage
 
-## 6. 활용 시나리오
+1. **Main dashboard** — upload the request form (PDF/TXT) + LC-MS peak table (CSV), then press **▶ Run Analysis**.
 
-- **연구소**: 식물·미생물 추출물의 화합물 동정·생물활성 스크리닝 의뢰 자동화
-- **임상·의료**: 혈청 대사체(포도당·콜레스테롤·아미노산 등) 표적 물질 조회 보고서
-- **식품·건기식**: 기능성 원료의 대사체 프로파일·문헌 근거 보고서
-- **CRO/분석 대행**: 의뢰 접수 → 결과 보고서 자동 초안 → 전문가 검토로 전환
+| ![Usage — main dashboard](assets/screens/usage-main.png) |
+|:---:|
+| *Main screen: file upload and pipeline launch* |
 
-## 7. 기대 효과
+2. **Live run** — the dashboard shows real-time status across the 6 pipeline stages.
 
-- 분석 의뢰 처리 시간: **수 시간~수 일 → 수 분 단위** (파이프라인 자동화)
-- 한국어 의뢰서 직접 처리 → **도메인 전문 용어 온톨로지 매핑 자동화**
-- 보고서 초안 자동화 → 전문가가 **검토·확정**에만 집중 (품질 게이트)
-- 모든 조회 결과에 **문헌 근거(DOI) 인용** → 재현성·신뢰성 확보
+| ![Usage — pipeline run](assets/screens/usage-run.png) |
+|:---:|
+| *Pipeline execution: stage-by-stage live progress* |
 
-## 8. 로드맵 (제안)
+3. **Result** — identified-metabolite table, Volcano Plot (log₂FC × −log₁₀p), and report preview/download.
 
-| 단계 | 내용 |
+| ![Usage — analysis result](assets/screens/usage-result.png) |
+|:---:|
+| *Result view: metabolite table, Volcano Plot, and report preview* |
+
+## ✨ Features
+
+| Area | Feature | Details |
+|---|---|---|
+| Input | Unstructured request-form parsing | Extracts research purpose, sample type, detected compounds, and requested items from PDF/TXT/MD into structured JSON |
+| Input | MS data summarization | CSV/TSV/XLSX → row count, columns, m/z & RT ranges, top-feature statistics |
+| Query | **Korean→English entity mapping** | serum→serum, 포도당→glucose (CHEBI:17634): 70+ dictionary terms + Wikidata search fallback — Korean keywords can query the knowledge graph directly |
+| Query | Knowledge-graph mining | Auto-generated SPARQL against ENPKG (1,600 plant extracts), with ReAct self-correction on query errors |
+| Query | **Federated SPARQL fallback** (v2) | When ENPKG returns 0 hits, falls back sequentially to ChEBI → Wikidata; results are auto-tagged with `fallback_endpoint` provenance |
+| Query | **8 Bio-API tools** (v2) | **PubChem** (ID cross-validation) · **ChEMBL activity** (full IC50/inhibition sweeps) · **KEGG** (metabolic pathways) · **UniProt** (proteins) · **GNPS extended** (SMILES resolve + mass spectra) |
+| Bio-activity | ChEMBL target linkage | IC50 / inhibition rates against ChEMBL targets (Leishmania, Trypanosoma, etc.) |
+| Output | **Accumulating RAG reports** (KB v2) | KG results + OpenAlex paper evidence + **KB v2 accumulated knowledge** (unified search across 3 FAISS collections) → Korean-language academic/medical report (.md); completed analyses are auto-ingested back into the KB |
+| Output | Dashboard | Live pipeline status (6 stages) + identification table + **Volcano Plot** (log₂FC × −log₁₀p) + report preview/download |
+
+## 🏗️ Architecture
+
+- **Orchestration**: LangGraph `StateGraph` — 7 agent nodes
+  (`FileParser_agent → Entry_Agent → Validator → supervisor → {ENPKG_agent, Sparql_query_runner} → ReportGenerator`)
+- **LangGraph state extensions**: `parsed_request` (structured request JSON) · `korean_mappings` (Korean→ontology mappings) · `report` (final markdown)
+- **LLM**: DeepSeek (`deepseek-v4-flash`) via OpenAI-compatible `tools` — no legacy function-calling dependency
+- **Knowledge graph**: public ENPKG SPARQL endpoint (`enpkg.commons-lab.org`)
+- **Entity resolution**: Wikidata · ChEMBL · NPC Classifier · GNPS + a custom Korean mapping layer
+- **Literature RAG**: OpenAlex API (free, no key) — collects paper titles/DOIs/abstracts and cites them in the report
+- **Frontend**: AI-Automation-Studio-style light-mode dashboard (static HTML/CSS/JS + locally vendored Plotly — zero external requests)
+- **Backend**: FastAPI (`POST /api/analyze`, `GET /api/jobs/{id}` polling) — asynchronous job execution
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          INPUT LAYER                                        │
+│   Request form (PDF/TXT/MD)          LC-MS peak table (CSV/TSV/XLSX)        │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                LANGGRAPH MULTI-AGENT PIPELINE (7 nodes)                     │
+│                                                                             │
+│  FileParser_agent ──▶ Entry_Agent ──▶ Validator ──▶ supervisor              │
+│      │ structured                                  │                        │
+│      │ request JSON                        ┌──────┴───────┐                │
+│      │                                     ▼              ▼                │
+│      │                             ENPKG_agent     Sparql_query_runner     │
+│      │                             ┌── Bio-API tools (v2, 8):              │
+│      │                             │   PUBCHEM_LOOKUP / _COMPOUND_INFO     │
+│      │                             │   CHEMBL_ACTIVITY_SEARCH              │
+│      │                             │   KEGG_LINK / KEGG_PATHWAY_LIST       │
+│      │                             │   UNIPROT_SEARCH                      │
+│      │                             │   SMILES_RESOLVER /                   │
+│      │                             │   MASS_SPECTRUM_SEARCH                │
+│      │                             └── Federated SPARQL fallback (v2)      │
+│      ▼                                     ENPKG → ChEBI → Wikidata         │
+│  Korean→ontology entity mapping                                             │
+│                                   │                                         │
+│                                   ▼                                         │
+│                          ReportGenerator ──▶ KB v2 context injection        │
+└──────────────────────────────────┬──────────────────────────────────────────┘
+                                   ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          OUTPUT LAYER                                       │
+│   Final analysis report (.md)   Identified-metabolite table   Dashboard     │
+│   └─ completed analyses auto-ingested into KB v2 (accumulating loop)        │
+└─────────────────────────────────────────────────────────────────────────────┘
+```
+
+## 🔬 Bio-API Tools (v2) — 8 tools
+
+All 8 tools are registered on `ENPKG_agent` (alongside the existing `TARGET_RESOLVER` — ChEMBL target resolution). They follow a uniform BaseTool pattern (Pydantic `args_schema` + `requests.get(timeout)` + `RequestException` → error JSON) and are covered by 37 unit tests in `app/core/agents/enpkg/tests_bio_tools/`.
+
+| # | Tool name | API | Purpose | File |
+|---|---|---|---|---|
+| 1 | `PUBCHEM_LOOKUP` | PubChem PUG-REST | Compound name/InChIKey → CID resolution (ID cross-validation) | `app/core/agents/enpkg/tool_pubchem.py` |
+| 2 | `PUBCHEM_COMPOUND_INFO` | PubChem PUG-REST | CID → molecular formula, mass, IUPAC name, and other properties | `app/core/agents/enpkg/tool_pubchem.py` |
+| 3 | `CHEMBL_ACTIVITY_SEARCH` | ChEMBL REST `/activity` | Full IC50 activity records per target (compound ID, IC50, units, SMILES) | `app/core/agents/enpkg/tool_chembl_activity.py` |
+| 4 | `KEGG_LINK` | KEGG REST (`rest.kegg.jp`) | Compound (ID/name) → linked metabolic pathways | `app/core/agents/enpkg/tool_kegg.py` |
+| 5 | `KEGG_PATHWAY_LIST` | KEGG REST | List KEGG pathways per organism | `app/core/agents/enpkg/tool_kegg.py` |
+| 6 | `UNIPROT_SEARCH` | UniProt REST (`rest.uniprot.org`) | Protein search — accession, name, organism, function summary | `app/core/agents/enpkg/tool_uniprot.py` |
+| 7 | `SMILES_RESOLVER` | GNPS2 API | SMILES → InChIKey conversion (pre-processing before spectrum search) | `app/core/agents/enpkg/tool_gnps_extended.py` |
+| 8 | `MASS_SPECTRUM_SEARCH` | GNPS library | InChIKey → mass-spectrum similarity candidates (library ID, accession) | `app/core/agents/enpkg/tool_gnps_extended.py` |
+
+## 🔀 Federated SPARQL Fallback (v2)
+
+Compensates for the limits of a single ENPKG endpoint (zero hits, timeouts) with a sequential fallback chain:
+
+```
+[Query] Korean question + resolved entities
+   │
+   ▼
+① ENPKG (enpkg.commons-lab.org) ── schema-based SPARQL generation & execution
+   │ 0 hits or failure
+   ▼
+② ChEBI (rdf.ebi.ac.uk/sparql/chebi) ── ChEBI-specific query template
+   │ 0 hits or failure
+   ▼
+③ Wikidata (query.wikidata.org) ── Wikidata-specific query template
+```
+
+- **Implementation**: `app/core/agents/sparql/tool_sparql.py` — `FALLBACK_ENDPOINTS` (guaranteed ChEBI → Wikidata order) and per-endpoint query templates (`FALLBACK_QUERY_TEMPLATES`) held as constants
+- **`run_federated_fallback(question, entities)` helper**: extracts a search term (`_extract_search_term`), then runs ChEBI → Wikidata in order, adopting the first endpoint that returns bindings (if all fail or come back empty, returns `(None, None)` — the original ENPKG flow is untouched)
+- **Provenance marking**: when a fallback yields results, the response records `fallback_used` (endpoint name) and `fallback_endpoint` (URL), and the LLM answer explicitly states it was *"retrieved from the '<fallback>' fallback endpoint"* — preventing opaque provenance
+- **Tests**: `app/core/tests/test_federated_sparql.py`
+
+## 🧠 Knowledge Base v2 — Accumulating RAG (`app/core/kb/`)
+
+A persistent FAISS vector store that **continuously accumulates** analysis results, papers, and ontology terms (coexists losslessly with the legacy `app/data/faiss_db`).
+
+```
+app/core/kb/
+├── vector_store.py   # KnowledgeBaseStore — FAISS collection management (persistent: app/data/kb/)
+├── ingest.py         # Ingestors — ingest_analysis_result / ingest_papers / ingest_ontology_terms
+├── retriever.py      # KnowledgeBaseRetriever — unified search across 3 collections + context formatting
+└── tests_kb/         # Integration tests (KB_ROOT injected into a temp directory)
+```
+
+| Collection | Contents | Location |
+|---|---|---|
+| `papers` | OpenAlex paper abstracts | `app/data/kb/papers` |
+| `analysis_results` | Identification results, final reports | `app/data/kb/analysis_results` |
+| `ontology` | Ontology terms | `app/data/kb/ontology` |
+
+- **3 separated collections** — each collection has its own index and accumulates/searches independently
+- **`KB_ROOT` env var** — overrides the store root path (default `app/data/kb`; used to inject a temp directory in tests)
+- **Graceful degrade** — embeddings require `OPENAI_API_KEY`; **without the key the store is disabled** and the workflow quietly passes through. The v1 pipeline works fine without the KB
+- **No new dependencies** — faiss-cpu, langchain_community, langchain_openai are all already in requirements
+
+## 🔗 Pipeline Integration (v2)
+
+Two integration points connecting KB v2 to the LangGraph workflow (`app/core/workflow/langraph_workflow.py`):
+
+1. **KB context injection at the report node** — before `report_generator_node` runs, `_build_kb_context()` performs a unified 3-collection search (`KnowledgeBaseRetriever.search`) using identified compound candidates + the question, and injects the results as `kb_context` into the report-generation prompt. **The more knowledge accumulates, the better the reports get.**
+2. **Auto-ingestion hook** — immediately after report generation, `_ingest_report_to_kb()` calls `ingest_analysis_result()` to load identification results and the final report into the `analysis_results` collection.
+
+> 🛡️ **Safety**: both hooks swallow exceptions when the KB is disabled or fails — they can never crash the workflow.
+
+Further design details: [`docs/AUTOMATION_ARCHITECTURE.md`](docs/AUTOMATION_ARCHITECTURE.md) §7 · [`docs/UPGRADE_PLAN_v2.md`](docs/UPGRADE_PLAN_v2.md)
+
+## 📊 Sample Data
+
+`generate_mock_data.py` instantly creates mock data (30 metabolites) for UI testing; real demo files live in `samples/`.
+
+| File | Description |
 |---|---|
-| 1단계 (현재) | ENPKG 대상 데모 완성 — 의뢰서 파싱→한국어 매핑→조회→보고서 |
-| 2단계 | 커스텀 지식그래프 연동(사내 데이터), PDF 보고서(.docx) 출력 |
-| 3단계 | 통계 분석(볼케이노·PCA) 내장, 배치/스케줄 자동화, 다중 의뢰 관리 |
+| `samples/의뢰서_T_coffeoides.md` | Korean analysis request-form example (*Tabernaemontana coffeoides* seed extract; alkaloid ID + Leishmania bio-activity) |
+| `samples/LCMS_T_coffeoides.csv` | LC-MS feature-table example (15 features: m/z, RT, intensity, annotations) |
+| `samples/mock_metabolomics_data.csv` | Mock statistics for the Volcano Plot (30 rows, log₂FC / p-value) |
+| `samples/leishmania_ic50_molecules.csv` | Real ENPKG query results (InChIKeys of Leishmania-target compounds with ChEMBL IC50 < 500 nM) |
+| `samples/final_report.md` | **Actual pipeline output** — auto-generated Korean academic report example (T. coffeoides, run 2026-08-11) |
+| `samples/pipeline_result_*.csv` | Pipeline SPARQL result CSVs (700+ SIRIUS structure annotations) |
 
-## 9. 출처 및 라이선스
+> 📈 **Measured result example**: "negative-mode LC-MS feature count" = **364,967** / "Leishmania IC50 < 500 nM compounds" = InChIKey list CSV (real ENPKG query, 2026-08-11)
 
-- **MetaboT** (기반 오픈소스): HolobiomicsLab, Apache-2.0 — https://github.com/HolobiomicsLab/MetaboT
-- **ENPKG 데이터**: Experimental Natural Products Knowledge Graph (1,600 식물 추출물, CC-BY 계열)
-- **본 저장소**: 제안·데모 목적의 확장 구현 — 메인 LLM DeepSeek, 한국어 매핑·보고서 생성 레이어 추가
+## 💼 Use Cases
 
-## 배포 (맥미니1, metabot.okkorea.net)
+- **Research labs** — automate requests for compound ID and bio-activity screening of plant/microbial extracts
+- **Clinical / medical** — targeted serum-metabolite queries (glucose, cholesterol, amino acids, etc.) with reports
+- **Food & functional ingredients** — metabolite profiles and literature-backed reports for functional raw materials
+- **CRO / contract analysis** — request intake → automated report draft → expert review
+
+## 💡 Expected Impact
+
+| Metric | Before | After |
+|---|---|---|
+| Request turnaround | hours–days per sample | **minutes** (pipeline automation) |
+| Korean request forms | manual ontology translation | **automated domain-term ontology mapping** |
+| Report drafting | expert-written from scratch | auto-drafted; experts focus on **review & approval** (quality gate) |
+| Traceability | ad-hoc citations | **DOI-cited evidence on every query result** — reproducible and auditable |
+
+## 🗺️ Roadmap
+
+| Phase | Scope |
+|---|---|
+| Phase 1 (current) | ENPKG-targeted demo complete — request parsing → Korean mapping → query → report |
+| Phase 2 | Custom knowledge-graph integration (in-house data), PDF/DOCX report export |
+| Phase 3 | Built-in statistics (Volcano · PCA), batch/scheduled automation, multi-request management |
+
+## 🧪 Testing
 
 ```bash
-# 1) 소스 (GitHub에서 클론)
+# Run from the repo root with the venv activated
+python -m pytest app/ -q
+```
+
+- **Result**: **97 passed / 1 failed** (as of 2026-12-27)
+- **The 1 pre-existing failure**: `test_search_nodes_falls_back_to_env_openai_key` — the test requires the `OPENAI_API_KEY` environment variable, which is unset in CI/local environments. It is a **pre-existing failure**, not a v2 regression, and passes once the key is set.
+- v2 test additions: 37 Bio-API tool tests (`app/core/agents/enpkg/tests_bio_tools/`), federated SPARQL fallback (`app/core/tests/test_federated_sparql.py`), KB integration (`app/core/kb/tests_kb/`)
+
+## ⚙️ Environment Variables
+
+| Variable | Purpose | Notes |
+|---|---|---|
+| `DEEPSEEK_API_KEY` | Main LLM (DeepSeek) — all pipeline nodes | Pipeline cannot run without it |
+| `OPENAI_API_KEY` | Embeddings (OpenAIEmbeddings) — **enables KB v2** and legacy FAISS schema search | Without it, KB gracefully degrades (disabled; workflow continues) |
+| `KG_ENDPOINT_URL` | Override the ENPKG SPARQL endpoint | Default `https://enpkg.commons-lab.org/graphdb/repositories/ENPKG` |
+| `KB_ROOT` | Override the KB v2 vector-store root path | Default `app/data/kb` (temp-directory injection for tests) |
+
+## 📁 Project Structure
+
+```
+metabot-automation/
+├── app/
+│   ├── core/
+│   │   ├── agents/
+│   │   │   ├── enpkg/                  # (v2) 8 Bio-API tools + 37 unit tests
+│   │   │   │   ├── tool_pubchem.py         # PUBCHEM_LOOKUP, PUBCHEM_COMPOUND_INFO
+│   │   │   │   ├── tool_chembl_activity.py # CHEMBL_ACTIVITY_SEARCH
+│   │   │   │   ├── tool_kegg.py            # KEGG_LINK, KEGG_PATHWAY_LIST
+│   │   │   │   ├── tool_uniprot.py         # UNIPROT_SEARCH
+│   │   │   │   ├── tool_gnps_extended.py   # SMILES_RESOLVER, MASS_SPECTRUM_SEARCH
+│   │   │   │   └── tests_bio_tools/
+│   │   │   ├── sparql/
+│   │   │   │   └── tool_sparql.py      # (v2) federated fallback: ENPKG → ChEBI → Wikidata
+│   │   │   └── ...                     # FileParser, Entry, Validator, supervisor, report nodes
+│   │   ├── kb/                         # (v2) Knowledge Base v2
+│   │   │   ├── vector_store.py             # KnowledgeBaseStore (persistent FAISS)
+│   │   │   ├── ingest.py                   # paper / analysis-result / ontology ingestors
+│   │   │   ├── retriever.py                # unified 3-collection retriever
+│   │   │   └── tests_kb/
+│   │   ├── workflow/
+│   │   │   └── langraph_workflow.py    # LangGraph StateGraph + KB hooks (v2)
+│   │   └── main.py                     # CLI entry point
+│   └── data/
+│       ├── kb/                         # (v2) KB v2 persistent store (papers/analysis_results/ontology)
+│       └── faiss_db/                   # legacy FAISS store (coexists losslessly)
+├── assets/
+│   ├── poster.png                      # project poster
+│   └── screens/                        # usage screenshots
+│       ├── usage-main.png
+│       ├── usage-run.png
+│       └── usage-result.png
+├── samples/                            # demo request forms, LC-MS data, sample report
+├── docs/                               # architecture docs, upgrade plan, briefing
+├── backend_app.py                      # FastAPI backend (POST /api/analyze, GET /api/jobs/{id})
+├── serve_demo.py                       # static demo server (proposal demo mode)
+├── index.html / design/ / src/ / demo_data/   # static demo site
+├── streamlit_webapp/                   # Streamlit web app
+├── generate_mock_data.py               # mock data generator (30 metabolites)
+└── requirements-metabot.txt            # dependencies
+```
+
+## 📝 Changelog
+
+| Version | Date | Changes |
+|---|---|---|
+| **v2** | 2026-12-27 | 8 Bio-API tools added (PubChem · ChEMBL activity · KEGG · UniProt · GNPS extended); federated SPARQL fallback (ENPKG→ChEBI→Wikidata via `run_federated_fallback`); KB v2 accumulating RAG (`app/core/kb/`, 3 FAISS collections); report-node KB context injection + auto-ingestion hooks — tests: 97 passed / 1 failed (pre-existing) |
+| v1 | 2026-08-11 | Request parsing → Korean mapping → ENPKG SPARQL query → OpenAlex RAG report pipeline (commit `b96df3d`) |
+
+## 🔭 Future Work
+
+- **Real-endpoint smoke tests for ChEBI/Wikidata** — the federated fallback is currently validated by unit tests (mocks) only; verify query templates and network behavior against `rdf.ebi.ac.uk/sparql/chebi` and `query.wikidata.org`
+- **MassSpectrumSearchTool live validation** — confirm GNPS library spectrum lookup with real InChIKey data
+- **KB round-trip validation with real data** — verify the full cycle (ingest_analysis_result → KnowledgeBaseRetriever.search → report context injection) end-to-end with a real `OPENAI_API_KEY`
+
+## 📦 Deployment (mac mini 1 — metabot.okkorea.net)
+
+```bash
+# 1) Source (clone from GitHub)
 git clone https://github.com/lhg96/metabot-automation.git ~/workspace/metabot-automation
 
-# 2) Python 환경
+# 2) Python environment
 python3 -m venv venv && venv/bin/pip install fastapi uvicorn
 
-# 3) 정적 서버 기동 (데모 모드 — 클라이언트 시뮬레이션, 실API 없음)
+# 3) Start the static server (demo mode — client-side simulation, no real APIs)
 venv/bin/python -m uvicorn serve_demo:app --host 127.0.0.1 --port 8502
 # launchd: com.aionlab.metabot (RunAtLoad + KeepAlive)
-# 터널: mini1-news-tunnel config.yml ingress + cloudflared tunnel route dns -f <tunnel-id> metabot.okkorea.net
+# tunnel: mini1-news-tunnel config.yml ingress + cloudflared tunnel route dns -f <tunnel-id> metabot.okkorea.net
 
-# 4) 검증
+# 4) Verify
 curl -s https://metabot.okkorea.net/ | grep -c "MetaboT-Automation"
 ```
 
-> 실제 파이프라인(DeepSeek/SPARQL) 연동은 `metabot-sample/`(로컬 개발)의 `backend_app.py` 참고.
+> For real pipeline integration (DeepSeek/SPARQL), see `backend_app.py` in the local `metabot-sample/` development workspace.
+
+## 📚 Credits & Licenses
+
+- **MetaboT** (base project): HolobiomicsLab, Apache-2.0 — https://github.com/HolobiomicsLab/MetaboT
+- **ENPKG data**: Experimental Natural Products Knowledge Graph (1,600 plant extracts, CC-BY family)
+- **This repository**: an extended implementation for proposal/demo purposes — adds DeepSeek as the main LLM plus Korean mapping and report-generation layers

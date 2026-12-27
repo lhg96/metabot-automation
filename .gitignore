@@ -14,3 +14,5 @@ models/
 .graphs/
 *.rdf
 node_modules/
+venv/
+app/config/logs/

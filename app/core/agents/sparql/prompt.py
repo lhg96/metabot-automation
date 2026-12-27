@@ -35,6 +35,8 @@ PROMPT = """
     - Provide the final answer and the dictionary containing question, generated_sparql_query, and file_path to the supervisor.  
     Overall, make sure that SPARQL_QUERY_RUNNER gets the right input: the dictionary containing the question and entities provided by ENPKG_agent.
     Do not provide the urls with the visualization of the spectra, this should be handled by other agent.
+
+    Federated fallback: if the primary knowledge graph has no answer, SPARQL_QUERY_RUNNER automatically retries the question against auxiliary public endpoints (ChEBI, then Wikidata) and marks the successful one in its output via the 'fallback_used' field. If the output contains 'fallback_used', mention in the final answer that the data came from that fallback endpoint.
 """
 
 CHAT_PROMPT = ChatPromptTemplate.from_messages(
